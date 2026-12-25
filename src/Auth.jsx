@@ -1,0 +1,5 @@
+import React,{createContext,useContext,useEffect,useState} from 'react';
+import {api,clearToken,getToken,saveToken} from './api';
+const Context=createContext(null);
+export function AuthProvider({children}){const [user,setUser]=useState(null),[loading,setLoading]=useState(Boolean(getToken()));useEffect(()=>{if(!getToken()){setLoading(false);return}api('/auth/me').then(x=>setUser(x.user)).catch(()=>{clearToken();setUser(null)}).finally(()=>setLoading(false))},[]);async function authenticate(path,body){const result=await api(path,{method:'POST',body,auth:false});saveToken(result.token);setUser(result.user);return result.user}async function signIn(email,password){return authenticate('/auth/login',{email,password})}async function register(name,email,password){return authenticate('/auth/register',{name,email,password})}function signOut(){clearToken();setUser(null)}return <Context.Provider value={{user,loading,signIn,register,signOut}}>{children}</Context.Provider>}
+export const useAuth=()=>useContext(Context);

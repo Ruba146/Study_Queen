@@ -1,0 +1,240 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "text": "Chapter 6 Intermediate Code Generation"
+    },
+    {
+      "page": 2,
+      "text": "Intermediate - Code Generation 6.1 Variants of Syntax Trees ➢ Directed Acyclic Graphs for Expressions ➢ The Value - Number Method for Constructing DAG’s 6.2 Three - Address Code ➢ Addresses and Instructions ➢ Quadruples ➢ Triples ➢ Static Single - Assignment Form 2"
+    },
+    {
+      "page": 3,
+      "text": "Intermediate Code Generation ➢ Facilitates retargeting: enables attaching a back end for the new machine to an existing front end. ➢ In the analysis - synthesis model of a compiler, the front end analyzes a source program and creates an intermediate representation, from which the backend generates target code. 3"
+    },
+    {
+      "page": 4,
+      "text": "6.1 Variants of Syntax Trees ➢ Nodes in a syntax tree represent constructs in the source program, the children of a node represent the meaningful components of a construct. ➢ A directed acyclic graph (DAG) for an expression identifies the common sub - expressions (subexpressions that occur more than once) of the expression. ➢ DAG's can be constructed by using the same techniques that construct syntax trees. 4"
+    },
+    {
+      "page": 5,
+      "text": "DAG for Expressions.. ➢ Like the syntax tree for an expression, a DAG has leaves corresponding to atomic operands and interior nodes corresponding to operators. ➢ The difference is that a node N in a DAG has more than one parent if N represents a common subexpression ➢ In a syntax tree , the tree for the common subexpression would be replicated as many times as the subexpression appears in the original expression. 5"
+    },
+    {
+      "page": 6,
+      "text": "DAG for Expressions.. ➢ Ex. a + a * (b - c) + (b - c) * d ➢ The leaf for a has two parents, because a appears twice in the expression. ➢ The two occurrences of the common subexpression b - c are represented by one node, the node labeled - . ➢ That node has two parents, representing its two uses in the subexpressions a*(b - c) and (b - c)*d . ➢ Even though b and c appear twice in the complete expression, their nodes each have one parent, since both uses are in the common subexpression b - c . 6"
+    },
+    {
+      "page": 7,
+      "text": "DAG for Expressions.. ➢ Syntax trees or DAG ’ s can be constructed by this SDD ➢ Functions Leaf and Node created a fresh node each time they were called. ➢ It will construct a DAG if, before creating a new node, these functions first check whether an identical node already exists. ➢ If a previously created identical node exists, the existing node is returned. 7"
+    },
+    {
+      "page": 8,
+      "text": "DAG for Expressions… ➢ Steps for constructing the DAG 8"
+    },
+    {
+      "page": 9,
+      "text": "Value - Number Method for Constructing DAG's ➢ The nodes of a syntax tree or DAG are stored in an array of records DAG for i = i + 10 allocated in an array ➢ Each row of the array represents one record, and therefore one node. ➢ In each record, the first field is an operation code, indicating the label of the node. ➢ In array, leaves have one additional field, which holds the lexical value (either a symbol - table pointer or a constant), and interior nodes have two additional fields indicating the left and right children. 9"
+    },
+    {
+      "page": 10,
+      "text": "6.2 Three Address Code ➢ In three - address code, there is at most one operator on the right side of an instruction. ➢ A source - language expression like x+y * z might be translated into the sequence of three - address instructions. t 1 = y * z t 2 = x + t 1 ➢ t 1 and t 2 are compiler - generated temporary names. 10"
+    },
+    {
+      "page": 11,
+      "text": "Three Address Code ➢ Three - address code is a linearized representation of a syntax tree or a DAG in which explicit names correspond to the interior nodes of the graph. 11"
+    },
+    {
+      "page": 12,
+      "text": "Addresses and Instructions ➢ Three - address code is built from two concepts: addresses and instructions. ➢ In object - oriented terms, these concepts correspond to classes, and the various kinds of addresses and instructions correspond to appropriate subclasses. ➢ Alternatively, three - address code can be implemented using records with fields for the addresses. These records are called quadruples and triples. 12"
+    },
+    {
+      "page": 13,
+      "text": "Addresses and Instructions.. ➢ An address can be one of the following: ➢ Name. For convenience, we allow source - program names to appear as addresses in three - address code. In an implementation, a source name is replaced by a pointer to its symbol - table entry, where all information about the name is kept. ➢ Constant. In practice, a compiler must deal with many different types of constants and variables. ➢ Compiler - generated temporary . It is useful, especially in optimizing compilers, to create a distinct name each time a temporary is needed. 13"
+    },
+    {
+      "page": 14,
+      "text": "Addresses and Instructions... ➢ A list of the common three - address instruction forms: 1. Assignment instructions of the form x = y op z , where op is a binary arithmetic or logical operation, and x, y, and z are addresses. 2. Assignments of the form x = op y where op is a unary operation. 3. Copy instructions of the form x = y, where x is assigned the value of y. 4. An unconditional jump goto L . The three - address instruction with label L is the next to be executed. 14"
+    },
+    {
+      "page": 15,
+      "text": "Addresses and Instructions... 5 . Conditional jumps of the form if x goto L and if False x goto L . 6 . Conditional jumps such as if x relop y goto L which apply a relational operator <<, ==, >= to x & y and if x execute the instruction with label L next if x stands in relation relop to y. 7 . Indexed copy instructions of the form x = y[ i ] and x[ i ] = y. The instruction x = y[ i ] sets x to the value in the location i memory units beyond location y. The instruction x[ i ]=y sets the contents of the location I units beyond x to the value of y. 8 . Address and pointer assignments of the form x = &y, x =* y and *x = y 15"
+    },
+    {
+      "page": 16,
+      "text": "Quadruples ➢ A quadruple has four fields, known as op, arg 1 , arg 2 & result ➢ The op field contains an internal code for the operator. ➢ For instance, the three - address instruction x = y + Z is represented by placing + in op y in arg 1 z in arg 2 and x in result ➢ Some exceptions to this rule: 1. Instructions with unary operators like x = minus y or x = y do not use arg 2 2. Operators like param use neither arg 2 nor result . 3. Conditional and unconditional jumps put the target label in result . 16"
+    },
+    {
+      "page": 17,
+      "text": "Quadruples.. ➢ Ex: Three - address code for the assignment a = b* - c + b* - c ; Three Address Code Quadruples 17"
+    },
+    {
+      "page": 18,
+      "text": "Triples ➢ A triple has only three fields, which we call op, arg1 , and arg2. ➢ DAG and triple representations of expressions are equivalent. ➢ The result of an operation is referred to by its position, rather than by an explicit temporary name. ➢ A benefit of quadruples over triples can be seen in an optimizing compiler, where instructions are often moved around. ➢ With quadruples, if we move an instruction that computes a temporary t, then the instructions that use t require no change. ➢ With triples, the result of an operation is referred to by its position, so moving an instruction may require us to change all references to that result. ➢ This problem does not occur with indirect triples, which we consider next. 18"
+    },
+    {
+      "page": 19,
+      "text": "Triples.. ➢ Ex: Representations of a + a * (b - c) + (b - c) * d ➢ A ternary operation like x [ i ] = y requires two entries in the triple structure. ➢ for ex, we can put x and i in one triple and y in the next. 19"
+    },
+    {
+      "page": 20,
+      "text": "Triples.. ➢ Indirect triples consist of a listing of pointers to triples, rather than a listing of triples themselves. ➢ With indirect triples, an optimizing compiler can move an instruction by reordering the instruction list, without affecting the triples themselves. 20"
+    },
+    {
+      "page": 21,
+      "text": "Static Single - Assignment Form ➢ Static single - assignment form (SSA) is an intermediate representation that facilitates certain code optimizations. ➢ All assignments in SSA are to variables with distinct names, hence the term static single - assigment . ➢ A program in three - address code and in static single assignment form. 21"
+    },
+    {
+      "page": 22,
+      "text": "Intermediate - Code Generation 6.3 Types and Declarations ➢ Type Expressions & Equivalence ➢ Declarations ➢ Storage Layout for Local Names ➢ Sequences of Declarations ➢ Fields in Records and Classes 6.4 Translation of Expressions ➢ Operations Within Expressions ➢ Incremental Translation 22"
+    },
+    {
+      "page": 23,
+      "text": "6.3 Types & Declarations ➢ The applications of types can be grouped under checking and translation: 1. Type checking uses logical rules to reason about the behavior of a program at run time. ➢ Specifically, it ensures that the types of the operands match the type expected by an operator. ➢ Ex, the && operator in Java expects its two operands to be booleans , the result is also of type boolean . 23"
+    },
+    {
+      "page": 24,
+      "text": "Types & Declarations.. 2. Translation Applications ➢ From the type of a name, a compiler can determine the storage that will be needed for that name at run time. ➢ Type information is also needed to calculate the address denoted by an array reference, to insert explicit type conversions, and to choose the right version of an arithmetic operator, among other things. ➢ The actual storage for a procedure call or an object is allocated at run time, when the procedure is called or the object is created. 24"
+    },
+    {
+      "page": 25,
+      "text": "Types Expressions ➢ Types have structure, which is represented using type expressions . ➢ A type expression is either a basic type or is formed by applying an operator called a type constructor to a type expression. ➢ The sets of basic types and constructors depend on the language to be checked. 25"
+    },
+    {
+      "page": 26,
+      "text": "Types Expressions.. ➢ Following definition of type expressions can be used: ➢ A basic type is a type expression. Typical basic types for a language include boolean , char, integer, float and void; the latter denotes \"the absence of a value.\" ➢ A type name is a type expression. ➢ A type expression can be formed by applying the array type constructor to a number and a type expression. ➢ A record is a data structure with named fields. A type expression can be formed by applying the record type constructor to the field names and their types. 26"
+    },
+    {
+      "page": 27,
+      "text": "Types Expressions … ➢ A type expression can be formed by using the type constructor → for function types. We write s → t for function from type s to type t. ➢ If s and t are type expressions, then their Cartesian product s x t is a type expression. Products are introduced for completeness. They can be used to represent a list or tuple of types i.e for function parameters. ➢ Type expressions may contain variables whose values are type expressions . 27"
+    },
+    {
+      "page": 28,
+      "text": "Types Equivalence ➢ When are two type expressions equivalent.? ➢ Many type - checking rules have the form if two type expressions are equal then return a certain type else error ➢ Potential ambiguities arise when names are given to type expressions and the names are then used in subsequent type expressions. ➢ The key issue is whether a name in a type expression stands for itself or whether it is an abbreviation for another type expression. 28"
+    },
+    {
+      "page": 29,
+      "text": "Types Equivalence.. ➢ When type expressions are represented by graphs, two types are structurally equivalent if and only if one of the following conditions is true : ➢ They are the same basic type . ➢ They are formed by applying the same constructor to structurally equivalent types. ➢ One is a type name that denotes the other . 29"
+    },
+    {
+      "page": 30,
+      "text": "Storage Layout for Local Names ➢ Amount of storage that will be needed for the name at run time can be determined from the type of a name. ➢ At compile time, we can use these amounts to assign each name a relative address. ➢ The type and relative address are saved in the symbol - table entry for the name ➢ Data of varying length , such as strings, or data whose size cannot be determined until run time, such as dynamic arrays, is handled by reserving a known fixed amount of storage for a pointer to the data 30"
+    },
+    {
+      "page": 31,
+      "text": "Storage Layout for Local Names.. ➢ This translation scheme computes types and their widths for basic and array types. ➢ It uses synthesized attributes type and width for each non - terminal and two variables t and w to pass type and width information from a B node in a parse tree to the node for the production C → ɛ ➢ In a syntax - directed definition t and w would be inherited attributes for C 31"
+    },
+    {
+      "page": 32,
+      "text": "Storage Layout for Local Names.. ➢ The parse tree for the type int [ 2 ][ 3 ] is shown by dotted lines. ➢ The solid lines show how the type and width are passed from B, down the chain of C's through variables t and w, and then back up the chain as synthesized attributes type and width. ➢ The variables t and w are assigned the values of B. type and B. width respectively, before the subtree with the C nodes is examined. 32"
+    },
+    {
+      "page": 33,
+      "text": "Sequences of Declarations 33 ➢ Languages such as C and Java allow all the declarations in a single procedure to be processed as a group. ➢ The declarations may be distributed within a Java procedure but they can still be processed when the procedure is analyzed. ➢ We can use a variable, say offset, to keep track of the next available relative address."
+    },
+    {
+      "page": 34,
+      "text": "Sequences of Declarations.. 34 ➢ This translation scheme deals with a sequence of declarations of the form T id , where T generates a type. ➢ Before the first declaration is considered, offset is set to 0 ➢ As each new name x is seen, x is entered into the symbol table with its relative address set to the current value of offset, which is then incremented by the width of the type of x."
+    },
+    {
+      "page": 35,
+      "text": "Sequences of Declarations … 35 ➢ The semantic action within the production D → T id, D 1 creates a symbol table entry by executing top.put ( id. lexeme, T. type, offset ) ➢ top denotes the current symbol table. ➢ The method top.put creates a symbol - table entry for id .lexeme , with type T .type and relative address offset in its data area. ➢ The initialization of offset is more evident if the first production appears on one line as: p → { offset = 0 ; } D"
+    },
+    {
+      "page": 36,
+      "text": "Fields in Records and Classes 36 ➢ The translation of declarations carries over to fields in records and classes. ➢ Record types can be added to the following grammar by adding the following production. T → record ' {' D '}'"
+    },
+    {
+      "page": 37,
+      "text": "Fields in Records and Classes 37 ➢ The fields in this record type are specified by the sequence of declarations generated by D. ➢ The approach used for computing the relative addresses of declared names can be used to determine the types and relative addresses of fields, provided we are careful about two things: ➢ The field names within a record must be distinct, i.e a name may appear at most once in the declarations generated by D . ➢ The offset or relative address for a field name is relative to the data area for that record."
+    },
+    {
+      "page": 38,
+      "text": "6.4 Translation of Expressions 38 ➢ In this section we will see different methods of the translation of expressions into three - address code. ➢ An expression with more than one operator, like a + b * c, will translate into instructions with at most one operator per instruction. ➢ An array reference A[ i ][j] will expand into a sequence of three - address instructions that calculate an address for the reference."
+    },
+    {
+      "page": 39,
+      "text": "Operations within Expressions 39 ➢ This SDD builds up the three - address code for an assignment statement S using attribute code for S & attributes addr & code for an expression E ➢ Attributes S. code and E.code denote the three - address code for S and E respectively. ➢ Attribute E.addr denotes the address that will hold the value of E."
+    },
+    {
+      "page": 40,
+      "text": "Operations within Expressions.. 40 ➢ Ex. Using this syntax - directed definition, assignment statement a = b + - c ➢ is translated into the three - address code sequence t 1 = minus c t 2 = b + t 1 a = t 2"
+    },
+    {
+      "page": 41,
+      "text": "Incremental Translation 41 ➢ Code attributes can be long strings, so they are usually generated incrementally. ➢ So we can generate only the new three - address instructions as: ➢ In the incremental approach, gen not only constructs a three - address instruction, it appends the instruction to the sequence of instructions generated so far. ➢ The sequence may either be retained in memory for further processing, or it may be output incrementally."
+    },
+    {
+      "page": 42,
+      "text": "Intermediate - Code Generation 6.5 Type Checking ➢ Rules for Type Checking ➢ Type Conversions ➢ Overloading of Functions and Operators ➢ Type Inference and Polymorphic Functions 6.6 Control Flow ➢ Boolean Expressions & Short - Circuit Code ➢ Flow - of - Control Statements ➢ Control - Flow Translation of Boolean Expressions ➢ Boolean Values and Jumping Code 42"
+    },
+    {
+      "page": 43,
+      "text": "6.5 Type Checking ➢ Type Checking includes several aspects. ➢ The language comes with a type system , i.e., a set of rules saying what types can appear where. ➢ The compiler assigns a type expression to parts of the source program. ➢ The compiler checks that the type usage in the program conforms to the type system for the language. 43"
+    },
+    {
+      "page": 44,
+      "text": "Type Checking.. ➢ All type checking could be done at run time ➢ The compiler generates code to do the checks. ➢ Some languages have very weak typing; for example, variables can change their type during execution. Often these languages need run - time checks. Ex include lisp. ➢ A sound type system guarantees that all checks can be performed prior to execution. ➢ This does not mean that a given compiler will make all the necessary checks. 44"
+    },
+    {
+      "page": 45,
+      "text": "Rules for Type Checking ➢ There are two forms of type checking. ➢ Type synthesis where the types of parts are used to infer the type of the whole. Ex, integer + real = real. ➢ Type inference is very slick. The type of a construct is determined from usage. This permits languages like ML to check types even though names need not be declared. ➢ Checking statements is very similar. View the statement as a function having its components as arguments and returning void. 45"
+    },
+    {
+      "page": 46,
+      "text": "Type Conversions ➢ A very strict type system would do no automatic conversion. Instead it would offer functions for the programmer to explicitly convert between selected types. ➢ Then either the program has compatible types or is in error. ➢ A more liberal approach in which the language permits certain implicit conversions that the compiler is to supply. This is called type coercion. ➢ Explicit conversions supplied by the programmer are called casts. 46"
+    },
+    {
+      "page": 47,
+      "text": "Type Conversions.. ➢ Type conversion rules vary from language to language. ➢ The rules for Java distinguish between widening conversions which are intended to preserve information, and narrowing conversions which can lose information. 47"
+    },
+    {
+      "page": 48,
+      "text": "Overloading of Functions and Operators ➢ An overloaded symbol has different meanings depending on its context. ➢ Overloading is resolved when a unique meaning is determined for each occurrence of a name. ➢ In a DAG representing a type expression, we assign an integer index called a value number, to each node then we construct a signature for a node consisting of its label and the value numbers of its children, in order from left to right. ➢ The signature for a function consists of the function name and the types of its arguments 48"
+    },
+    {
+      "page": 49,
+      "text": "Overloading of Functions and Operators.. ➢ The assumption that we can resolve overloading based on the types of arguments is equivalent to saying that we can resolve overloading based on signatures. ➢ It is not always possible to resolve overloading by looking only at the arguments of a function. ➢ In Ada , instead of a single type, a sub expression standing alone may have a set of possible types for which the context must provide sufficient information to narrow the choice down to a single type 49"
+    },
+    {
+      "page": 50,
+      "text": "Type Inference and Polymorphic Functions ➢ Type inference ensures that names are used consistently. ➢ Type inference is useful for a language like ML, which is strongly typed, but does not require names to be declared before they are used. ➢ The term \"polymorphic\" refers to any code fragment that can be executed with arguments of different types. ➢ In parametric polymorphism, the polymorphism is characterized by parameters or type variables. 50"
+    },
+    {
+      "page": 51,
+      "text": "6.6 Control Flow ➢ The translation of statements such as if - else - statements and while - statements is tied to the translation of boolean expressions. ➢ In programming languages, boolean expressions are often used to ➢ Alter the flow of control Boolean expressions are used as conditional expressions in statements that alter the flow of control. The value of such boolean expressions is implicit in a position reached in a program. For example, in if (E) S , the expression E must be true if statement S is reached. 51"
+    },
+    {
+      "page": 52,
+      "text": "Control Flow.. ➢ Compute logical values A boolean expression can represent true or false as values. Such boolean expressions can be evaluated in analogy to arithmetic expressions using three - address instructions with logical operators. ➢ The intended use of boolean expressions is determined by its syntactic context. ➢ Ex, an expression following the keyword if is used to alter the flow of control, while an expression on the right side of an assignment is used to denote a logical value. 52"
+    },
+    {
+      "page": 53,
+      "text": "Boolean Expressions ➢ Boolean expressions are composed of the boolean operators applied to elements that are boolean variables or relational expressions. ➢ Relational expressions are of the form El reI E 2 , where El and E 2 are arithmetic expressions. ➢ consider boolean expressions generated by the following grammar: B → B ǁ B | B && B | !B | (B) | E reI E | true | false ➢ We use the attribute reI.op to indicate which of the six comparison operators <, <=, =, ! =, >, or >= is represented by reI . 53"
+    },
+    {
+      "page": 54,
+      "text": "Boolean Expressions.. ➢ Given the expression B 1 ǁ B 2 if we determine that B 1 is true, then we can conclude that the entire expression is true without having to evaluate B 2 ➢ Given B 1 && B 2 if B 1 is false, then the entire expression is false. ➢ The semantic definition of the programming language determines whether all parts of a boolean expression must be evaluated. ➢ If the language definition permits portions of a boolean expression to go unevaluated, then the compiler can optimize the evaluation of boolean expressions by computing only enough of an expression to determine its value. 54"
+    },
+    {
+      "page": 55,
+      "text": "Short Circuit Code ➢ In short - circuit (or jumping) code, the boolean operators && , ǁ and ! translate into jumps. ➢ The operators themselves do not appear in the code, instead, the value of a boolean expression is represented by a position in the code sequence. 55"
+    },
+    {
+      "page": 56,
+      "text": "Flow of Control Statement ➢ The translation of boolean expressions into three - address code in the context of statements such as those generated by the following grammar. S → if ( B ) S 1 S → if ( B ) S 1 else S 2 S → while ( B ) S 1 ➢ In these productions, nonterminal B represents a boolean expression and nonterminal S represents a statement . 56"
+    },
+    {
+      "page": 57,
+      "text": "Flow of Control Statement.. 57"
+    },
+    {
+      "page": 58,
+      "text": "Flow of Control Statement.. 58"
+    },
+    {
+      "page": 59,
+      "text": "The End 59"
+    }
+  ]
+}

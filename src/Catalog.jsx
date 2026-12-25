@@ -1,0 +1,7 @@
+import React,{createContext,useContext,useEffect,useState} from 'react';
+import {courses} from './data/courses';
+import {api} from './api';
+const Context=createContext(null);
+function apply(rows){for(const row of rows||[]){const base=courses[String(row.chapter)];if(!base)continue;if(row.title)base.title=row.title;if(row.arTitle)base.arTitle=row.arTitle;if(Array.isArray(row.sections)&&row.sections.length===base.sections.length)row.sections.forEach((incoming,i)=>{const target=base.sections[i];if(incoming.title)target.title=incoming.title;if(Array.isArray(incoming.topics)&&incoming.topics.length===target.topics.length)incoming.topics.forEach((topic,j)=>{if(Array.isArray(topic)&&topic.length>=3)target.topics[j].splice(0,target.topics[j].length,...topic)})})}}
+export function CatalogProvider({children}){const [loading,setLoading]=useState(true),[revision,setRevision]=useState(0),[error,setError]=useState('');useEffect(()=>{api('/content',{auth:false}).then(rows=>apply(rows)).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[]);async function saveChapter(chapter,data){const row=await api(`/content/${chapter}`,{method:'PUT',body:data});apply([row]);setRevision(v=>v+1);return row}return <Context.Provider value={{loading,revision,error,saveChapter}}>{loading?<div className="app-loading">Loading Study Queen…</div>:children}</Context.Provider>}
+export const useCatalog=()=>useContext(Context);

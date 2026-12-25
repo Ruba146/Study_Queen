@@ -1,0 +1,248 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "text": "Chapter 5 Syntax Directed Translation"
+    },
+    {
+      "page": 2,
+      "text": "Syntax - Directed Translation 5.1 Syntax - Directed Definitions ➢ Inherited and Synthesized Attributes ➢ Evaluating an SDD at the Nodes of a Parse Tree 5.2 Evaluation Orders for SDD's ➢ Dependency Graphs ➢ Ordering the Evaluation of Attributes ➢ S - Attributed Definitions ➢ L - Attributed Definitions ➢ Semantic Rules with Controlled Side Effects 2"
+    },
+    {
+      "page": 3,
+      "text": "Syntax Directed Translation ➢ In syntax - directed translation, we construct a parse tree or a syntax tree, and then to compute the values of attributes at the nodes of the tree by visiting the nodes of the tree. ➢ In many cases, translation can be done during parsing, without building an explicit tree. ➢ Syntax - directed translations called L - attributed translations which encompass virtually all translations that can be performed during parsing. ➢ S - attributed translations can be performed in connection with a bottom - up parse. 3"
+    },
+    {
+      "page": 4,
+      "text": "Syntax Directed Definition ➢ A syntax - directed definition (SDD) is a context - free grammar together with attributes and rules. ➢ Attributes are associated with grammar symbols and rules are associated with productions. ➢ If X is a symbol and a is one of its attributes, then we write X.a to denote the value of a at a particular parse - tree node labeled X . ➢ If we implement the nodes of the parse tree by records or objects, then the attributes of X can be implemented by data fields in the records that represent the nodes for X . 4"
+    },
+    {
+      "page": 5,
+      "text": "Inherited and Synthesized Attributes ➢ A synthesized attribute for a non - terminal A at a parse - tree node N is defined by a semantic rule associated with the production at N. ➢ The production must have A as its head . ➢ A synthesized attribute at node N is defined only in terms of attribute values at the children of N and at N itself. ➢ A parse tree for an S - attributed definition can always be annotated by evaluating the semantic rules for the attributes at each node bottom up, from the leaves to the root. 5"
+    },
+    {
+      "page": 6,
+      "text": "Inherited and Synthesized Attributes.. ➢ An inherited attribute for a non - terminal B at a parse - tree node N is defined by a semantic rule associated with the production at the parent of N. ➢ The production must have B as a symbol in its body . ➢ An inherited attribute at node N is defined only in terms of attribute values at N's parent , N itself, and N's siblings. ➢ Inherited attributes are convenient for expressing the dependence of a programming language construct on the context in which it appears. 6"
+    },
+    {
+      "page": 7,
+      "text": "Inherited and Synthesized Attributes.. ➢ This SDD is based on grammar for arithmetic expressions with operators + and *. ➢ It evaluates expressions terminated by an endmarker n . ➢ Each of the non - terminals has a single synthesized attribute, called val ➢ We also suppose that the terminal digit has a synthesized attribute lexval which is an integer value returned by the lexical analyzer . 7"
+    },
+    {
+      "page": 8,
+      "text": "Evaluating an SDD at the Nodes of a Parse Tree ➢ A parse tree, showing the value(s) of its attribute(s) is called an annotated parse tree . ➢ For SDD's with both inherited and synthesized attributes, there is no guarantee that there is even one order in which to evaluate attributes at nodes. ➢ For instance, consider non - terminals A and B, with synthesized and inherited attributes A.s and B.i , respectively, along with the production and rules 8"
+    },
+    {
+      "page": 9,
+      "text": "Evaluating an SDD at the Nodes of a Parse Tree.. ➢ Circular Rules ➢ It is impossible to evaluate either A.s at a node N or B.i at the child of N without first evaluating the other. ➢ It is computationally difficult to determine whether or not there exist any circularities in any of the parse trees that a given SDD could have to translate. ➢ There are some useful subclasses of SDD 's that are sufficient to guarantee that an order of evaluation exists. 9"
+    },
+    {
+      "page": 10,
+      "text": "Evaluating an SDD at the Nodes of a Parse Tree... ➢ Annotated parse tree for the input string 3 * 5 + 4 n ➢ The values of lexval are presumed supplied by the lexical analyzer ➢ Each of the nodes for the non - terminals has attribute val computed in a bottom - up order 10"
+    },
+    {
+      "page": 11,
+      "text": "Evaluating an SDD at the Nodes of a Parse Tree.. ➢ Inherited attributes are useful when the structure of a parse tree does not \"match\" the abstract syntax of the source code. ➢ Now we see an example which shows how inherited attributes can be used to overcome such a mismatch due to a grammar designed for parsing rather than translation. 11"
+    },
+    {
+      "page": 12,
+      "text": "Evaluating an SDD at the Nodes of a Parse Tree... ➢ It computes terms like 3 * 5 and 3 * 5 * 7. ➢ The top - down parse of input 3 * 5 begins with the production T → FT’ ➢ F generates the digit 3, but the operator * is generated by T'. ➢ Thus, the left operand 3 appears in a different sub tree of the parse tree from * ➢ An inherited attribute will therefore be used to pass the operand to the operator. 12"
+    },
+    {
+      "page": 13,
+      "text": "Evaluating an SDD at the Nodes of a Parse Tree... ➢ Each of the non - terminals T and F has a synthesized attribute val ; the terminal digit has a synthesized attribute lexval . ➢ The non - terminal T' has two attributes: ➢ An inherited attribute inh ➢ A synthesized attribute syn ➢ The semantic rules are based on the idea that the left operand of the operator * is inherited. 13"
+    },
+    {
+      "page": 14,
+      "text": "Dependency Graphs ➢ A dependency graph depicts the flow of information among the attribute instances in a particular parse tree. ➢ An edge from one attribute instance to another means that the value of the first is needed to compute the second. ➢ Edges express constraints implied by the semantic rules. 14"
+    },
+    {
+      "page": 15,
+      "text": "Dependency Graphs.. ➢ The black dotted lines comprise the parse tree for the multiplication grammar just studied when applied to a single multiplication, e.g. 3*5. ➢ Each synthesized attribute is shown in green and is written to the right of the grammar symbol at the node where it is defined. ➢ Each inherited attribute is shown in red and is written to the left of the grammar symbol where it is defined. 15"
+    },
+    {
+      "page": 16,
+      "text": "Dependency Graphs.. ➢ Each green arrow points to the synthesized attribute calculated from the attribute at the tail of the arrow. ➢ These arrows either go up the tree one level or stay at a node. ➢ That is because a synthesized attribute can depend only on the node where it is defined and that node's children. ➢ The computation of the attribute is associated with the production at the node at its arrowhead. 16"
+    },
+    {
+      "page": 17,
+      "text": "Dependency Graphs.. ➢ Each red arrow points to the inherited attribute calculated from the attribute at the tail. ➢ Note that two red arrows point to the same attribute. ➢ This indicates that the common attribute at the arrowheads, depends on both attributes at the tails. ➢ According to the rules for inherited attributes, these arrows either go down the tree one level, go from a node to a sibling, or stay within a node. ➢ The computation of the attribute is associated with the production at the parent of the node at the arrowhead. 17"
+    },
+    {
+      "page": 18,
+      "text": "Ordering the Evaluation of Attributes ➢ The dependency graph characterizes the possible orders in which we can evaluate the attributes at the various nodes of a parse tree. ➢ If the dependency graph has an edge from node M to node N then the attribute corresponding to M must be evaluated before the attribute of N . ➢ The only allowable orders of evaluation are those sequences of nodes N 1 , N 2 , … , N k such that if there is an edge of the dependency graph from N i to N j then i < j ➢ Such an ordering embeds a directed graph into a linear order, and is called a topological sort of the graph. 18"
+    },
+    {
+      "page": 19,
+      "text": "Ordering the Evaluation of Attributes.. ➢ The rule is that the needed ordering can be found if and only if there are no (directed) cycles. ➢ The algorithm is simple. ➢ Choose a node having no incoming edges ➢ Delete the node and all incident edges. ➢ Repeat 19"
+    },
+    {
+      "page": 20,
+      "text": "Ordering the Evaluation of Attributes… ➢ If the algorithm terminates with nodes remaining, there is a directed cycle within these remaining nodes and hence no suitable evaluation order . ➢ If the algorithm succeeds in deleting all the nodes, then the deletion order is a suitable evaluation order and there were no directed cycles. ➢ The topological sort algorithm is nondeterministic ( Choose a node) and hence there can be many topological sort orders. 20"
+    },
+    {
+      "page": 21,
+      "text": "S - Attributed Definitions ➢ Given an SDD and a parse tree, it is easy to tell (by doing a topological sort) whether a suitable evaluation exists or not. ➢ A difficult problem is, given an SDD, are there any parse trees with cycles in their dependency graphs, i.e., are there suitable evaluation orders for all parse trees. ➢ There are classes of SDDs for which a suitable evaluation order is guaranteed. The first class is defined as follows: ➢ An SDD is S - attributed if every attribute is synthesized . 21"
+    },
+    {
+      "page": 22,
+      "text": "S - Attributed Definitions.. ➢ For these SDDs all attributes are calculated from attribute values at the children since the other possibility, the tail attribute is at the same node, is impossible since the tail attribute must be inherited for such arrows. ➢ Thus no cycles are possible and the attributes can be evaluated by a post - order traversal of the parse tree. ➢ Since post - order corresponds to the actions of an LR parser when reducing the body of a production to its head, it is often convenient to evaluate synthesized attributes during an LR parse. 22"
+    },
+    {
+      "page": 23,
+      "text": "L - Attributed Definitions ➢ The second class of SDD's is called L - attributed definitions ➢ The idea behind this class is that dependency - graph edges can go from left to right but not from right to left between the attributes associated with a production body. ➢ Each attribute must be either ➢ Synthesized OR Inherited ➢ But with limited rules. 23"
+    },
+    {
+      "page": 24,
+      "text": "L - Attributed Definitions.. ➢ Suppose that there is a production A → X 1 , X 2 , … , X n and that there is an inherited attribute X i.a computed by a rule associated with this production. Then the rule may use only: ➢ Inherited attributes associated with the head A. ➢ Either inherited or synthesized attributes associated with the occurrences of symbols X 1 , X 2 , … , X i - 1 located to the left of X i ➢ Inherited or synthesized attributes associated with this occurrence of X i itself, but only in such a way that there are no cycles in a dependency graph formed by the attributes of this X i 24"
+    },
+    {
+      "page": 25,
+      "text": "L - Attributed Definitions... ➢ This SDD is L - attributed ➢ The first of these rules defines the inherited attribute T'.inh using only F. val , and F appears to the left of T' in the production body. ➢ The second rule defines T 1 ‘.inh using the inherited attribute T'.inh associated with the head, and F. val , where F appears to the left of T 1 ‘ in the production body. 25"
+    },
+    {
+      "page": 26,
+      "text": "Semantic Rules with Controlled Side Effects ➢ Translation schemes involve side effects: ➢ A desk calculator might print a result ➢ A code generator might enter the type of an identifier into a symbol table ➢ With SDD's, we strike a balance between attribute grammars and translation schemes. ➢ Attribute grammars have no side effects and allow any evaluation order consistent with the dependency graph . ➢ Translation schemes impose left - to - right evaluation and allow semantic actions to contain any program fragment. 26"
+    },
+    {
+      "page": 27,
+      "text": "Syntax - Directed Translation 5.3 Applications of Syntax - Directed Translation ➢ Construction of Syntax Trees ➢ The Structure of a Type 5.4 Syntax - Directed Translation Schemes ➢ Postfix Translation Schemes ➢ Parser - Stack Implementation of Postfix SDT's ➢ SDT's With Actions Inside Productions ➢ Eliminating Left Recursion From SDT's ➢ SDT's for L - Attributed Definitions 27"
+    },
+    {
+      "page": 28,
+      "text": "Applications of SD Translation ➢ Application includes the construction of syntax trees. ➢ Since some compilers use syntax trees as an intermediate representation, a common form of SDD turns its input string into a tree. ➢ To complete the translation to intermediate code, the compiler may then walk the syntax tree, using another set of rules that are in effect an SDD on the syntax tree rather than the parse tree. 28"
+    },
+    {
+      "page": 29,
+      "text": "Construction of Syntax Trees ➢ Each node in a syntax tree represents a construct. ➢ Children of the node represent the meaningful components of the construct. ➢ A syntax - tree node representing an expression E 1 + E 2 has label + and two children representing the sub expressions E 1 and E 2 ➢ We shall implement the nodes of a syntax tree by objects with a suitable number of fields. ➢ Each object will have an op field that is the label of the node. 29"
+    },
+    {
+      "page": 30,
+      "text": "Construction of Syntax Trees.. ➢ The objects will have additional fields as follows: ➢ If the node is a leaf, an additional field holds the lexical value for the leaf. A constructor function Leaf(op, val ) creates a leaf object. Alternatively, if nodes are viewed as records, then Leaf returns a pointer to a new record for a leaf. ➢ If the node is an interior node, there are as many additional fields as the node has children in the syntax tree. A constructor function Node takes two or more arguments: Node (op, C 1 , C 2 , ... ,C k ) creates an object with first field op and k additional fields for the k children C 1 , ... ,C k 30"
+    },
+    {
+      "page": 31,
+      "text": "Construction of Syntax Trees… ➢ This S - attributed definition constructs syntax trees for a simple expression grammar involving only the binary operators + and – ➢ These operators are at the same precedence level & are jointly left associative . ➢ All non - terminals have one synthesized attribute node , which represents a node of the syntax tree. ➢ Every time the first production E → E 1 + T is used, its rule creates a node with ' + ' for op and two children, E 1 node and T node, for the sub - expressions. ➢ Same semantic action with other sign for 2 nd production. 31"
+    },
+    {
+      "page": 32,
+      "text": "Construction of Syntax Trees… ➢ For production 3 & 4 no node is created (since E.node is the same as T.node ) ➢ The last two T - productions have a single terminal on the right. ➢ We use the constructor Leaf to create a suitable node, which becomes the value of T. node ➢ Now we will see the construction of a syntax tree for the input a - 4 + c 32"
+    },
+    {
+      "page": 33,
+      "text": "Construction of Syntax Trees… ➢ Steps in the construction of the syntax tree for a - 4 + c 33"
+    },
+    {
+      "page": 34,
+      "text": "Construction of Syntax Trees… ➢ The L - attributed definition which performs the same translation. ➢ The attributes for the grammar symbols E, T, id, and num have the same descriptions. 34"
+    },
+    {
+      "page": 35,
+      "text": "Construction of Syntax Trees … ➢ Dependency graph for a - 4 + C 35"
+    },
+    {
+      "page": 36,
+      "text": "The Structure of a Type ➢ Inherited attributes are useful when the structure of the parse tree differs from the abstract syntax of the input. ➢ Attributes can then be used to carry information from one part of the parse tree to another. ➢ Let’s see an example which shows how a mismatch in structure can be due to the design of the language, and not due to constraints imposed by the parsing method. 36"
+    },
+    {
+      "page": 37,
+      "text": "The Structure of a Type.. ➢ Ex. In C, the type int [2][3] can be read as, array of 2 arrays of 3 integers ➢ Type expression for int[2][3] is represented by this tree ➢ The operator array takes two parameters, a number and a type. ➢ If types are represented by trees, then this operator returns a tree node labeled array with two children for a number and a type. 37"
+    },
+    {
+      "page": 38,
+      "text": "The Structure of a Type… ➢ With this SDD, non - terminal T generates either a basic type or an array type. ➢ Non - terminal B generates one of the basic types int and float ➢ T generates a basic type when T derives B C and C derives ɛ ➢ Otherwise, C generates array components consisting of a sequence of integers, each integer surrounded by brackets. 38"
+    },
+    {
+      "page": 39,
+      "text": "The Structure of a Type… ➢ The non - terminals B and T have a synthesized attribute t representing a type. ➢ The non - terminal C has two attributes: ➢ An inherited attribute b ➢ A synthesized attribute t. ➢ The inherited b attributes pass a basic type down the tree, and the synthesized t attributes accumulate the result. 39"
+    },
+    {
+      "page": 40,
+      "text": "The Structure of a Type… ➢ An annotated parse tree for the input string int [ 2 ][ 3 ] ➢ The array type is synthesized up the chain of C's through the attributes t ➢ At the root for T → B C, non - terminal C inherits the type from B using the inherited attribute C.b ➢ At the rightmost node for C the production is C → ɛ, so C.t equals C.b ➢ The semantic rules for the production C → [num] C 1 form C.t by applying the operator array to the operands num.val and C 1 .t 40"
+    },
+    {
+      "page": 41,
+      "text": "SD Translation Schemes ➢ A syntax - directed translation scheme (SDT) is a context free grammar with program fragments embedded within production bodies. ➢ The program fragments are called semantic actions and can appear at any position within a production body. ➢ Any SDT can be implemented by first building a parse tree and then performing the actions in a left - to - right depth - first order, that is, during a preorder traversal. 41"
+    },
+    {
+      "page": 42,
+      "text": "SD Translation Schemes.. ➢ SDT is used to implement two important classes of SDD's: ➢ The underlying grammar is LR - parsable , and the SDD is S - attributed ➢ The underlying grammar is LL - parsable , and the SDD is L - attributed ➢ SDT's that can be implemented during parsing can be characterized by introducing distinct marker non - terminals in place of each embedded action. ➢ Each marker M has only one production, M → ɛ ➢ If the grammar with marker non - terminals can be parsed by a given method, then the SDT can be implemented during parsing. 42"
+    },
+    {
+      "page": 43,
+      "text": "Postfix Translation Schemes ➢ The simplest SDD implementation occurs when we can parse the grammar bottom - up and the SDD is S - attributed. ➢ For this, we can construct an SDT in which each action is placed at the end of the production and is executed along with the reduction of the body to the head of that production. ➢ SDT's with all actions at the right ends of the production bodies are called postfix SDT's . 43"
+    },
+    {
+      "page": 44,
+      "text": "Postfix Translation Schemes.. ➢ Postfix SDT implementing the desk calculator ➢ Since the underlying grammar is LR, and the SDD is S - attributed, these actions can be correctly performed along with the reduction steps of the parser. 44"
+    },
+    {
+      "page": 45,
+      "text": "Parser - Stack Implementation of Postfix SDT's ➢ Postfix SDT's can be implemented during LR parsing by executing the actions when reductions occur. ➢ The attribute(s) of each grammar symbol can be put on the stack in a place where they can be found during the reduction. ➢ The best plan is to place the attributes along with the grammar symbols (or the LR states that represent these symbols) in records on the stack itself. 45"
+    },
+    {
+      "page": 46,
+      "text": "Parser - Stack Implementation of Postfix SDT's.. ➢ The parser stack contains records with a field for a grammar symbol & a field for an attribute. ➢ If the attributes are all synthesized, and the actions occur at the ends of the productions, then we can compute the attributes for the head when we reduce the body to the head. ➢ If we reduce by a production such as A → X Y Z, then we have all the attributes of X, Y, and Z available, at known positions on the stack ➢ After the action, A and its attributes are at the top of the stack, in the position of the record for X . 46"
+    },
+    {
+      "page": 47,
+      "text": "Parser - Stack Implementation of Postfix SDT's… ➢ Actions for Implementing the desk calculator on a bottom - up parsing stack. ➢ The stack is kept in an array of records called stack , with top a cursor to the top of the stack. ➢ stack[top] refers to the top record on the stack, stack[top - 1] to the record below that, and so on. ➢ Each record has a field called val which holds the attribute of whatever grammar symbol is represented in that record. 47"
+    },
+    {
+      "page": 48,
+      "text": "SDT's With Actions Inside Productions ➢ An action may be placed at any position within the body of a production. It is performed immediately after all symbols to its left are processed. ➢ So, For a production B → X {a} Y the action a is done after we have recognized X (if X is a terminal) or all the terminals derived from X (if X is a non - terminal). ➢ Ex: Turn desk - calculator into an SDT that prints the prefix form of an expression, rather than evaluating the expression (next slide). 48"
+    },
+    {
+      "page": 49,
+      "text": "SDT's With Actions Inside Productions.. ➢ SDT for infix - to - prefix translation during parsing ➢ it is impossible to implement this SDT during either top - down or bottom - up parsing. ➢ because the parser would have to perform critical actions, like printing instances of * or +, long before it knows whether these symbols will appear in its input. 49"
+    },
+    {
+      "page": 50,
+      "text": "SDT's With Actions Inside Productions… ➢ Any SDT can be implemented as follows: 1. Ignoring the actions, parse the input and produce a parse tree as a result. 2. Then, examine each interior node N, say one for production B → α Add additional children to N for the actions in α so the children of N from left to right have exactly the symbols and actions of α 3. Perform a preorder traversal of the tree, and as soon as a node labeled by an action is visited, perform that action. 50"
+    },
+    {
+      "page": 51,
+      "text": "SDT's With Actions Inside Productions … ➢ It shows the parse tree for expression 3 * 5 + 4 with actions inserted. ➢ Visiting the nodes in preorder, we get the prefix form of the expression: + * 3 5 4 . 51"
+    },
+    {
+      "page": 52,
+      "text": "Eliminating Left Recursion From SDT's ➢ No grammar with left recursion can be parsed deterministically top - down. ➢ When the grammar is part of an SDT, actions associated with them would also be taken cared of. ➢ The first thing which we should take care is the order in which the actions in an SDT are performed. ➢ When transforming the grammar, treat the actions as if they were terminal symbols. ➢ This principle is based on the idea that the grammar transformation preserves the order of the terminals in the generated string. 52"
+    },
+    {
+      "page": 53,
+      "text": "Eliminating Left Recursion From SDT's.. ➢ The actions are executed in the same order in any left - to - right parse, top - down or bottom - up. ➢ The \"trick\" for eliminating left recursion is to take two productions A → A α | β ➢ It generate strings consisting of a β and any number of α ‘s & replace them by productions that generate the same strings using a new non - terminal R of the first production: A → β R R → α β | ɛ ➢ If β does not begin with A , then A no longer has a left - recursive production. ➢ In regular - definition, with both sets of productions, A is defined by β ( α )* 53"
+    },
+    {
+      "page": 54,
+      "text": "Eliminating Left Recursion From SDT's.. ➢ Ex. Following E - productions from an SDT for translating infix expressions into postfix notation: E → E 1 + T { print (‘+’); } E → T ➢ If we apply the standard transformation to E, the remainder of the left - recursive production is α = + T { print (‘+’); } and β the body of the other production is T. If we introduce R for the remainder of E, we got: E → T R R → + T { print (‘+’); } R R → ɛ 54"
+    },
+    {
+      "page": 55,
+      "text": "SDT’s for L - Attributed Definitions ➢ First, we assume that the underlying grammar can be parsed top - down. Rules for turning an L - attributed SDD into an SDT : 1. Embed the action that computes the inherited attributes for a non - terminal A immediately before that occurrence of A in the body of the production. If several inherited attributes for A depend on one another in an acyclic fashion, order the evaluation of attributes so that those needed first are computed first. 2. Place the actions that compute a synthesized attribute for the head of a production at the end of the body of that production. 55"
+    },
+    {
+      "page": 56,
+      "text": "SDT’s for L - Attributed Definitions.. ➢ We shall illustrate these principle with an extended example. ➢ This is about the generation of intermediate code for a typical programming - language construct: a form of while - statement. S → while ( C ) S 1 ➢ S is the non - terminal that generates all kinds of statements, presumably including if - statements, assignment statements, and others. ➢ C stands for a conditional expression - a Boolean expression that evaluates to true or false. ➢ The meaning of our while - statement is that the conditional C is evaluated. ➢ If true, control goes to the beginning of the code for S 1 ➢ If false, then control goes to the code that follows the while - statement's code. 56"
+    },
+    {
+      "page": 57,
+      "text": "➢ We use the following attributes to generate the proper intermediate code: ➢ The inherited attribute S.next labels the beginning of the code that must be executed after S is finished. ➢ The synthesized attribute S.code is the sequence of intermediate - code steps that implements a statement S and ends with a jump to S.next . SDT’s for L - Attributed Definitions… 57"
+    },
+    {
+      "page": 58,
+      "text": "➢ We use the following attributes to generate the proper intermediate code: ➢ The inherited attribute C.true labels the beginning of the code that must be executed if C is true. ➢ The inherited attribute C.false labels the beginning of the code that must be executed if C is false. ➢ The synthesized attribute C. code is the sequence of intermediate - code steps that implements the condition C and jumps either to C .true or to C.false depending on whether C is true or false. SDT’s for L - Attributed Definitions… 58"
+    },
+    {
+      "page": 59,
+      "text": "➢ We use the following attributes to generate the proper intermediate code: ➢ The function new generates new labels. ➢ The variables L 1 and L 2 hold labels that we need in the code. ➢ L 1 is the beginning of the code for the while - statement, and we need to arrange that S 1 jumps there after it finishes. ➢ That is why we set S 1 .next to L 1 . ➢ L 2 is the beginning of the code for S 1 , and it becomes the value of C.true , because we branch there when C is true. SDT’s for L - Attributed Definitions… 59"
+    },
+    {
+      "page": 60,
+      "text": "➢ We use the following attributes to generate the proper intermediate code: ➢ C.false is set to S. next, because when the condition is false, we execute whatever code must follow the code for S. ➢ We use ǁ as the symbol for concatenation of intermediate - code fragments. ➢ The value of S.code thus begins with the label L 1 , then the code for condition C, another label L 2 , and the code for S 1 . SDT’s for L - Attributed Definitions… 60"
+    },
+    {
+      "page": 61,
+      "text": "SDT’s for L - Attributed Definitions… 61 ➢ This SDD is L - attributed. When we convert it into an SDT, the only remaining issue is how to handle the labels L 1 & L 2 , which are variables, and not attributes. ➢ Treat actions as dummy non - terminals, then such variables can be treated as the synthesized attributes of dummy non - terminals. ➢ L 1 and L 2 do not depend on any other attributes, they can be assigned to the first action in the production. ➢ The resulting SDT with embedded actions that implements this L - attributed definition:"
+    }
+  ]
+}

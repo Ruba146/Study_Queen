@@ -63,3 +63,7 @@ The production server serves the built React application and API on the same Ren
 ## Chapter 4 source note
 
 The supplied Chapter 4 PDF in `public/documents` has 152 pages. Its contents move from section 4.6 (LR parsing) directly to section 4.8 (Using Ambiguous Grammars); it does not include section 4.7. The nine lesson navigation items remain available. LR(1) and LALR lessons are supplemental course material and have no matching pages in this PDF.
+
+## Question bank practice
+
+Each of Chapters 4, 5, and 6 includes 20 multiple-choice questions, 20 true/false questions, and 20 written/application prompts. Diagram practice includes the original 10 tasks plus 22 additional Chapter 4, 17 additional Chapter 5, and 25 additional Chapter 6 tasks from the expanded solved-drawing set. Model answers open as colorful, responsive SVG diagrams inside the question card rather than full PDF page screenshots. The supplied question-bank and practice PDFs are served from `public/documents`.

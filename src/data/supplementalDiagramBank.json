@@ -1,0 +1,580 @@
+{
+  "questions": [
+    {
+      "chapter": 4,
+      "number": "4-S01",
+      "q": "Compiler front-end / parser pipeline. The lexical analyzer supplies tokens to the parser. The parser returns a parse tree to the rest of the front end. The Symbol Table is shared by the front-end components.",
+      "prompt": "Compiler front-end / parser pipeline",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "Source Program\n|\nv\n+------------------+ tokens +----------+ parse tree +------------------+\n| Lexical Analyzer | ----------------> | Parser | -----------------> | Rest of Front End|\n+------------------+ +----------+ +------------------+\n^ ^ |\n| | v\n+-------------+--------------------+ +--------------------------+\n| | Intermediate |\n| | Representation |\n| +--------------------------+\n+-------------+\n| Symbol Table|\n+-------------+\n(lexical analyzer, parser, and the rest of the front end access it)",
+      "sourcePage": 2
+    },
+    {
+      "chapter": 4,
+      "number": "4-S02",
+      "q": "Parse tree for -(id + id). Root applies E -> -E. Its child applies E -> (E). The inner E applies E -> E + E, and both operands apply E -> id.",
+      "prompt": "Parse tree for -(id + id)",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "E\n/ \\\n- E\n/ | \\\\\n( E )\n/|\\\\\nE + E\n| |\nid id\nYield: - ( id + id )",
+      "sourcePage": 3
+    },
+    {
+      "chapter": 4,
+      "number": "4-S03",
+      "q": "Parse tree with precedence. Multiplication is nested inside T, so it binds more tightly than addition. The left operand of + is id; the right T is T * F.",
+      "prompt": "Parse tree with precedence",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "E\n/ | \\\\\nE + T\n| /|\\\\\nT T * F\n| | |\nF F id\n| |\nid id\nYield: id + id * id",
+      "sourcePage": 4
+    },
+    {
+      "chapter": 4,
+      "number": "4-S04",
+      "q": "Two parse trees for ambiguous grammar. Tree 1 groups addition first: (id + id) * id. Tree 2 groups multiplication first: id + (id * id). Both derive the same token string.",
+      "prompt": "Two parse trees for ambiguous grammar",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "TREE 1: (id + id) * id TREE 2: id + (id * id)\nE E\n/ | \\\\ / | \\\\\nE * E E + E\n/ | \\\\ | | /|\\\\\nE + E id id E * E\n| | | |\nid id id id\nThe precedence-respecting structure is TREE 2.",
+      "sourcePage": 5
+    },
+    {
+      "chapter": 4,
+      "number": "4-S05",
+      "q": "Leftmost and rightmost derivations. For the grammar E -> E + E | id, both derivations produce the same parse tree. Leftmost replaces the leftmost non-terminal first; rightmost replaces the rightmost first.",
+      "prompt": "Leftmost and rightmost derivations",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "LEFTMOST: RIGHTMOST:\nE E\n=> E + E => E + E\n=> id + E => E + id\n=> id + id => id + id\nParse tree:\nE\n/ | \\\\\nE + E\n| |\nid id\nYield: id + id",
+      "sourcePage": 6
+    },
+    {
+      "chapter": 4,
+      "number": "4-S06",
+      "q": "Dangling-else parse trees. Two attachments are possible. Tree 1 attaches else to the inner if. Tree 2 attaches else to the outer if. This is the classic dangling-else ambiguity.",
+      "prompt": "Dangling-else parse trees",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "TREE 1: ELSE ATTACHED TO INNER IF\nS\n|-- if E1 then\n|-- S\n|-- if E2 then S1 else S2\nTREE 2: ELSE ATTACHED TO OUTER IF\nS\n|-- if E1 then S else S2\n|-- S\n|-- if E2 then S1\nS1 = other; S2 = other",
+      "sourcePage": 7
+    },
+    {
+      "chapter": 4,
+      "number": "4-S07",
+      "q": "Eliminate immediate left recursion. For A -> A alpha | beta, use A -> beta A′ and A′ -> alpha A′ | epsilon. Apply this to E and T.",
+      "prompt": "Eliminate immediate left recursion",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "BEFORE:\nE -> E + T | T\nT -> T * F | F\nF -> (E) | id\nAFTER:\nE -> T E′\nE′ -> + T E′ | epsilon\nT -> F T′\nT′ -> * F T′ | epsilon\nF -> (E) | id",
+      "sourcePage": 8
+    },
+    {
+      "chapter": 4,
+      "number": "4-S08",
+      "q": "Left factoring. The common prefix is `if E then S`. Move the two alternatives after that prefix to S′. Keep the alternative `a` unchanged.",
+      "prompt": "Left factoring",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "BEFORE:\nS -> if E then S else S | if E then S | a\nCOMMON PREFIX:\nif E then S\nAFTER:\nS -> if E then S S′ | a\nS′ -> else S | epsilon",
+      "sourcePage": 9
+    },
+    {
+      "chapter": 4,
+      "number": "4-S09",
+      "q": "Recursive-descent call tree. For input id + id * id, calls follow the non-left-recursive grammar. E′ selects + once and then epsilon; T′ selects * once and then epsilon.",
+      "prompt": "Recursive-descent call tree",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "E\n└─ T E′\n├─ T\n│ ├─ F -> id\n│ └─ T′ -> epsilon (lookahead +)\n└─ E′ -> + T E′\n├─ T\n│ ├─ F -> id\n│ └─ T′ -> * F T′\n│ ├─ F -> id\n│ └─ T′ -> epsilon\n└─ E′ -> epsilon (lookahead $)\nSelected input: id + id * id",
+      "sourcePage": 10
+    },
+    {
+      "chapter": 4,
+      "number": "4-S10",
+      "q": "FIRST sets. FIRST of a sequence is determined by its leftmost possible terminal. E and T inherit FIRST from T and F respectively. E′ and T′ can also derive epsilon.",
+      "prompt": "FIRST sets",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "Grammar:\nE -> T E′ E′ -> + T E′ | epsilon\nT -> F T′ T′ -> * F T′ | epsilon\nF -> ( E ) | id\nNON-TERMINAL FIRST\nE { (, id }\nE′ { +, epsilon }\nT { (, id }\nT′ { *, epsilon }\nF { (, id }\nReason: F begins with '(' or id; E′ begins with '+' or epsilon;\nT′ begins with '*' or epsilon.",
+      "sourcePage": 11
+    },
+    {
+      "chapter": 4,
+      "number": "4-S11",
+      "q": "FOLLOW sets. Initialize FOLLOW(E) with $. In F -> (E), add ). Propagate FIRST of suffixes and FOLLOW of the head when the suffix can vanish.",
+      "prompt": "FOLLOW sets",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "FINAL FOLLOW SETS\nFOLLOW(E) = { ), $ }\nFOLLOW(E′) = { ), $ }\nFOLLOW(T) = { +, ), $ }\nFOLLOW(T′) = { +, ), $ }\nFOLLOW(F) = { *, +, ), $ }\nKey propagation:\nE is the start symbol => $ in FOLLOW(E)\nF -> ( E ) => ) in FOLLOW(E)\nE -> T E′ => + enters FOLLOW(T); FOLLOW(E) passes to E′\nT -> F T′ => * enters FOLLOW(F); FOLLOW(T) passes to T′\nT′ can vanish, so FOLLOW(T) passes to FOLLOW(F).",
+      "sourcePage": 12
+    },
+    {
+      "chapter": 4,
+      "number": "4-S12",
+      "q": "LL(1) predictive parsing table. Use FIRST of each production body. For epsilon productions, place the production in columns belonging to FOLLOW of the left-hand non-terminal.",
+      "prompt": "LL(1) predictive parsing table",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "id + * ( ) $\nE E->TE′ error error E->TE′ error error\nE′ error E′->+TE′ error error E′->ε E′->ε\nT T->FT′ error error T->FT′ error error\nT′ error T′->ε T′->*FT′ error T′->ε T′->ε\nF F->id error error F->(E) error error\nNo table cell contains more than one production: grammar is LL(1).",
+      "sourcePage": 13
+    },
+    {
+      "chapter": 4,
+      "number": "4-S13",
+      "q": "Nonrecursive predictive parser trace. Stack top is shown at the right. Each expansion replaces the top non-terminal; matching a terminal consumes the same input token.",
+      "prompt": "Nonrecursive predictive parser trace",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "STACK (top right) INPUT ACTION\n$ E id + id * id $ E -> T E′\n$ E′ T id + id * id $ T -> F T′\n$ E′ T′ F id + id * id $ F -> id\n$ E′ T′ id id + id * id $ match id\n$ E′ T′ + id * id $ T′ -> epsilon\n$ E′ + id * id $ E′ -> + T E′\n$ E′ T + + id * id $ match +\n$ E′ T id * id $ T -> F T′\n$ E′ T′ F id * id $ F -> id\n$ E′ T′ id id * id $ match id\n$ E′ T′ * id $ T′ -> * F T′\n$ E′ T′ F * * id $ match *\n$ E′ T′ F id $ F -> id\n$ E′ T′ id id $ match id\n$ E′ T′ $ T′ -> epsilon\n$ E′ $ E′ -> epsilon\n$ $ accept",
+      "sourcePage": 14
+    },
+    {
+      "chapter": 4,
+      "number": "4-S14",
+      "q": "Predictive parsing tree. The tree follows E -> T E′; the first T is id with T′=epsilon. The second T contains id * id. Both tails are shown explicitly.",
+      "prompt": "Predictive parsing tree",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "E\n├── T\n│ ├── F -> id\n│ └── T′ -> epsilon\n└── E′\n├── +\n├── T\n│ ├── F -> id\n│ └── T′\n│ ├── *\n│ ├── F -> id\n│ └── T′ -> epsilon\n└── E′ -> epsilon\nYield: id + id * id",
+      "sourcePage": 15
+    },
+    {
+      "chapter": 4,
+      "number": "4-S15",
+      "q": "Panic-mode error recovery. The parser detects an unexpected * after `id +`. It discards tokens until the synchronizing token `;`, then resumes with the next statement.",
+      "prompt": "Panic-mode error recovery",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "TOKEN STREAM:\nid + * id ; id = 5 ;\n^\nERROR: * is not valid where an operand is expected\nDISCARD: * id\nSYNCHRONIZE: ;\nRESUME: id = 5 ;\nFLOW:\nParse -> error? --yes--> discard tokens until ';'\n-> consume synchronizing ';'\n-> resume parsing next statement",
+      "sourcePage": 16
+    },
+    {
+      "chapter": 4,
+      "number": "4-S16",
+      "q": "Phrase-level error recovery. A missing semicolon is repaired by insertion. An extraneous semicolon can be deleted, but the second expression still needs an operand; here `id` is used as the illustrative inserted operand.",
+      "prompt": "Phrase-level error recovery",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "A) ORIGINAL: x = y + 1\nINSERT: ;\nCORRECTED: x = y + 1 ;\nB) ORIGINAL: x = y + ;\nDELETE: the premature ;\nINSERT: id (example operand; the question supplies none)\nCORRECTED: x = y + id ;\nPhrase-level recovery performs local token edits.",
+      "sourcePage": 17
+    },
+    {
+      "chapter": 4,
+      "number": "4-S17",
+      "q": "Handle pruning. Reduce the rightmost handle at each step, following the reverse of a rightmost derivation. Production numbers: 1 E->E+T, 2 E->T, 3 T->T*F, 4 T->F, 5 F->id.",
+      "prompt": "Handle pruning",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "id + id * id\nid + id * F (5: F -> id)\nid + F * F (5: F -> id)\nid + T * F (4: T -> F)\nid + T (3: T -> T * F)\nF + T (5: F -> id)\nT + T (4: T -> F)\nE + T (2: E -> T)\nE (1: E -> E + T)\nStart symbol reached: E",
+      "sourcePage": 18
+    },
+    {
+      "chapter": 4,
+      "number": "4-S18",
+      "q": "Shift-reduce parsing trace. The trace uses productions 1 through 5 listed below. Shift each token, then reduce handles from the bottom-up structure.",
+      "prompt": "Shift-reduce parsing trace",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "1 E -> E + T 2 E -> T 3 T -> T * F\n4 T -> F 5 F -> id\nSTACK INPUT ACTION\n$ id + id * id $ shift id\n$ id + id * id $ reduce 5: F->id\n$ F + id * id $ reduce 4: T->F\n$ T + id * id $ reduce 2: E->T\n$ E + id * id $ shift +\n$ E + id * id $ shift id\n$ E + id * id $ reduce 5: F->id\n$ E + F * id $ reduce 4: T->F\n$ E + T * id $ shift *\n$ E + T * id $ shift id\n$ E + T * id $ reduce 5: F->id\n$ E + T * F $ reduce 3: T->T*F\n$ E + T $ reduce 1: E->E+T\n$ E $ accept",
+      "sourcePage": 19
+    },
+    {
+      "chapter": 4,
+      "number": "4-S19",
+      "q": "LR(0) item-set automaton. Augment the grammar with S′->S. These seven states form the canonical LR(0) collection. Each arrow is a goto transition.",
+      "prompt": "LR(0) item-set automaton",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "I0: S′->.S S->.CC C->.cC C->.d\nI1: S′->S.\nI2: S->C.C C->.cC C->.d\nI3: C->c.C C->.cC C->.d\nI4: C->d.\nI5: S->CC.\nI6: C->cC.\nTRANSITIONS:\nI0 --S--> I1 I0 --C--> I2 I0 --c--> I3 I0 --d--> I4\nI2 --C--> I5 I2 --c--> I3 I2 --d--> I4\nI3 --C--> I6 I3 --c--> I3 I3 --d--> I4\nAccepting state: I1 (S′ -> S.)",
+      "sourcePage": 20
+    },
+    {
+      "chapter": 4,
+      "number": "4-S20",
+      "q": "SLR ACTION / GOTO table. Number reductions: r1 S->CC; r2 C->cC; r3 C->d. FOLLOW(C)={c,d,$}. The completed item S′->S. accepts on $.",
+      "prompt": "SLR ACTION / GOTO table",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "STATE | ACTION c | ACTION d | ACTION $ | GOTO S | GOTO C\n0 | s3 | s4 | | 1 | 2\n1 | | | acc | |\n2 | s3 | s4 | | | 5\n3 | s3 | s4 | | | 6\n4 | r3 | r3 | r3 | |\n5 | | | r1 | |\n6 | r2 | r2 | r2 | |\ns = shift; r = reduce; acc = accept; blank = error.",
+      "sourcePage": 21
+    },
+    {
+      "chapter": 4,
+      "number": "4-S21",
+      "q": "LR(1) and LALR state merge. LR(1) states with identical LR(0) cores are merged by unioning lookaheads. The following canonical LR(1) sets show the essential lookaheads for this grammar.",
+      "prompt": "LR(1) and LALR state merge",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "I0: [S′->.S,$] [S->.CC,$] [C->.cC,{c,d}] [C->.d,{c,d}]\nI1: [S′->S.,$]\nI2: [S->C.C,$] [C->.cC,$] [C->.d,$]\nI3: [C->c.C,{c,d}] [C->.cC,{c,d}] [C->.d,{c,d}]\nI4: [C->d.,{c,d}]\nI5: [S->CC.,$]\nI6: [C->c.C,$] [C->.cC,$] [C->.d,$]\nI7: [C->d.,$]\nI8: [C->cC.,{c,d}]\nI9: [C->cC.,$]\nLALR CORE MERGES:\nI3 + I6 -> L3: [C->c.C,{c,d,$}] [C->.cC,{c,d,$}] [C->.d,{c,d,$}]\nI4 + I7 -> L4: [C->d.,{c,d,$}]\nI8 + I9 -> L8: [C->cC.,{c,d,$}]\nOther states remain distinct.",
+      "sourcePage": 22
+    },
+    {
+      "chapter": 4,
+      "number": "4-S22",
+      "q": "Precedence and associativity tree. Multiplication binds more tightly, so it forms a T-level subtree. Addition and subtraction are left-associative, so the first addition is grouped before subtraction.",
+      "prompt": "Precedence and associativity tree",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "Expression: id + id * id - id\nGrouping: (id + (id * id)) - id\n-\n/ \\\\\n+ id\n/ \\\\\nid *\n/ \\\\\nid id\nPrecedence: * > +, -\nAssociativity at equal level: + and - are LEFT associative.",
+      "sourcePage": 23
+    },
+    {
+      "chapter": 5,
+      "number": "5-S01",
+      "q": "Annotated parse tree: synthesized values. Evaluate bottom-up. digit.lexval values are 3, 5, and 4. The multiplication subtree gives 15; then 15 + 4 = 19.",
+      "prompt": "Annotated parse tree: synthesized values",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "L.val = 19\n└── E.val = 19 E -> E1 + T\n├── E1.val = 15 E1 -> T\n│ └── T.val = 15 T -> T1 * F\n│ ├── T1.val = 3 T1 -> F\n│ │ └── F.val = 3 F -> digit\n│ │ └── digit.lexval = 3\n│ └── F.val = 5 F -> digit\n│ └── digit.lexval = 5\n├── +\n└── T.val = 4 T -> F -> digit\n└── F.val = 4\n└── digit.lexval = 4\nFinal: L.val = E.val = 15 + 4 = 19",
+      "sourcePage": 24
+    },
+    {
+      "chapter": 5,
+      "number": "5-S02",
+      "q": "Inherited and synthesized values in T′. Start with the left operand 3 as the inherited value. Each following factor multiplies the inherited value; the epsilon tail returns it as syn.",
+      "prompt": "Inherited and synthesized values in T′",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "T -> F T′\nF.val = 3 ---> T′.inh = 3\nT′ -> * F T1′\nF.val = 5 ---> T1′.inh = 3 × 5 = 15\nT1′ -> * F T2′\nF.val = 7 ---> T2′.inh = 15 × 7 = 105\nT2′ -> epsilon:\nT2′.syn = T2′.inh = 105\nT1′.syn = T2′.syn = 105\nT′.syn = T1′.syn = 105\nT.val = T′.syn = 105\nResult: 3 * 5 * 7 = 105",
+      "sourcePage": 25
+    },
+    {
+      "chapter": 5,
+      "number": "5-S03",
+      "q": "Dependency graph for multiplication SDD. Each arrow points from an input attribute to the attribute it computes. Parse-tree edges are not dependency edges.",
+      "prompt": "Dependency graph for multiplication SDD",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "F_left.val --------------------> T′.inh\n| \\\\\n| \\\\\nF_right.val --------------------> T1′.inh\n| |\n| v\n| T1′.syn (epsilon returns inh)\n| |\nv v\nT′.syn <---+\n|\nv\nT.val\nFor 3*5: F_left.val=3, F_right.val=5,\nT1′.inh=3*5=15, T1′.syn=15, T′.syn=15, T.val=15.",
+      "sourcePage": 26
+    },
+    {
+      "chapter": 5,
+      "number": "5-S04",
+      "q": "Topological evaluation order. A valid order must place every source before its dependent node. One valid order is A, B, C, D, E.",
+      "prompt": "Topological evaluation order",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "A -----> C -----> D\n^\n|\nB --------+\n|\n+----------------> E\nOne valid topological order:\nA, B, C, D, E\n(Also valid: B, A, C, E, D.)",
+      "sourcePage": 27
+    },
+    {
+      "chapter": 5,
+      "number": "5-S05",
+      "q": "Circular attribute dependency. A.s needs B.i and B.i needs A.s. The graph is a directed cycle, so no topological ordering exists.",
+      "prompt": "Circular attribute dependency",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "+---------+\n| v\nA.s ------> B.i\n^ |\n+---------+\nEdges: B.i -> A.s and A.s -> B.i\nCycle: A.s -> B.i -> A.s\nResult: no valid evaluation order; topological sort cannot remove all nodes.",
+      "sourcePage": 28
+    },
+    {
+      "chapter": 5,
+      "number": "5-S06",
+      "q": "S-attributed postorder evaluation. Postorder visits children before their parent. The evaluation order for the parse structure of id+id is shown below; attribute values are computed bottom-up.",
+      "prompt": "S-attributed postorder evaluation",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "E (6)\n/ | \\\\\nE (3) + T (5)\n| |\nT (2) id (4)\n|\nid (1)\nEvaluation order: left id, left T, left E, right id, right T, root E.\nAll attributes are synthesized; evaluate by postorder.",
+      "sourcePage": 29
+    },
+    {
+      "chapter": 5,
+      "number": "5-S07",
+      "q": "L-attributed dependency directions. An inherited attribute of a body symbol depends only on the head and earlier symbols to its left. Evaluate the body from left to right.",
+      "prompt": "L-attributed dependency directions",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "A.i ---> X1.i ---> [evaluate X1] ---> X1.s\n| |\n| v\n+-------------------------------> X2.i ---> [evaluate X2] ---> X2.s\n| |\n+---------------------------------------------------------> X3.i ---> [evaluate X3] ---> X3.s\n|\nv\nA.s\nExplicit dependencies:\nA.i -> X1.i; A.i -> X2.i; X1.s -> X2.i;\nA.i -> X3.i; X2.s -> X3.i; X3.s -> A.s.",
+      "sourcePage": 30
+    },
+    {
+      "chapter": 5,
+      "number": "5-S08",
+      "q": "Inherited versus synthesized flow. Inherited information flows from the parent to a child or from a left sibling. Synthesized information flows from children upward to the parent.",
+      "prompt": "Inherited versus synthesized flow",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "A\n[A.i, A.s]\n/ \\\\\nB C\n[B.i,B.s] [C.i,C.s]\nINHERITED (down / left-to-right):\nA.i -> B.i\nA.i -> C.i\nB.s -> C.i\nSYNTHESIZED (up):\nB.s -> A.s\nC.s -> A.s\nLegend: downward/sideways = inherited; upward = synthesized.",
+      "sourcePage": 31
+    },
+    {
+      "chapter": 5,
+      "number": "5-S09",
+      "q": "Syntax tree for a + b * c. The operator is an interior node and operands are leaves. Multiplication is grouped below the right child of addition.",
+      "prompt": "Syntax tree for a + b * c",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "+\n/ \\\\\na *\n/ \\\\\nb c\nRoot: + Leaves: a, b, c",
+      "sourcePage": 32
+    },
+    {
+      "chapter": 5,
+      "number": "5-S10",
+      "q": "Syntax tree for (a + b) * c. Parentheses force a+b to be the left operand of multiplication. Parentheses themselves are not syntax-tree nodes.",
+      "prompt": "Syntax tree for (a + b) * c",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "*\n/ \\\\\n+ c\n/ \\\\\na b\nRoot: *; left subtree: a+b.",
+      "sourcePage": 33
+    },
+    {
+      "chapter": 5,
+      "number": "5-S11",
+      "q": "Nested-array type-expression tree. The outer array has 2 elements; each element is an array of 3 integers.",
+      "prompt": "Nested-array type-expression tree",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "array\n/ \\\\\nbound=2 array\n/ \\\\\nbound=3 integer\nType: array(2, array(3, integer))",
+      "sourcePage": 34
+    },
+    {
+      "chapter": 5,
+      "number": "5-S12",
+      "q": "Function type-expression tree. The function constructor takes the parameter product as its input type and boolean as its result type.",
+      "prompt": "Function type-expression tree",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "->\n/ \\\\\nx boolean\n/ \\\\\ninteger real\nType: (integer x real) -> boolean",
+      "sourcePage": 35
+    },
+    {
+      "chapter": 5,
+      "number": "5-S13",
+      "q": "Postfix translation scheme. Place print actions at the right end of each production. Digits are printed when reduced; operators print after both operands.",
+      "prompt": "Postfix translation scheme",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "E -> E + T { print('+') } | T\nT -> T * F { print('*') } | F\nF -> digit { print(digit.lexval) }\nFor 3 + 4 * 5, reduction/action order:\nprint 3; print 4; print 5; print *; print +\nPOSTFIX OUTPUT: 3 4 5 * +",
+      "sourcePage": 36
+    },
+    {
+      "chapter": 5,
+      "number": "5-S14",
+      "q": "Parser-stack execution of postfix SDT. For `3+4`, print each digit when its digit is reduced, then print `+` after reducing E->E+T. Stack top is shown at right.",
+      "prompt": "Parser-stack execution of postfix SDT",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "STACK INPUT ACTION / OUTPUT\n$ 3 + 4 $ shift 3\n$ 3 + 4 $ reduce T -> digit; print 3\n$ T + 4 $ shift +\n$ T + 4 $ shift 4\n$ T + 4 $ reduce T -> digit; print 4\n$ T + T $ reduce E -> E + T; print +\n$ E $ accept\nPOSTFIX OUTPUT: 3 4 +",
+      "sourcePage": 37
+    },
+    {
+      "chapter": 5,
+      "number": "5-S15",
+      "q": "Semantic actions inside productions. Actions belong after the translated operands. The resulting translation is postfix; the action order for 3+4*5 is digits first, then * then +.",
+      "prompt": "Semantic actions inside productions",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "E -> E + T { print('+') } | T\nT -> T * F { print('*') } | F\nF -> digit { print(digit.lexval) }\nACTION TRACE:\n1 print(3)\n2 print(4)\n3 print(5)\n4 print(*) after T -> T * F\n5 print(+) after E -> E + T\nOUTPUT: 3 4 5 * +",
+      "sourcePage": 38
+    },
+    {
+      "chapter": 5,
+      "number": "5-S16",
+      "q": "Eliminate left recursion from an SDT. Transform E->E+T with a tail non-terminal. Put the print action after T and before the recursive E′ so each operator follows its right operand.",
+      "prompt": "Eliminate left recursion from an SDT",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "ORIGINAL:\nE -> E + T { print('+') } | T\nTRANSFORMED:\nE -> T E′\nE′ -> + T { print('+') } E′ | epsilon\nT -> id\nFor id + id + id:\nprint(id), print(id), print(+), print(id), print(+)\nPostfix: id id + id +",
+      "sourcePage": 39
+    },
+    {
+      "chapter": 5,
+      "number": "5-S17",
+      "q": "L-attributed SDT for 3 * 5. The first factor supplies T′.inh=3. The second factor updates the inherited value to 15; the epsilon production synthesizes it back up.",
+      "prompt": "L-attributed SDT for 3 * 5",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "T\n├── F.val = 3\n└── T′.inh = 3\n├── *\n├── F.val = 5\n└── T1′.inh = 3 × 5 = 15\n└── T1′ -> epsilon\nT1′.syn = 15\nReturn flow: T1′.syn=15 -> T′.syn=15 -> T.val=15\nAction order: F(3), pass inh=3, F(5), compute inh=15,\nepsilon returns syn=15, T receives 15.",
+      "sourcePage": 40
+    },
+    {
+      "chapter": 6,
+      "number": "6-S01",
+      "q": "Syntax tree for x + y * z. The multiplication is evaluated before addition, so `*` is the right child of the root `+`.",
+      "prompt": "Syntax tree for x + y * z",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "+\n/ \\\\\nx *\n/ \\\\\ny z",
+      "sourcePage": 41
+    },
+    {
+      "chapter": 6,
+      "number": "6-S02",
+      "q": "DAG with common subexpression. There is one shared node for b-c. That node is used by both multiplications. The repeated identifier a is also represented by one leaf in a DAG.",
+      "prompt": "DAG with common subexpression",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "(+) ROOT\n/ \\\\\n(+) (*)\n/ \\\\ / \\\\\na (*) (-) d\n/ \\\\ ^\na (-)-+\n/ \\\\\nb c\nShared node (-) = b-c has two parents: the left * and the right *.\nThe identifier a is one shared leaf used twice.",
+      "sourcePage": 42
+    },
+    {
+      "chapter": 6,
+      "number": "6-S03",
+      "q": "Value-number record table for i = i + 10. Create one record per unique node. The identifier leaf is reused in the right-hand expression and as the assignment destination.",
+      "prompt": "Value-number record table for i = i + 10",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "DAG:\n(=)\n/ \\\\\nid(i) (+)\n/ \\\\\nid(i) num(10)\nVALUE-NUMBER RECORDS\nNo. | op | arg1 | arg2 | lexical value\n1 | id | - | - | i\n2 | num | - | - | 10\n3 | + | 1 | 2 | -\n4 | = | 1 | 3 | -",
+      "sourcePage": 43
+    },
+    {
+      "chapter": 6,
+      "number": "6-S04",
+      "q": "Syntax tree versus DAG for a + a. A syntax tree duplicates the two occurrences of a. A DAG has one a leaf connected to the + node in both operand positions.",
+      "prompt": "Syntax tree versus DAG for a + a",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "SYNTAX TREE DAG\n+ +\n/ \\\\ / \\\\\na a a a\n(two separate a leaves) (one shared a node referenced twice)\nSyntax tree: 3 nodes total, 2 identifier leaves.\nDAG: 2 unique nodes total, 1 identifier leaf with two parent-edges/uses.",
+      "sourcePage": 44
+    },
+    {
+      "chapter": 6,
+      "number": "6-S05",
+      "q": "Three-address code for x + y * z. Generate the multiplication first, then add x to its temporary result.",
+      "prompt": "Three-address code for x + y * z",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "Syntax tree: Three-address code:\n+ t1 = y * z\n/ \\\\ t2 = x + t1\nx *\n/ \\\\\ny z\nOperation-to-result mapping:\n* node -> t1\n+ node -> t2",
+      "sourcePage": 45
+    },
+    {
+      "chapter": 6,
+      "number": "6-S06",
+      "q": "Three-address instruction forms. These are representative forms from the lecture. Indexed-copy includes both read and write forms. Address/pointer operations include address-of and dereference.",
+      "prompt": "Three-address instruction forms",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "CATEGORY EXAMPLE\nBinary assignment x = y + z\nUnary assignment x = minus y\nCopy x = y\nUnconditional jump goto L1\nConditional jump if x goto L1\nRelational conditional jump if x < y goto L1\nIndexed copy (read) x = y[i]\nIndexed copy (write) x[i] = y\nAddress-of x = &y\nPointer load x = *y\nPointer store *x = y",
+      "sourcePage": 46
+    },
+    {
+      "chapter": 6,
+      "number": "6-S07",
+      "q": "Quadruples for repeated expression. The given TAC evaluates the two occurrences separately. For a=b*-c+b*-c, create one temporary for each unary minus and each multiplication, then add.",
+      "prompt": "Quadruples for repeated expression",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "THREE-ADDRESS CODE\nt1 = minus c\nt2 = b * t1\nt3 = minus c\nt4 = b * t3\nt5 = t2 + t4\na = t5\nQUADRUPLES\nNo | op | arg1 | arg2 | result\n0 | minus | c | | t1\n1 | * | b | t1 | t2\n2 | minus | c | | t3\n3 | * | b | t3 | t4\n4 | + | t2 | t4 | t5\n5 | = | t5 | | a",
+      "sourcePage": 47
+    },
+    {
+      "chapter": 6,
+      "number": "6-S08",
+      "q": "Quadruple field mapping. A quadruple has four fields: op, arg1, arg2, result. A unary instruction leaves arg2 unused.",
+      "prompt": "Quadruple field mapping",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "INSTRUCTION: x = y + z\nop arg1 arg2 result\n+ y z x\nINSTRUCTION: t = minus y\nop arg1 arg2 result\nminus y t\nThe destination is always in result.",
+      "sourcePage": 48
+    },
+    {
+      "chapter": 6,
+      "number": "6-S09",
+      "q": "Triples for a + a*(b-c) + (b-c)*d. Number each operation. The common subexpression b-c is computed once and its triple position (0) is referenced by both multiplications.",
+      "prompt": "Triples for a + a*(b-c) + (b-c)*d",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "No | op | arg1 | arg2\n0 | - | b | c\n1 | * | a | (0)\n2 | + | a | (1)\n3 | * | (0) | d\n4 | + | (2) | (3)\nFinal expression result is triple (4).\n(0) is the shared b-c result.",
+      "sourcePage": 49
+    },
+    {
+      "chapter": 6,
+      "number": "6-S10",
+      "q": "Indirect triples. The triple records stay fixed. A separate instruction list holds pointers to their positions. Reordering this list changes execution order without moving records.",
+      "prompt": "Indirect triples",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "TRIPLE RECORDS\n0: (-, b, c)\n1: (*, a, (0))\n2: (*, (0), d)\nINSTRUCTION / POINTER LIST (original)\nposition 0 -> triple 0\nposition 1 -> triple 1\nposition 2 -> triple 2\nREORDERED POINTER LIST (records unchanged)\nposition 0 -> triple 0\nposition 1 -> triple 2\nposition 2 -> triple 1\nBoth multiplications still reference triple (0).",
+      "sourcePage": 50
+    },
+    {
+      "chapter": 6,
+      "number": "6-S11",
+      "q": "Convert TAC to SSA. Every assignment gets a new version. Uses refer to the most recently assigned version at that point.",
+      "prompt": "Convert TAC to SSA",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "ORIGINAL SSA\np = a + b p1 = a + b\nq = p - c q1 = p1 - c\np = q * d p2 = q1 * d\np = e - p p3 = e - p2\nq = p + q q2 = p3 + q1\nDistinct definitions: p1,p2,p3 and q1,q2.",
+      "sourcePage": 51
+    },
+    {
+      "chapter": 6,
+      "number": "6-S12",
+      "q": "Type-expression tree for int[2][3]. The outer array has bound 2. Each of its elements has type array(3, integer).",
+      "prompt": "Type-expression tree for int[2][3]",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "array\n/ \\\\\nbound=2 array\n/ \\\\\nbound=3 integer\narray(2, array(3, integer))",
+      "sourcePage": 52
+    },
+    {
+      "chapter": 6,
+      "number": "6-S13",
+      "q": "Function and record type tree. The function input is a product of char and integer. Its result is a record with two named fields.",
+      "prompt": "Function and record type tree",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "->\n/ \\\\\nx record\n/ \\\\ / \\\\\nchar integer boolean float\n| |\nfield1 field2\nType: (char x integer) -> record { flag:boolean, score:float }\nField names shown as examples; types and constructors are the key structure.",
+      "sourcePage": 53
+    },
+    {
+      "chapter": 6,
+      "number": "6-S14",
+      "q": "Structural type equivalence. A and B have the same constructor and same bound/basic type. C differs in array bound (4 rather than 3), so it is not structurally equivalent.",
+      "prompt": "Structural type equivalence",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "A B C\narray array array\n| | |\n3 3 4\n| | |\ninteger integer integer\nA ≡ B (same constructor, bound, and element type)\nA ≠ C (array bound differs: 3 versus 4)",
+      "sourcePage": 54
+    },
+    {
+      "chapter": 6,
+      "number": "6-S15",
+      "q": "Storage layout for local names. Packed layout with no padding. Offset is the starting relative address; after each declaration, add its width.",
+      "prompt": "Storage layout for local names",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "MEMORY BLOCKS (byte offsets)\n0..3 a : int width 4\n4..11 b : float width 8\n12 c : char width 1\n13..16 d : int width 4\nSYMBOL TABLE\nName | Type | Width | Offset\na | int | 4 | 0\nb | float | 8 | 4\nc | char | 1 | 12\nd | int | 4 | 13\nTotal storage = 17 bytes.",
+      "sourcePage": 55
+    },
+    {
+      "chapter": 6,
+      "number": "6-S16",
+      "q": "Offset trace for declarations. Begin with offset=0. Each identifier is entered at the current offset, then offset is incremented by the width.",
+      "prompt": "Offset trace for declarations",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "Declaration offset before top.put(name,type,offset) offset after\nint x 0 top.put(x,int,0) 4\nchar flag 4 top.put(flag,char,4) 5\nfloat total 5 top.put(total,float,5) 13\nint count 13 top.put(count,int,13) 17\nFINAL SYMBOL TABLE\nx int width 4 offset 0\nflag char width 1 offset 4\ntotal float width 8 offset 5\ncount int width 4 offset 13",
+      "sourcePage": 56
+    },
+    {
+      "chapter": 6,
+      "number": "6-S17",
+      "q": "Record / class field layout. Field offsets are relative to the beginning of record R. Names must be distinct so each field can be identified unambiguously.",
+      "prompt": "Record / class field layout",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "RECORD R (packed)\n0..3 id int width 4\n4 grade char width 1\n5..12 average float width 8\nField table:\nName Type Width Offset\nid int 4 0\ngrade char 1 4\naverage float 8 5\nTotal record size = 13 bytes. Field names must be distinct.",
+      "sourcePage": 57
+    },
+    {
+      "chapter": 6,
+      "number": "6-S18",
+      "q": "Syntax tree and TAC for a = b + -c. The unary minus is a one-child operator. Generate its result first, use it in the addition, then assign the sum to a.",
+      "prompt": "Syntax tree and TAC for a = b + -c",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "SYNTAX TREE\n=\n/ \\\\\na +\n/ \\\\\nb minus\n|\nc\nTHREE-ADDRESS CODE\nt1 = minus c\nt2 = b + t1\na = t2",
+      "sourcePage": 58
+    },
+    {
+      "chapter": 6,
+      "number": "6-S19",
+      "q": "Incremental translation with gen(). The code generator emits instructions in evaluation order. Each gen call appends one instruction to the sequence.",
+      "prompt": "Incremental translation with gen()",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "Expression: x = a + b * c\n1) gen(t1 = b * c)\ncode = [ t1 = b * c ]\n2) gen(t2 = a + t1)\ncode = [ t1 = b * c, t2 = a + t1 ]\n3) gen(x = t2)\ncode = [ t1 = b * c, t2 = a + t1, x = t2 ]\nFINAL TAC:\nt1 = b * c\nt2 = a + t1\nx = t2",
+      "sourcePage": 59
+    },
+    {
+      "chapter": 6,
+      "number": "6-S20",
+      "q": "Address calculation for A[i][j]. Row-major addressing uses linear index i*number_of_columns+j. Multiply the linear index by the element width, then add the base address.",
+      "prompt": "Address calculation for A[i][j]",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "Given: columns=10, element width=4, base=100, i=2, j=3\nlinear index = i*10 + j = 2*10 + 3 = 23\nbyte offset = 23*4 = 92\nfinal address= 100 + 92 = 192\nTHREE-ADDRESS STEPS\nt1 = i * 10 -> 20\nt2 = t1 + j -> 23\nt3 = t2 * 4 -> 92\nt4 = 100 + t3 -> 192\nAddress of A[2][3] = 192",
+      "sourcePage": 60
+    },
+    {
+      "chapter": 6,
+      "number": "6-S21",
+      "q": "Type-checking result diagram. The lecture states integer + real yields real, and && expects two boolean operands. An int operand with && is a type error.",
+      "prompt": "Type-checking result diagram",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "EXPRESSION OPERAND TYPES VALID? RESULT\ninteger + real int, real YES real\nboolean && boolean bool, bool YES boolean\ninteger && boolean int, bool NO TYPE ERROR\nDecision:\nFor + : check arithmetic operand compatibility / type synthesis.\nFor &&: both operands must be boolean.",
+      "sourcePage": 61
+    },
+    {
+      "chapter": 6,
+      "number": "6-S22",
+      "q": "Widening and narrowing conversions. Widening int->real is intended to preserve information. Narrowing real->int can lose information.",
+      "prompt": "Widening and narrowing conversions",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "WIDENING\nint --------------------> real\ninformation intended to be preserved\nNARROWING\nreal --------------------> int\ninformation may be lost\nExamples: 5 -> 5.0 (widening); 5.7 -> 5 (possible loss).",
+      "sourcePage": 62
+    },
+    {
+      "chapter": 6,
+      "number": "6-S23",
+      "q": "Resolve overloaded function by signature. Match each call to the unique signature determined by the number and types of arguments.",
+      "prompt": "Resolve overloaded function by signature",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "OVERLOAD SIGNATURE CALL MATCH\ndisplay(integer) display(7) integer\ndisplay(real) display(2.5) real\ndisplay(integer, real) display(7,2.5) integer, real\nCall -> signature mapping:\ndisplay(7) ----> display(integer)\ndisplay(2.5) ----> display(real)\ndisplay(7,2.5) ----> display(integer, real)",
+      "sourcePage": 63
+    },
+    {
+      "chapter": 6,
+      "number": "6-S24",
+      "q": "Short-circuit control-flow graphs. For OR, a true first operand skips B2. For AND, a false first operand skips B2. Otherwise B2 is evaluated.",
+      "prompt": "Short-circuit control-flow graphs",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "OR: B1 || B2\n[B1?]\n/ \\\\\ntrue false\n| |\nTRUE EXIT [B2?]\n/ \\\\\ntrue false\n| |\nTRUE EXIT FALSE EXIT\nAND: B1 && B2\n[B1?]\n/ \\\\\ntrue false\n| |\n[B2?] FALSE EXIT\n/ \\\\\ntrue false\n| |\nTRUE EXIT FALSE EXIT",
+      "sourcePage": 64
+    },
+    {
+      "chapter": 6,
+      "number": "6-S25",
+      "q": "Control-flow translation for if / if-else / while. Use conditional jumps for the test and unconditional jumps to skip branches or loop back. Labels identify the next instruction.",
+      "prompt": "Control-flow translation for if / if-else / while",
+      "hint": "Attempt the drawing first; then reveal the colorful worked diagram.",
+      "solution": "1) if (B) S1\nifFalse B goto Lend\ncode(S1)\nLend:\n2) if (B) S1 else S2\nifFalse B goto Lelse\ncode(S1)\ngoto Lend\nLelse:\ncode(S2)\nLend:\n3) while (B) S1\nLtest:\nifFalse B goto Lend\ncode(S1)\ngoto Ltest\nLend:\nFLOW: while true branch enters body; body loops back to Ltest;\nfalse branch exits at Lend.",
+      "sourcePage": 65
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+
+--- PAGE 1 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 1  STUDY QUEEN  Complete Drawing Solutions  Compiler Design | Chapters 4, 5 & 6  Chapter   Topic   Solved questions  4   Syntax Analysis   22 5   Syntax-Directed Translation   17 6   Intermediate Code Generation   25  TOTAL   Complete answer set   64  How to use this file  Every question in the Drawing Questions Workbook is answered here. Trees, graphs, tables, traces, code representations and flow diagrams are provided as completed solutions. For study, try the question first, then compare your work with the complete answer.  Important: For grammar and parsing questions, follow the production numbering and terminal order shown. Some traces may have equivalent valid state labels or topological orders; the answer gives one valid form.
+
+--- PAGE 2 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 2  CHAPTER 4  Syntax Analysis  Q01 - Compiler front-end / parser pipeline  The lexical analyzer supplies tokens to the parser. The parser returns a parse tree to the rest of the front end. The Symbol Table is shared by the front-end components.  COMPLETE SOLUTION  Source   Program | v +------------------+   tokens   +----------+   parse   tree   +------------------+ |   Lexical   Analyzer   |   ---------------->   |   Parser   |   ----------------->   |   Rest   of   Front   End| +------------------+   +----------+   +------------------+ ^   ^   | |   |   v +-------------+--------------------+   +--------------------------+ |   |   Intermediate   | |   |   Representation   | |   +--------------------------+ +-------------+ |   Symbol   Table| +-------------+ (lexical   analyzer,   parser,   and   the   rest   of   the   front   end   access   it)
+
+--- PAGE 3 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 3  Q02 - Parse tree for -(id + id)  Root applies E -> -E. Its child applies E -> (E). The inner E applies E -> E + E, and both operands apply E -> id.  COMPLETE SOLUTION  E /   \ -   E /   |   \\ (   E   ) /|\\ E   +   E |   | id   id Yield:   -   (   id   +   id   )
+
+--- PAGE 4 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 4  Q03 - Parse tree with precedence  Multiplication is nested inside T, so it binds more tightly than addition. The left operand of + is id; the right T is T * F.  COMPLETE SOLUTION  E /   |   \\ E   +   T |   /|\\ T   T   *   F |   |   | F   F   id |   | id   id Yield:   id   +   id   *   id
+
+--- PAGE 5 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 5  Q04 - Two parse trees for ambiguous grammar  Tree 1 groups addition first: (id + id) * id. Tree 2 groups multiplication first: id + (id * id). Both derive the same token string.  COMPLETE SOLUTION  TREE   1:   (id   +   id)   *   id   TREE   2:   id   +   (id   *   id) E   E /   |   \\   /   |   \\ E   *   E   E   +   E /   |   \\   |   |   /|\\ E   +   E   id   id   E   *   E |   |   |   | id   id   id   id The   precedence-respecting   structure   is   TREE   2.
+
+--- PAGE 6 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 6  Q05 - Leftmost and rightmost derivations  For the grammar E -> E + E | id, both derivations produce the same parse tree. Leftmost replaces the leftmost non-terminal first; rightmost replaces the rightmost first.  COMPLETE SOLUTION  LEFTMOST:   RIGHTMOST: E   E =>   E   +   E   =>   E   +   E =>   id   +   E   =>   E   +   id =>   id   +   id   =>   id   +   id Parse   tree: E /   |   \\ E   +   E |   | id   id Yield:   id   +   id
+
+--- PAGE 7 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 7  Q06 - Dangling-else parse trees  Two attachments are possible. Tree 1 attaches else to the inner if. Tree 2 attaches else to the outer if. This is the classic dangling-else ambiguity.  COMPLETE SOLUTION  TREE   1:   ELSE   ATTACHED   TO   INNER   IF S |--   if   E1   then |--   S |--   if   E2   then   S1   else   S2 TREE   2:   ELSE   ATTACHED   TO   OUTER   IF S |--   if   E1   then   S   else   S2 |--   S |--   if   E2   then   S1 S1   =   other;   S2   =   other
+
+--- PAGE 8 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 8  Q07 - Eliminate immediate left recursion  For A -> A alpha | beta, use A -> beta A′ and A′ -> alpha A′ | epsilon. Apply this to E and T.  COMPLETE SOLUTION  BEFORE: E   ->   E   +   T   |   T T   ->   T   *   F   |   F F   ->   (E)   |   id AFTER: E   ->   T   E′ E′   ->   +   T   E′   |   epsilon T   ->   F   T′ T′   ->   *   F   T′   |   epsilon F   ->   (E)   |   id
+
+--- PAGE 9 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 9  Q08 - Left factoring  The common prefix is `if E then S`. Move the two alternatives after that prefix to S′. Keep the alternative `a` unchanged.  COMPLETE SOLUTION  BEFORE: S   ->   if   E   then   S   else   S   |   if   E   then   S   |   a COMMON   PREFIX: if   E   then   S AFTER: S   ->   if   E   then   S   S′   |   a S′   ->   else   S   |   epsilon
+
+--- PAGE 10 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 10  Q09 - Recursive-descent call tree  For input id + id * id, calls follow the non-left-recursive grammar. E′ selects + once and then epsilon; T′ selects * once and then epsilon.  COMPLETE SOLUTION  E └─   T   E′ ├─   T │   ├─   F   ->   id │   └─   T′   ->   epsilon   (lookahead   +) └─   E′   ->   +   T   E′ ├─   T │   ├─   F   ->   id │   └─   T′   ->   *   F   T′ │   ├─   F   ->   id │   └─   T′   ->   epsilon └─   E′   ->   epsilon   (lookahead   $) Selected   input:   id   +   id   *   id
+
+--- PAGE 11 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 11  Q10 - FIRST sets  FIRST of a sequence is determined by its leftmost possible terminal. E and T inherit FIRST from T and F respectively. E′ and T′ can also derive epsilon.  COMPLETE SOLUTION  Grammar: E   ->   T   E′   E′   ->   +   T   E′   |   epsilon T   ->   F   T′   T′   ->   *   F   T′   |   epsilon F   ->   (   E   )   |   id NON-TERMINAL   FIRST E   {   (,   id   } E′   {   +,   epsilon   } T   {   (,   id   } T′   {   *,   epsilon   } F   {   (,   id   } Reason:   F   begins   with   '('   or   id;   E′   begins   with   '+'   or   epsilon; T′   begins   with   '*'   or   epsilon.
+
+--- PAGE 12 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 12  Q11 - FOLLOW sets  Initialize FOLLOW(E) with $. In F -> (E), add ). Propagate FIRST of suffixes and FOLLOW of the head when the suffix can vanish.  COMPLETE SOLUTION  FINAL   FOLLOW   SETS FOLLOW(E)   =   {   ),   $   } FOLLOW(E′)   =   {   ),   $   } FOLLOW(T)   =   {   +,   ),   $   } FOLLOW(T′)   =   {   +,   ),   $   } FOLLOW(F)   =   {   *,   +,   ),   $   } Key   propagation: E   is   the   start   symbol   =>   $   in   FOLLOW(E) F   ->   (   E   )   =>   )   in   FOLLOW(E) E   ->   T   E′   =>   +   enters   FOLLOW(T);   FOLLOW(E)   passes   to   E′ T   ->   F   T′   =>   *   enters   FOLLOW(F);   FOLLOW(T)   passes   to   T′ T′   can   vanish,   so   FOLLOW(T)   passes   to   FOLLOW(F).
+
+--- PAGE 13 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 13  Q12 - LL(1) predictive parsing table  Use FIRST of each production body. For epsilon productions, place the production in columns belonging to FOLLOW of the left-hand non-terminal.  COMPLETE SOLUTION  id   +   *   (   )   $ E   E->TE′   error   error   E->TE′   error   error E′   error   E′->+TE′   error   error   E′->ε   E′->ε T   T->FT′   error   error   T->FT′   error   error T′   error   T′->ε   T′->*FT′   error   T′->ε   T′->ε F   F->id   error   error   F->(E)   error   error No   table   cell   contains   more   than   one   production:   grammar   is   LL(1).
+
+--- PAGE 14 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 14  Q13 - Nonrecursive predictive parser trace  Stack top is shown at the right. Each expansion replaces the top non-terminal; matching a terminal consumes the same input token.  COMPLETE SOLUTION  STACK   (top   right)   INPUT   ACTION $   E   id   +   id   *   id   $   E   ->   T   E′ $   E′   T   id   +   id   *   id   $   T   ->   F   T′ $   E′   T′   F   id   +   id   *   id   $   F   ->   id $   E′   T′   id   id   +   id   *   id   $   match   id $   E′   T′   +   id   *   id   $   T′   ->   epsilon $   E′   +   id   *   id   $   E′   ->   +   T   E′ $   E′   T   +   +   id   *   id   $   match   + $   E′   T   id   *   id   $   T   ->   F   T′ $   E′   T′   F   id   *   id   $   F   ->   id $   E′   T′   id   id   *   id   $   match   id $   E′   T′   *   id   $   T′   ->   *   F   T′ $   E′   T′   F   *   *   id   $   match   * $   E′   T′   F   id   $   F   ->   id $   E′   T′   id   id   $   match   id $   E′   T′   $   T′   ->   epsilon $   E′   $   E′   ->   epsilon $   $   accept
+
+--- PAGE 15 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 15  Q14 - Predictive parsing tree  The tree follows E -> T E′; the first T is id with T′=epsilon. The second T contains id * id. Both tails are shown explicitly.  COMPLETE SOLUTION  E ├──   T │   ├──   F   ->   id │   └──   T′   ->   epsilon └──   E′ ├──   + ├──   T │   ├──   F   ->   id │   └──   T′ │   ├──   * │   ├──   F   ->   id │   └──   T′   ->   epsilon └──   E′   ->   epsilon Yield:   id   +   id   *   id
+
+--- PAGE 16 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 16  Q15 - Panic-mode error recovery  The parser detects an unexpected * after `id +`. It discards tokens until the synchronizing token `;`, then resumes with the next statement.  COMPLETE SOLUTION  TOKEN   STREAM: id   +   *   id   ;   id   =   5   ; ^ ERROR:   *   is   not   valid   where   an   operand   is   expected DISCARD:   *   id SYNCHRONIZE:   ; RESUME:   id   =   5   ; FLOW: Parse   ->   error?   --yes-->   discard   tokens   until   ';' ->   consume   synchronizing   ';' ->   resume   parsing   next   statement
+
+--- PAGE 17 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 17  Q16 - Phrase-level error recovery  A missing semicolon is repaired by insertion. An extraneous semicolon can be deleted, but the second expression still needs an operand; here `id` is used as the illustrative inserted operand.  COMPLETE SOLUTION  A)   ORIGINAL:   x   =   y   +   1 INSERT:   ; CORRECTED:   x   =   y   +   1   ; B)   ORIGINAL:   x   =   y   +   ; DELETE:   the   premature   ; INSERT:   id   (example   operand;   the   question   supplies   none) CORRECTED:   x   =   y   +   id   ; Phrase-level   recovery   performs   local   token   edits.
+
+--- PAGE 18 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 18  Q17 - Handle pruning  Reduce the rightmost handle at each step, following the reverse of a rightmost derivation. Production numbers: 1 E->E+T, 2 E->T, 3 T->T*F, 4 T->F, 5 F->id.  COMPLETE SOLUTION  id   +   id   *   id id   +   id   *   F   (5:   F   ->   id) id   +   F   *   F   (5:   F   ->   id) id   +   T   *   F   (4:   T   ->   F) id   +   T   (3:   T   ->   T   *   F) F   +   T   (5:   F   ->   id) T   +   T   (4:   T   ->   F) E   +   T   (2:   E   ->   T) E   (1:   E   ->   E   +   T) Start   symbol   reached:   E
+
+--- PAGE 19 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 19  Q18 - Shift-reduce parsing trace  The trace uses productions 1 through 5 listed below. Shift each token, then reduce handles from the bottom-up structure.  COMPLETE SOLUTION  1   E   ->   E   +   T   2   E   ->   T   3   T   ->   T   *   F 4   T   ->   F   5   F   ->   id STACK   INPUT   ACTION $   id   +   id   *   id   $   shift   id $   id   +   id   *   id   $   reduce   5:   F->id $   F   +   id   *   id   $   reduce   4:   T->F $   T   +   id   *   id   $   reduce   2:   E->T $   E   +   id   *   id   $   shift   + $   E   +   id   *   id   $   shift   id $   E   +   id   *   id   $   reduce   5:   F->id $   E   +   F   *   id   $   reduce   4:   T->F $   E   +   T   *   id   $   shift   * $   E   +   T   *   id   $   shift   id $   E   +   T   *   id   $   reduce   5:   F->id $   E   +   T   *   F   $   reduce   3:   T->T*F $   E   +   T   $   reduce   1:   E->E+T $   E   $   accept
+
+--- PAGE 20 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 20  Q19 - LR(0) item-set automaton  Augment the grammar with S′->S. These seven states form the canonical LR(0) collection. Each arrow is a goto transition.  COMPLETE SOLUTION  I0:   S′->.S   S->.CC   C->.cC   C->.d I1:   S′->S. I2:   S->C.C   C->.cC   C->.d I3:   C->c.C   C->.cC   C->.d I4:   C->d. I5:   S->CC. I6:   C->cC. TRANSITIONS: I0   --S-->   I1   I0   --C-->   I2   I0   --c-->   I3   I0   --d-->   I4 I2   --C-->   I5   I2   --c-->   I3   I2   --d-->   I4 I3   --C-->   I6   I3   --c-->   I3   I3   --d-->   I4 Accepting   state:   I1   (S′   ->   S.)
+
+--- PAGE 21 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 21  Q20 - SLR ACTION / GOTO table  Number reductions: r1 S->CC; r2 C->cC; r3 C->d. FOLLOW(C)={c,d,$}. The completed item S′->S. accepts on $.  COMPLETE SOLUTION  STATE   |   ACTION   c   |   ACTION   d   |   ACTION   $   |   GOTO   S   |   GOTO   C 0   |   s3   |   s4   |   |   1   |   2 1   |   |   |   acc   |   | 2   |   s3   |   s4   |   |   |   5 3   |   s3   |   s4   |   |   |   6 4   |   r3   |   r3   |   r3   |   | 5   |   |   |   r1   |   | 6   |   r2   |   r2   |   r2   |   | s   =   shift;   r   =   reduce;   acc   =   accept;   blank   =   error.
+
+--- PAGE 22 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 22  Q21 - LR(1) and LALR state merge  LR(1) states with identical LR(0) cores are merged by unioning lookaheads. The following canonical LR(1) sets show the essential lookaheads for this grammar.  COMPLETE SOLUTION  I0:   [S′->.S,$]   [S->.CC,$]   [C->.cC,{c,d}]   [C->.d,{c,d}] I1:   [S′->S.,$] I2:   [S->C.C,$]   [C->.cC,$]   [C->.d,$] I3:   [C->c.C,{c,d}]   [C->.cC,{c,d}]   [C->.d,{c,d}] I4:   [C->d.,{c,d}] I5:   [S->CC.,$] I6:   [C->c.C,$]   [C->.cC,$]   [C->.d,$] I7:   [C->d.,$] I8:   [C->cC.,{c,d}] I9:   [C->cC.,$] LALR   CORE   MERGES: I3   +   I6   ->   L3:   [C->c.C,{c,d,$}]   [C->.cC,{c,d,$}]   [C->.d,{c,d,$}] I4   +   I7   ->   L4:   [C->d.,{c,d,$}] I8   +   I9   ->   L8:   [C->cC.,{c,d,$}] Other   states   remain   distinct.
+
+--- PAGE 23 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 23  Q22 - Precedence and associativity tree  Multiplication binds more tightly, so it forms a T-level subtree. Addition and subtraction are left-associative, so the first addition is grouped before subtraction.  COMPLETE SOLUTION  Expression:   id   +   id   *   id   -   id Grouping:   (id   +   (id   *   id))   -   id - /   \\ +   id /   \\ id   * /   \\ id   id Precedence:   *   >   +,   - Associativity   at   equal   level:   +   and   -   are   LEFT   associative.
+
+--- PAGE 24 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 24  CHAPTER 5  Syntax-Directed Translation  Q01 - Annotated parse tree: synthesized values  Evaluate bottom-up. digit.lexval values are 3, 5, and 4. The multiplication subtree gives 15; then 15 + 4 = 19.  COMPLETE SOLUTION  L.val   =   19 └──   E.val   =   19   E   ->   E1   +   T ├──   E1.val   =   15   E1   ->   T │   └──   T.val   =   15   T   ->   T1   *   F │   ├──   T1.val   =   3   T1   ->   F │   │   └──   F.val   =   3   F   ->   digit │   │   └──   digit.lexval   =   3 │   └──   F.val   =   5   F   ->   digit │   └──   digit.lexval   =   5 ├──   + └──   T.val   =   4   T   ->   F   ->   digit └──   F.val   =   4 └──   digit.lexval   =   4 Final:   L.val   =   E.val   =   15   +   4   =   19
+
+--- PAGE 25 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 25  Q02 - Inherited and synthesized values in T′  Start with the left operand 3 as the inherited value. Each following factor multiplies the inherited value; the epsilon tail returns it as syn.  COMPLETE SOLUTION  T   ->   F   T′ F.val   =   3   --->   T′.inh   =   3 T′   ->   *   F   T1′ F.val   =   5   --->   T1′.inh   =   3   ×   5   =   15 T1′   ->   *   F   T2′ F.val   =   7   --->   T2′.inh   =   15   ×   7   =   105 T2′   ->   epsilon: T2′.syn   =   T2′.inh   =   105 T1′.syn   =   T2′.syn   =   105 T′.syn   =   T1′.syn   =   105 T.val   =   T′.syn   =   105 Result:   3   *   5   *   7   =   105
+
+--- PAGE 26 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 26  Q03 - Dependency graph for multiplication SDD  Each arrow points from an input attribute to the attribute it computes. Parse-tree edges are not dependency edges.  COMPLETE SOLUTION  F_left.val   -------------------->   T′.inh |   \\ |   \\ F_right.val   -------------------->   T1′.inh |   | |   v |   T1′.syn   (epsilon   returns   inh) |   | v   v T′.syn   <---+ | v T.val For   3*5:   F_left.val=3,   F_right.val=5, T1′.inh=3*5=15,   T1′.syn=15,   T′.syn=15,   T.val=15.
+
+--- PAGE 27 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 27  Q04 - Topological evaluation order  A valid order must place every source before its dependent node. One valid order is A, B, C, D, E.  COMPLETE SOLUTION  A   ----->   C   ----->   D ^ | B   --------+ | +---------------->   E One   valid   topological   order: A,   B,   C,   D,   E (Also   valid:   B,   A,   C,   E,   D.)
+
+--- PAGE 28 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 28  Q05 - Circular attribute dependency  A.s needs B.i and B.i needs A.s. The graph is a directed cycle, so no topological ordering exists.  COMPLETE SOLUTION  +---------+ |   v A.s   ------>   B.i ^   | +---------+ Edges:   B.i   ->   A.s   and   A.s   ->   B.i Cycle:   A.s   ->   B.i   ->   A.s Result:   no   valid   evaluation   order;   topological   sort   cannot   remove   all   nodes.
+
+--- PAGE 29 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 29  Q06 - S-attributed postorder evaluation  Postorder visits children before their parent. The evaluation order for the parse structure of id+id is shown below; attribute values are computed bottom-up.  COMPLETE SOLUTION  E   (6) /   |   \\ E   (3)   +   T   (5) |   | T   (2)   id   (4) | id   (1) Evaluation   order:   left   id,   left   T,   left   E,   right   id,   right   T,   root   E. All   attributes   are   synthesized;   evaluate   by   postorder.
+
+--- PAGE 30 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 30  Q07 - L-attributed dependency directions  An inherited attribute of a body symbol depends only on the head and earlier symbols to its left. Evaluate the body from left to right.  COMPLETE SOLUTION  A.i   --->   X1.i   --->   [evaluate   X1]   --->   X1.s |   | |   v +------------------------------->   X2.i   --->   [evaluate   X2]   --->   X2.s |   | +--------------------------------------------------------->   X3.i   --->   [evaluate   X3]   --->   X3.s | v A.s Explicit   dependencies: A.i   ->   X1.i;   A.i   ->   X2.i;   X1.s   ->   X2.i; A.i   ->   X3.i;   X2.s   ->   X3.i;   X3.s   ->   A.s.
+
+--- PAGE 31 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 31  Q08 - Inherited versus synthesized flow  Inherited information flows from the parent to a child or from a left sibling. Synthesized information flows from children upward to the parent.  COMPLETE SOLUTION  A [A.i,   A.s] /   \\ B   C [B.i,B.s]   [C.i,C.s] INHERITED   (down   /   left-to-right): A.i   ->   B.i A.i   ->   C.i B.s   ->   C.i SYNTHESIZED   (up): B.s   ->   A.s C.s   ->   A.s Legend:   downward/sideways   =   inherited;   upward   =   synthesized.
+
+--- PAGE 32 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 32  Q09 - Syntax tree for a + b * c  The operator is an interior node and operands are leaves. Multiplication is grouped below the right child of addition.  COMPLETE SOLUTION  + /   \\ a   * /   \\ b   c Root:   +   Leaves:   a,   b,   c
+
+--- PAGE 33 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 33  Q10 - Syntax tree for (a + b) * c  Parentheses force a+b to be the left operand of multiplication. Parentheses themselves are not syntax-tree nodes.  COMPLETE SOLUTION  * /   \\ +   c /   \\ a   b Root:   *;   left   subtree:   a+b.
+
+--- PAGE 34 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 34  Q11 - Nested-array type-expression tree  The outer array has 2 elements; each element is an array of 3 integers.  COMPLETE SOLUTION  array /   \\ bound=2   array /   \\ bound=3   integer Type:   array(2,   array(3,   integer))
+
+--- PAGE 35 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 35  Q12 - Function type-expression tree  The function constructor takes the parameter product as its input type and boolean as its result type.  COMPLETE SOLUTION  -> /   \\ x   boolean /   \\ integer   real Type:   (integer   x   real)   ->   boolean
+
+--- PAGE 36 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 36  Q13 - Postfix translation scheme  Place print actions at the right end of each production. Digits are printed when reduced; operators print after both operands.  COMPLETE SOLUTION  E   ->   E   +   T   {   print('+')   }   |   T T   ->   T   *   F   {   print('*')   }   |   F F   ->   digit   {   print(digit.lexval)   } For   3   +   4   *   5,   reduction/action   order: print   3;   print   4;   print   5;   print   *;   print   + POSTFIX   OUTPUT:   3   4   5   *   +
+
+--- PAGE 37 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 37  Q14 - Parser-stack execution of postfix SDT  For `3+4`, print each digit when its digit is reduced, then print `+` after reducing E->E+T. Stack top is shown at right.  COMPLETE SOLUTION  STACK   INPUT   ACTION   /   OUTPUT $   3   +   4   $   shift   3 $   3   +   4   $   reduce   T   ->   digit;   print   3 $   T   +   4   $   shift   + $   T   +   4   $   shift   4 $   T   +   4   $   reduce   T   ->   digit;   print   4 $   T   +   T   $   reduce   E   ->   E   +   T;   print   + $   E   $   accept POSTFIX   OUTPUT:   3   4   +
+
+--- PAGE 38 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 38  Q15 - Semantic actions inside productions  Actions belong after the translated operands. The resulting translation is postfix; the action order for 3+4*5 is digits first, then * then +.  COMPLETE SOLUTION  E   ->   E   +   T   {   print('+')   }   |   T T   ->   T   *   F   {   print('*')   }   |   F F   ->   digit   {   print(digit.lexval)   } ACTION   TRACE: 1   print(3) 2   print(4) 3   print(5) 4   print(*)   after   T   ->   T   *   F 5   print(+)   after   E   ->   E   +   T OUTPUT:   3   4   5   *   +
+
+--- PAGE 39 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 39  Q16 - Eliminate left recursion from an SDT  Transform E->E+T with a tail non-terminal. Put the print action after T and before the recursive E′ so each operator follows its right operand.  COMPLETE SOLUTION  ORIGINAL: E   ->   E   +   T   {   print('+')   }   |   T TRANSFORMED: E   ->   T   E′ E′   ->   +   T   {   print('+')   }   E′   |   epsilon T   ->   id For   id   +   id   +   id: print(id),   print(id),   print(+),   print(id),   print(+) Postfix:   id   id   +   id   +
+
+--- PAGE 40 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 40  Q17 - L-attributed SDT for 3 * 5  The first factor supplies T′.inh=3. The second factor updates the inherited value to 15; the epsilon production synthesizes it back up.  COMPLETE SOLUTION  T ├──   F.val   =   3 └──   T′.inh   =   3 ├──   * ├──   F.val   =   5 └──   T1′.inh   =   3   ×   5   =   15 └──   T1′   ->   epsilon T1′.syn   =   15 Return   flow:   T1′.syn=15   ->   T′.syn=15   ->   T.val=15 Action   order:   F(3),   pass   inh=3,   F(5),   compute   inh=15, epsilon   returns   syn=15,   T   receives   15.
+
+--- PAGE 41 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 41  CHAPTER 6  Intermediate Code Generation  Q01 - Syntax tree for x + y * z  The multiplication is evaluated before addition, so `*` is the right child of the root `+`.  COMPLETE SOLUTION  + /   \\ x   * /   \\ y   z
+
+--- PAGE 42 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 42  Q02 - DAG with common subexpression  There is one shared node for b-c. That node is used by both multiplications. The repeated identifier a is also represented by one leaf in a DAG.  COMPLETE SOLUTION  (+)   ROOT /   \\ (+)   (*) /   \\   /   \\ a   (*)   (-)   d /   \\   ^ a   (-)-+ /   \\ b   c Shared   node   (-)   =   b-c   has   two   parents:   the   left   *   and   the   right   *. The   identifier   a   is   one   shared   leaf   used   twice.
+
+--- PAGE 43 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 43  Q03 - Value-number record table for i = i + 10  Create one record per unique node. The identifier leaf is reused in the right-hand expression and as the assignment destination.  COMPLETE SOLUTION  DAG: (=) /   \\ id(i)   (+) /   \\ id(i)   num(10) VALUE-NUMBER   RECORDS No.   |   op   |   arg1   |   arg2   |   lexical   value 1   |   id   |   -   |   -   |   i 2   |   num   |   -   |   -   |   10 3   |   +   |   1   |   2   |   - 4   |   =   |   1   |   3   |   -
+
+--- PAGE 44 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 44  Q04 - Syntax tree versus DAG for a + a  A syntax tree duplicates the two occurrences of a. A DAG has one a leaf connected to the + node in both operand positions.  COMPLETE SOLUTION  SYNTAX   TREE   DAG +   + /   \\   /   \\ a   a   a   a (two   separate   a   leaves)   (one   shared   a   node   referenced   twice) Syntax   tree:   3   nodes   total,   2   identifier   leaves. DAG:   2   unique   nodes   total,   1   identifier   leaf   with   two   parent-edges/uses.
+
+--- PAGE 45 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 45  Q05 - Three-address code for x + y * z  Generate the multiplication first, then add x to its temporary result.  COMPLETE SOLUTION  Syntax   tree:   Three-address   code: +   t1   =   y   *   z /   \\   t2   =   x   +   t1 x   * /   \\ y   z Operation-to-result   mapping: *   node   ->   t1 +   node   ->   t2
+
+--- PAGE 46 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 46  Q06 - Three-address instruction forms  These are representative forms from the lecture. Indexed-copy includes both read and write forms. Address/pointer operations include address-of and dereference.  COMPLETE SOLUTION  CATEGORY   EXAMPLE Binary   assignment   x   =   y   +   z Unary   assignment   x   =   minus   y Copy   x   =   y Unconditional   jump   goto   L1 Conditional   jump   if   x   goto   L1 Relational   conditional   jump   if   x   <   y   goto   L1 Indexed   copy   (read)   x   =   y[i] Indexed   copy   (write)   x[i]   =   y Address-of   x   =   &y Pointer   load   x   =   *y Pointer   store   *x   =   y
+
+--- PAGE 47 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 47  Q07 - Quadruples for repeated expression  The given TAC evaluates the two occurrences separately. For a=b*-c+b*-c, create one temporary for each unary minus and each multiplication, then add.  COMPLETE SOLUTION  THREE-ADDRESS   CODE t1   =   minus   c t2   =   b   *   t1 t3   =   minus   c t4   =   b   *   t3 t5   =   t2   +   t4 a   =   t5 QUADRUPLES No   |   op   |   arg1   |   arg2   |   result 0   |   minus   |   c   |   |   t1 1   |   *   |   b   |   t1   |   t2 2   |   minus   |   c   |   |   t3 3   |   *   |   b   |   t3   |   t4 4   |   +   |   t2   |   t4   |   t5 5   |   =   |   t5   |   |   a
+
+--- PAGE 48 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 48  Q08 - Quadruple field mapping  A quadruple has four fields: op, arg1, arg2, result. A unary instruction leaves arg2 unused.  COMPLETE SOLUTION  INSTRUCTION:   x   =   y   +   z op   arg1   arg2   result +   y   z   x INSTRUCTION:   t   =   minus   y op   arg1   arg2   result minus   y   t The   destination   is   always   in   result.
+
+--- PAGE 49 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 49  Q09 - Triples for a + a*(b-c) + (b-c)*d  Number each operation. The common subexpression b-c is computed once and its triple position (0) is referenced by both multiplications.  COMPLETE SOLUTION  No   |   op   |   arg1   |   arg2 0   |   -   |   b   |   c 1   |   *   |   a   |   (0) 2   |   +   |   a   |   (1) 3   |   *   |   (0)   |   d 4   |   +   |   (2)   |   (3) Final   expression   result   is   triple   (4). (0)   is   the   shared   b-c   result.
+
+--- PAGE 50 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 50  Q10 - Indirect triples  The triple records stay fixed. A separate instruction list holds pointers to their positions. Reordering this list changes execution order without moving records.  COMPLETE SOLUTION  TRIPLE   RECORDS 0:   (-,   b,   c) 1:   (*,   a,   (0)) 2:   (*,   (0),   d) INSTRUCTION   /   POINTER   LIST   (original) position   0   ->   triple   0 position   1   ->   triple   1 position   2   ->   triple   2 REORDERED   POINTER   LIST   (records   unchanged) position   0   ->   triple   0 position   1   ->   triple   2 position   2   ->   triple   1 Both   multiplications   still   reference   triple   (0).
+
+--- PAGE 51 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 51  Q11 - Convert TAC to SSA  Every assignment gets a new version. Uses refer to the most recently assigned version at that point.  COMPLETE SOLUTION  ORIGINAL   SSA p   =   a   +   b   p1   =   a   +   b q   =   p   -   c   q1   =   p1   -   c p   =   q   *   d   p2   =   q1   *   d p   =   e   -   p   p3   =   e   -   p2 q   =   p   +   q   q2   =   p3   +   q1 Distinct   definitions:   p1,p2,p3   and   q1,q2.
+
+--- PAGE 52 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 52  Q12 - Type-expression tree for int[2][3]  The outer array has bound 2. Each of its elements has type array(3, integer).  COMPLETE SOLUTION  array /   \\ bound=2   array /   \\ bound=3   integer array(2,   array(3,   integer))
+
+--- PAGE 53 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 53  Q13 - Function and record type tree  The function input is a product of char and integer. Its result is a record with two named fields.  COMPLETE SOLUTION  -> /   \\ x   record /   \\   /   \\ char   integer   boolean   float |   | field1   field2 Type:   (char   x   integer)   ->   record   {   flag:boolean,   score:float   } Field   names   shown   as   examples;   types   and   constructors   are   the   key   structure.
+
+--- PAGE 54 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 54  Q14 - Structural type equivalence  A and B have the same constructor and same bound/basic type. C differs in array bound (4 rather than 3), so it is not structurally equivalent.  COMPLETE SOLUTION  A   B   C array   array   array |   |   | 3   3   4 |   |   | integer   integer   integer A   ≡   B   (same   constructor,   bound,   and   element   type) A   ≠   C   (array   bound   differs:   3   versus   4)
+
+--- PAGE 55 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 55  Q15 - Storage layout for local names  Packed layout with no padding. Offset is the starting relative address; after each declaration, add its width.  COMPLETE SOLUTION  MEMORY   BLOCKS   (byte   offsets) 0..3   a   :   int   width   4 4..11   b   :   float   width   8 12   c   :   char   width   1 13..16   d   :   int   width   4 SYMBOL   TABLE Name   |   Type   |   Width   |   Offset a   |   int   |   4   |   0 b   |   float   |   8   |   4 c   |   char   |   1   |   12 d   |   int   |   4   |   13 Total   storage   =   17   bytes.
+
+--- PAGE 56 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 56  Q16 - Offset trace for declarations  Begin with offset=0. Each identifier is entered at the current offset, then offset is incremented by the width.  COMPLETE SOLUTION  Declaration   offset   before   top.put(name,type,offset)   offset   after int   x   0   top.put(x,int,0)   4 char   flag   4   top.put(flag,char,4)   5 float   total   5   top.put(total,float,5)   13 int   count   13   top.put(count,int,13)   17 FINAL   SYMBOL   TABLE x   int   width   4   offset   0 flag   char   width   1   offset   4 total   float   width   8   offset   5 count   int   width   4   offset   13
+
+--- PAGE 57 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 57  Q17 - Record / class field layout  Field offsets are relative to the beginning of record R. Names must be distinct so each field can be identified unambiguously.  COMPLETE SOLUTION  RECORD   R   (packed) 0..3   id   int   width   4 4   grade   char   width   1 5..12   average   float   width   8 Field   table: Name   Type   Width   Offset id   int   4   0 grade   char   1   4 average   float   8   5 Total   record   size   =   13   bytes.   Field   names   must   be   distinct.
+
+--- PAGE 58 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 58  Q18 - Syntax tree and TAC for a = b + -c  The unary minus is a one-child operator. Generate its result first, use it in the addition, then assign the sum to a.  COMPLETE SOLUTION  SYNTAX   TREE = /   \\ a   + /   \\ b   minus | c THREE-ADDRESS   CODE t1   =   minus   c t2   =   b   +   t1 a   =   t2
+
+--- PAGE 59 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 59  Q19 - Incremental translation with gen()  The code generator emits instructions in evaluation order. Each gen call appends one instruction to the sequence.  COMPLETE SOLUTION  Expression:   x   =   a   +   b   *   c 1)   gen(t1   =   b   *   c) code   =   [   t1   =   b   *   c   ] 2)   gen(t2   =   a   +   t1) code   =   [   t1   =   b   *   c,   t2   =   a   +   t1   ] 3)   gen(x   =   t2) code   =   [   t1   =   b   *   c,   t2   =   a   +   t1,   x   =   t2   ] FINAL   TAC: t1   =   b   *   c t2   =   a   +   t1 x   =   t2
+
+--- PAGE 60 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 60  Q20 - Address calculation for A[i][j]  Row-major addressing uses linear index i*number_of_columns+j. Multiply the linear index by the element width, then add the base address.  COMPLETE SOLUTION  Given:   columns=10,   element   width=4,   base=100,   i=2,   j=3 linear   index   =   i*10   +   j   =   2*10   +   3   =   23 byte   offset   =   23*4   =   92 final   address=   100   +   92   =   192 THREE-ADDRESS   STEPS t1   =   i   *   10   ->   20 t2   =   t1   +   j   ->   23 t3   =   t2   *   4   ->   92 t4   =   100   +   t3   ->   192 Address   of   A[2][3]   =   192
+
+--- PAGE 61 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 61  Q21 - Type-checking result diagram  The lecture states integer + real yields real, and && expects two boolean operands. An int operand with && is a type error.  COMPLETE SOLUTION  EXPRESSION   OPERAND   TYPES   VALID?   RESULT integer   +   real   int,   real   YES   real boolean   &&   boolean   bool,   bool   YES   boolean integer   &&   boolean   int,   bool   NO   TYPE   ERROR Decision: For   +   :   check   arithmetic   operand   compatibility   /   type   synthesis. For   &&:   both   operands   must   be   boolean.
+
+--- PAGE 62 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 62  Q22 - Widening and narrowing conversions  Widening int->real is intended to preserve information. Narrowing real->int can lose information.  COMPLETE SOLUTION  WIDENING int   -------------------->   real information   intended   to   be   preserved NARROWING real   -------------------->   int information   may   be   lost Examples:   5   ->   5.0   (widening);   5.7   ->   5   (possible   loss).
+
+--- PAGE 63 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 63  Q23 - Resolve overloaded function by signature  Match each call to the unique signature determined by the number and types of arguments.  COMPLETE SOLUTION  OVERLOAD   SIGNATURE   CALL   MATCH display(integer)   display(7)   integer display(real)   display(2.5)   real display(integer,   real)   display(7,2.5)   integer,   real Call   ->   signature   mapping: display(7)   ---->   display(integer) display(2.5)   ---->   display(real) display(7,2.5)   ---->   display(integer,   real)
+
+--- PAGE 64 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 64  Q24 - Short-circuit control-flow graphs  For OR, a true first operand skips B2. For AND, a false first operand skips B2. Otherwise B2 is evaluated.  COMPLETE SOLUTION  OR:   B1   ||   B2 [B1?] /   \\ true   false |   | TRUE   EXIT   [B2?] /   \\ true   false |   | TRUE   EXIT   FALSE   EXIT AND:   B1   &&   B2 [B1?] /   \\ true   false |   | [B2?]   FALSE   EXIT /   \\ true   false |   | TRUE   EXIT   FALSE   EXIT
+
+--- PAGE 65 ---
+STUDY QUEEN   |   COMPILER DESIGN  Complete drawn solutions • Chapters 4, 5 & 6   Page 65  Q25 - Control-flow translation for if / if-else / while  Use conditional jumps for the test and unconditional jumps to skip branches or loop back. Labels identify the next instruction.  COMPLETE SOLUTION  1)   if   (B)   S1 ifFalse   B   goto   Lend code(S1) Lend: 2)   if   (B)   S1   else   S2 ifFalse   B   goto   Lelse code(S1) goto   Lend Lelse: code(S2) Lend: 3)   while   (B)   S1 Ltest: ifFalse   B   goto   Lend code(S1) goto   Ltest Lend: FLOW:   while   true   branch   enters   body;   body   loops   back   to   Ltest; false   branch   exits   at   Lend.

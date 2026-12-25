@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+const file=process.argv[2], pageN=Number(process.argv[3]||2); const data=new Uint8Array(await fs.readFile(file)); const doc=await getDocument({data,useSystemFonts:true}).promise; const page=await doc.getPage(pageN); const content=await page.getTextContent(); const groups=new Map(); for(const item of content.items){const y=Math.round(item.transform[5]);const key=String(y);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item)}; for(const [y,items] of [...groups.entries()].sort((a,b)=>Number(b[0])-Number(a[0]))){console.log(items.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' '))}

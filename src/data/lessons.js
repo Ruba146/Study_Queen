@@ -9,4 +9,4 @@ export const lessons=[
 ['LR Parsing','تحليل LR',5,1],
 ['Using Ambiguous Grammars','استخدام القواعد الملتبسة',7,0]
 ].map(([title,ar,section,topic],i)=>({id:i+1,title,ar,section,topic}));
-export const course={title:'Compiler Design',chapter:'Syntax Analysis',number:4,pdf:'/documents/chapter-4-syntax-analysis.pdf'};
+export const course={title:'Compiler Construction',chapter:'Syntax Analysis',number:4,pdf:'/documents/chapter-4-syntax-analysis.pdf'};

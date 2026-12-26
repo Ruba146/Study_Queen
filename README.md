@@ -1,6 +1,6 @@
 # Study Queen
 
-Study Queen is a learning platform for Compiler Design Chapters 4, 5 and 6. It includes topic lessons, Arabic and English explanations, diagrams, examples, quizzes, study planning, saved lessons, learner accounts, and an administrator content editor.
+Study Queen is a learning platform for Compiler Construction Chapters 4, 5 and 6, plus Applied Machine Learning lectures 8–14. It includes topic lessons, Arabic and English explanations, diagrams, examples, quizzes, study planning, saved lessons, learner accounts, and an administrator content editor.
 
 ## Local setup
 
@@ -47,7 +47,8 @@ The production server serves the built React application and API on the same Ren
 - Administrator-only editing for lesson titles and Arabic and English explanations.
 - MongoDB storage for accounts, learner progress, quiz scores, study plans, and edited chapter content.
 - Dashboard progress, lesson continuation, weekly study plan, and saved lessons.
-- Subject selection for Compiler Design followed by Chapters 4, 5, or 6.
+- Subject selection for Compiler Construction followed by Chapters 4, 5, or 6, or Machine Learning followed by Lectures 8–14.
+- Machine Learning topic explanations, worked steps, topic checks, and original lecture/tutorial PDFs.
 - Original lecture PDFs, source slide text, worked examples, diagrams, and topic quizzes.
 
 ## Project structure

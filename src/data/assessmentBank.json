@@ -889,10 +889,10 @@
           "answer": "C"
         },
         {
-          "q": "Structural equivalence of type expressions is based on: them)",
+          "q": "Structural equivalence of type expressions is based on:",
           "options": [
             "Same source-code spelling only",
-            "Same basic type or same constructors applied to structurally equivalent types (and type names denoting",
+            "The same basic type, or the same constructors applied to structurally equivalent component types, with type names interpreted by their definitions",
             "Equal storage addresses only",
             "Identical variable names only"
           ],

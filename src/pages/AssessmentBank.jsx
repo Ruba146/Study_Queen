@@ -1,5 +1,5 @@
 import React from 'react';
-import {Link,useParams,useNavigate} from 'react-router-dom';
+import {Link,useParams,useNavigate,useSearchParams} from 'react-router-dom';
 import {BookOpen,CheckCircle2,Download,FileText,RotateCcw,Target} from 'lucide-react';
 import assessment from '../data/assessmentBank.json';
 import {courses} from '../data/courses';
@@ -11,7 +11,7 @@ const modes=[['mcq','Multiple choice',20],['trueFalse','True / False',20],['writ
 const pdfs=[['/documents/study-queen-question-bank.pdf','Question bank PDF'],['/documents/study-queen-diagram-practice.pdf','Diagram practice PDF'],['/documents/study-queen-drawn-solutions.pdf','Drawn solutions PDF'],['/documents/study-queen-drawing-questions-solved.pdf','Additional drawing solutions PDF']];
 
 export function AssessmentBank(){
- const {chapterId='4'}=useParams(),navigate=useNavigate(),progress=useProgress(),chapter=Number(chapterId),[mode,setMode]=React.useState('mcq'),[answers,setAnswers]=React.useState({}),[checked,setChecked]=React.useState(false),[drafts,setDrafts]=React.useState({});
+ const {chapterId='4'}=useParams(),navigate=useNavigate(),[searchParams]=useSearchParams(),progress=useProgress(),chapter=Number(chapterId),[mode,setMode]=React.useState(modes.some(x=>x[0]===searchParams.get('mode'))?searchParams.get('mode'):'mcq'),[answers,setAnswers]=React.useState({}),[checked,setChecked]=React.useState(false),[drafts,setDrafts]=React.useState({});
  const content=assessment.bank[chapter]||assessment.bank[4],questions=mode==='diagram'?[...assessment.diagram.filter(q=>q.chapter===chapter),...supplemental.questions.filter(q=>q.chapter===chapter)]:content[mode]||[],modeOptions=modes.map(([key,label,count])=>[key,label,key==='diagram'?assessment.diagram.filter(q=>q.chapter===chapter).length+supplemental.questions.filter(q=>q.chapter===chapter).length:count]),answered=Object.keys(answers).length,score=questions.reduce((sum,q,i)=>sum+(mode==='mcq'?answers[i]===q.answer:answers[i]===String(q.answer)),0);
  React.useEffect(()=>{setAnswers({});setChecked(false);setDrafts({})},[chapter,mode]);
  function choose(index,value){if(checked)return;setAnswers(current=>({...current,[index]:value}))}
@@ -19,7 +19,7 @@ export function AssessmentBank(){
  function retry(){setAnswers({});setChecked(false)}
  const title=courses[String(chapter)]?.title||courses['4'].title;
  return <main className="assessment-page">
-  <header className="assessment-hero"><div><span className="eyebrow">COMPILER DESIGN · CHAPTER {chapter}</span><h1>Question bank</h1><p>{title} · structured practice built from your supplied question bank and diagram workbook.</p></div><label>Chapter<select aria-label="Question bank chapter" value={chapter} onChange={e=>navigate('/question-bank/'+e.target.value)}>{[4,5,6].map(n=><option key={n} value={n}>Chapter {n} · {courses[String(n)].title}</option>)}</select></label></header>
+  <header className="assessment-hero"><div><span className="eyebrow">COMPILER CONSTRUCTION · CHAPTER {chapter}</span><h1>Question bank</h1><p>{title} · structured practice built from your supplied question bank and diagram workbook.</p></div><label>Chapter<select aria-label="Question bank chapter" value={chapter} onChange={e=>navigate('/question-bank/'+e.target.value)}>{[4,5,6].map(n=><option key={n} value={n}>Chapter {n} · {courses[String(n)].title}</option>)}</select></label></header>
   <section className="assessment-resources" aria-label="Download practice PDFs">{pdfs.map(([href,label])=><a href={href} target="_blank" rel="noreferrer" key={href}><Download size={15}/>{label}</a>)}</section>
   <nav className="assessment-modes" aria-label="Question type">{modeOptions.map(([key,label,count])=><button key={key} className={mode===key?'active':''} onClick={()=>setMode(key)}>{label}<span>{count} questions</span></button>)}</nav>
   {mode==='written'||mode==='diagram'?<section className="assessment-prompt-list">{questions.map((q,i)=><article className="assessment-prompt" key={q.number}><div className="assessment-prompt-heading"><span>{q.number}</span><div><small>{mode==='diagram'?'DRAW · COMPLETE · TRACE':'WRITTEN & APPLICATION'}</small><h2>{q.q||q.prompt}</h2></div></div>{mode==='diagram'&&q.hint&&<p className="assessment-hint"><b>Hint:</b> {q.hint}</p>}<label className="assessment-response">Your working<textarea value={drafts[i]||''} onChange={e=>setDrafts(v=>({...v,[i]:e.target.value}))} placeholder={mode==='diagram'?'Describe your drawing and show the required steps here.':'Draft your answer and show the steps requested.'}/></label><details className="assessment-answer"><summary>{mode==='diagram'?'Show drawn model solution':'Show marking guide'}</summary>{mode==='diagram'?<DiagramFigure chapter={chapter} number={q.number}/>:<p>{q.guide}</p>}</details></article>)}</section>:<>

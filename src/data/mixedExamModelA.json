@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "For classification, a common random-forest feature candidate rule is:",
+      "answer": "B",
+      "explanation": "The lecture suggests sqrt(p) or log2(p) candidate features for classification.",
+      "options": {
+        "A": "p/3",
+        "B": "sqrt(p) or log2(p)",
+        "C": "p²",
+        "D": "1/p"
+      }
+    },
+    {
+      "number": 2,
+      "question": "Expected test error is commonly decomposed into:",
+      "answer": "A",
+      "explanation": "Expected test error = bias² + variance + irreducible noise.",
+      "options": {
+        "A": "Bias² + variance + noise",
+        "B": "Precision + recall + accuracy",
+        "C": "Prior + likelihood + posterior",
+        "D": "Mean + median + mode"
+      }
+    },
+    {
+      "number": 3,
+      "question": "A regression tree typically predicts at a leaf using:",
+      "answer": "A",
+      "explanation": "Regression leaves commonly predict the average target value in the leaf.",
+      "options": {
+        "A": "The mean target value of training examples in that leaf",
+        "B": "The most frequent class",
+        "C": "The largest feature value",
+        "D": "A posterior class probability"
+      }
+    },
+    {
+      "number": 4,
+      "question": "What is the role of the prior P(C) in Bayes’ rule?",
+      "answer": "B",
+      "explanation": "It represents the class probability before seeing the evidence.",
+      "options": {
+        "A": "Probability of the features",
+        "B": "Probability of the class before observing the features",
+        "C": "Probability of a prediction error",
+        "D": "Probability that features are independent"
+      }
+    },
+    {
+      "number": 5,
+      "question": "Data leakage occurs when:",
+      "answer": "B",
+      "explanation": "Leakage lets information from outside the proper training process influence the model.",
+      "options": {
+        "A": "Training uses only training data",
+        "B": "Information unavailable at prediction time influences model building",
+        "C": "The dataset has many rows",
+        "D": "A model has low variance"
+      }
+    },
+    {
+      "number": 6,
+      "question": "What is a common effect of allowing a decision tree to grow very deep?",
+      "answer": "B",
+      "explanation": "Deep trees can fit noise and generalize poorly.",
+      "options": {
+        "A": "It always reduces test error",
+        "B": "It can overfit the training data",
+        "C": "It removes all variance",
+        "D": "It prevents feature selection"
+      }
+    },
+    {
+      "number": 7,
+      "question": "Leave-one-out cross-validation uses:",
+      "answer": "A",
+      "explanation": "Each iteration leaves one observation out for validation.",
+      "options": {
+        "A": "One observation as validation each time",
+        "B": "One feature as validation",
+        "C": "One class as training",
+        "D": "Only one model total"
+      }
+    },
+    {
+      "number": 8,
+      "question": "Bagging primarily reduces:",
+      "answer": "A",
+      "explanation": "Aggregating independently trained models reduces variance.",
+      "options": {
+        "A": "Variance",
+        "B": "Irreducible noise",
+        "C": "Number of classes",
+        "D": "Training-set size to zero"
+      }
+    },
+    {
+      "number": 9,
+      "question": "What does pruning attempt to do?",
+      "answer": "B",
+      "explanation": "Pruning removes branches that add complexity without sufficient predictive benefit.",
+      "options": {
+        "A": "Increase tree depth indefinitely",
+        "B": "Reduce unnecessary branches to improve generalization",
+        "C": "Replace labels with features",
+        "D": "Convert regression into clustering"
+      }
+    },
+    {
+      "number": 10,
+      "question": "A weak learner in the lecture is one that can achieve:",
+      "answer": "B",
+      "explanation": "The lecture defines a weak learner as achieving under 50% training error.",
+      "options": {
+        "A": "Exactly zero training error",
+        "B": "Less than 50% training error over a training distribution",
+        "C": "100% test accuracy",
+        "D": "No better than random guessing"
+      }
+    },
+    {
+      "number": 11,
+      "question": "A decision tree split is useful when it:",
+      "answer": "B",
+      "explanation": "A good split makes child nodes more homogeneous.",
+      "options": {
+        "A": "Increases impurity",
+        "B": "Separates examples into purer child nodes",
+        "C": "Creates the largest number of leaves",
+        "D": "Uses every feature"
+      }
+    },
+    {
+      "number": 12,
+      "question": "How does boosting differ from bagging?",
+      "answer": "A",
+      "explanation": "Boosting emphasizes examples previous learners handled poorly.",
+      "options": {
+        "A": "Boosting trains sequentially to focus on previous errors",
+        "B": "Boosting uses no training data",
+        "C": "Bagging always uses one model",
+        "D": "Bagging changes labels"
+      }
+    },
+    {
+      "number": 13,
+      "question": "Why is Laplace smoothing used in Naive Bayes?",
+      "answer": "B",
+      "explanation": "It prevents a zero conditional probability from making the whole class likelihood zero.",
+      "options": {
+        "A": "To remove correlated features",
+        "B": "To avoid zero likelihoods for unseen feature values",
+        "C": "To normalize the target",
+        "D": "To increase the number of classes"
+      }
+    },
+    {
+      "number": 14,
+      "question": "What is the bias input convention in the perceptron model?",
+      "answer": "B",
+      "explanation": "The extra bias input is fixed at 1; its weight is optimized.",
+      "options": {
+        "A": "Always 0",
+        "B": "Always 1",
+        "C": "Equal to the target",
+        "D": "Randomly removed"
+      }
+    },
+    {
+      "number": 15,
+      "question": "Which data split should be reserved for the final unbiased performance estimate?",
+      "answer": "C",
+      "explanation": "The test set is held out until final evaluation.",
+      "options": {
+        "A": "Training set",
+        "B": "Validation set repeatedly used for tuning",
+        "C": "Held-out test set",
+        "D": "Bootstrap sample"
+      }
+    },
+    {
+      "number": 16,
+      "question": "In Naive Bayes, why is the model called “naive”?",
+      "answer": "A",
+      "explanation": "It assumes conditional independence of features given the class.",
+      "options": {
+        "A": "It assumes features are conditionally independent given the class",
+        "B": "It assumes all classes are equally likely",
+        "C": "It ignores the prior",
+        "D": "It requires numeric features only"
+      }
+    },
+    {
+      "number": 17,
+      "question": "A perceptron first computes:",
+      "answer": "A",
+      "explanation": "It computes a=b+wTx and then applies h(a).",
+      "options": {
+        "A": "A weighted sum plus bias, then an activation",
+        "B": "A cluster assignment",
+        "C": "A tree split",
+        "D": "A confusion matrix"
+      }
+    },
+    {
+      "number": 18,
+      "question": "What does a leaf node in a classification tree represent?",
+      "answer": "B",
+      "explanation": "A leaf gives the prediction for examples reaching it.",
+      "options": {
+        "A": "A feature test",
+        "B": "A final predicted class or class distribution",
+        "C": "The root feature only",
+        "D": "A cross-validation fold"
+      }
+    },
+    {
+      "number": 19,
+      "question": "Which metric measures how many actual positive cases were found?",
+      "answer": "A",
+      "explanation": "Recall = TP/(TP+FN).",
+      "options": {
+        "A": "Recall",
+        "B": "Precision",
+        "C": "Error rate",
+        "D": "Macro accuracy"
+      }
+    },
+    {
+      "number": 20,
+      "question": "Which quantity is the probability of class C after observing features x?",
+      "answer": "B",
+      "explanation": "P(C|x) — this is the posterior probability.",
+      "options": {
+        "A": "P(x|C)",
+        "B": "P(C|x)",
+        "C": "P(x)",
+        "D": "P(C,x|x)"
+      }
+    },
+    {
+      "number": 21,
+      "question": "What is k-fold cross-validation?",
+      "answer": "B",
+      "explanation": "Each fold serves as validation once while the others train the model.",
+      "options": {
+        "A": "Train once on all data and test on itself",
+        "B": "Split data into k folds and rotate the held-out fold",
+        "C": "Use k different target variables",
+        "D": "Remove k features"
+      }
+    },
+    {
+      "number": 22,
+      "question": "A Type I error corresponds to:",
+      "answer": "A",
+      "explanation": "Type I error is a false positive.",
+      "options": {
+        "A": "False positive",
+        "B": "False negative",
+        "C": "True positive",
+        "D": "True negative"
+      }
+    },
+    {
+      "number": 23,
+      "question": "AdaBoost combines weak learners using:",
+      "answer": "B",
+      "explanation": "Learners contribute according to their performance-based weights.",
+      "options": {
+        "A": "An unweighted mean only",
+        "B": "A weighted vote",
+        "C": "A single decision stump only",
+        "D": "The test labels"
+      }
+    },
+    {
+      "number": 24,
+      "question": "Why is a step activation problematic for ordinary gradient descent?",
+      "answer": "B",
+      "explanation": "Small parameter changes usually do not change its output, so gradients are unsuitable.",
+      "options": {
+        "A": "It is too smooth",
+        "B": "It is not differentiable at its threshold and is flat elsewhere",
+        "C": "It always outputs 0.5",
+        "D": "It requires clusters"
+      }
+    },
+    {
+      "number": 25,
+      "question": "Bootstrap sampling draws observations:",
+      "answer": "B",
+      "explanation": "Bootstrap samples are drawn with replacement.",
+      "options": {
+        "A": "Without replacement and only once",
+        "B": "With replacement",
+        "C": "Only from the test set",
+        "D": "In sorted order"
+      }
+    },
+    {
+      "number": 26,
+      "question": "In a random forest, randomness is introduced by sampling:",
+      "answer": "B",
+      "explanation": "Forests use sampled training rows and feature subsets.",
+      "options": {
+        "A": "Only target labels",
+        "B": "Rows and candidate features",
+        "C": "Only the test set",
+        "D": "Only tree predictions"
+      }
+    },
+    {
+      "number": 27,
+      "question": "Macro-averaging gives:",
+      "answer": "B",
+      "explanation": "Compute each class metric and average classes equally.",
+      "options": {
+        "A": "More weight to the largest class",
+        "B": "Equal weight to each class metric",
+        "C": "Weight only to positive predictions",
+        "D": "No class-wise calculation"
+      }
+    },
+    {
+      "number": 28,
+      "question": "Why is sigmoid useful for gradient-based training?",
+      "answer": "A",
+      "explanation": "Differentiability allows gradient descent to compute useful updates.",
+      "options": {
+        "A": "It is differentiable",
+        "B": "It has no parameters",
+        "C": "It always outputs integers",
+        "D": "It removes the need for weights"
+      }
+    },
+    {
+      "number": 29,
+      "question": "The F1-score is the:",
+      "answer": "B",
+      "explanation": "F1 balances precision and recall using their harmonic mean.",
+      "options": {
+        "A": "Arithmetic mean of accuracy and error",
+        "B": "Harmonic mean of precision and recall",
+        "C": "Product of TP and TN",
+        "D": "Mean of class priors"
+      }
+    },
+    {
+      "number": 30,
+      "question": "Which metric answers: of all predicted positives, what fraction were correct?",
+      "answer": "B",
+      "explanation": "Precision = TP/(TP+FP).",
+      "options": {
+        "A": "Recall",
+        "B": "Precision",
+        "C": "Accuracy",
+        "D": "Specificity only"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "Laplace smoothing can prevent zero likelihoods for unseen feature values.",
+      "answer": true,
+      "explanation": "it adds a small count/probability contribution."
+    },
+    {
+      "number": 2,
+      "question": "A sigmoid output lies between 0 and 1.",
+      "answer": true,
+      "explanation": "sigmoid maps real inputs into (0,1)."
+    },
+    {
+      "number": 3,
+      "question": "Bagging combines models trained on resampled datasets.",
+      "answer": true,
+      "explanation": "their predictions are aggregated."
+    },
+    {
+      "number": 4,
+      "question": "Pruning can reduce tree complexity.",
+      "answer": true,
+      "explanation": "it removes branches that do not justify their complexity."
+    },
+    {
+      "number": 5,
+      "question": "Macro averaging gives equal importance to each class.",
+      "answer": true,
+      "explanation": "class metrics are averaged equally."
+    },
+    {
+      "number": 6,
+      "question": "Precision is TP divided by TP plus FN.",
+      "answer": false,
+      "explanation": "that is recall; precision is TP/(TP+FP)."
+    },
+    {
+      "number": 7,
+      "question": "Boosting trains every learner independently and simultaneously.",
+      "answer": false,
+      "explanation": "boosting is sequential and focuses on previous errors."
+    },
+    {
+      "number": 8,
+      "question": "Backpropagation computes gradients used to update weights and biases.",
+      "answer": true,
+      "explanation": "it applies the chain rule through the network."
+    },
+    {
+      "number": 9,
+      "question": "The held-out test set should be used repeatedly to select hyperparameters.",
+      "answer": false,
+      "explanation": "repeated tuning on test data leaks information into model selection."
+    },
+    {
+      "number": 10,
+      "question": "A very deep decision tree may overfit.",
+      "answer": true,
+      "explanation": "excessive depth can capture noise."
+    },
+    {
+      "number": 11,
+      "question": "A false negative is a positive case incorrectly predicted as negative.",
+      "answer": true,
+      "explanation": "it is a missed positive."
+    },
+    {
+      "number": 12,
+      "question": "A larger learning rate always guarantees better convergence.",
+      "answer": false,
+      "explanation": "too large a rate can destabilize learning."
+    },
+    {
+      "number": 13,
+      "question": "Bootstrap sampling is performed without replacement.",
+      "answer": false,
+      "explanation": "bootstrap sampling is with replacement."
+    },
+    {
+      "number": 14,
+      "question": "In k-fold cross-validation, each fold is used as validation once.",
+      "answer": true,
+      "explanation": "the held-out fold rotates."
+    },
+    {
+      "number": 15,
+      "question": "Naive Bayes uses Bayes’ rule and a conditional-independence assumption.",
+      "answer": true,
+      "explanation": "conditional independence is the key simplifying assumption."
+    },
+    {
+      "number": 16,
+      "question": "A regression tree predicts a class label at every leaf.",
+      "answer": false,
+      "explanation": "regression leaves predict a numeric target value."
+    },
+    {
+      "number": 17,
+      "question": "The step activation is differentiable everywhere.",
+      "answer": false,
+      "explanation": "it is discontinuous at the threshold and flat elsewhere."
+    },
+    {
+      "number": 18,
+      "question": "A perceptron includes weights and a bias parameter.",
+      "answer": true,
+      "explanation": "both are optimized during training."
+    },
+    {
+      "number": 19,
+      "question": "Random forests use randomness in both data rows and feature selection.",
+      "answer": true,
+      "explanation": "both sources of randomness diversify trees."
+    },
+    {
+      "number": 20,
+      "question": "A prior probability is computed only after observing all features.",
+      "answer": false,
+      "explanation": "the prior is the class probability before observing the evidence."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Compare step and sigmoid activation functions.",
+      "answer": "Step outputs a discrete 0/1 based on a threshold and is not suitable for ordinary gradient descent. Sigmoid is smooth/differentiable and maps real values into (0,1)."
+    },
+    {
+      "number": 2,
+      "question": "Why is the bias term useful in a perceptron?",
+      "answer": "It shifts the activation threshold/decision boundary, allowing the model to fit patterns not constrained to pass through the origin."
+    },
+    {
+      "number": 3,
+      "question": "Explain the idea of a weak learner in boosting.",
+      "answer": "A weak learner performs better than chance under the relevant training distribution; boosting combines multiple weak learners into a stronger predictor."
+    },
+    {
+      "number": 4,
+      "question": "Describe the two main steps repeated by K-means.",
+      "answer": "Assign each point to its nearest centroid; recompute each centroid as the mean of points assigned to that cluster; repeat until assignments/centroids stabilize."
+    },
+    {
+      "number": 5,
+      "question": "Describe backpropagation in words.",
+      "answer": "Compute a forward prediction and error, propagate gradient information backward through layers using the chain rule, then update weights and biases using the learning rate."
+    },
+    {
+      "number": 6,
+      "question": "Why can too many boosting iterations hurt test performance?",
+      "answer": "The ensemble can become overly complex and fit noise, reducing training error while increasing test error."
+    },
+    {
+      "number": 7,
+      "question": "Define bias, variance, and irreducible noise.",
+      "answer": "Bias is error from overly restrictive assumptions; variance is sensitivity to the particular training sample; noise is irreducible uncertainty in the data/problem."
+    },
+    {
+      "number": 8,
+      "question": "Explain the difference between classification trees and regression trees.",
+      "answer": "Classification trees predict categorical classes; regression trees predict numeric values, commonly using the mean target value in a leaf."
+    },
+    {
+      "number": 9,
+      "question": "Compare prior probability and posterior probability.",
+      "answer": "The prior is the class belief before observing features; the posterior is the updated probability after using the observed evidence through Bayes’ rule."
+    },
+    {
+      "number": 10,
+      "question": "A perceptron has b=-1, w=(2,1), and x=(1,2). Compute the pre-activation a.",
+      "answer": "a=b+wTx=-1+(2x1)+(1x2)=3."
+    },
+    {
+      "number": 11,
+      "question": "A feature value has never appeared with a class in the training data. Explain the problem and remedy.",
+      "answer": "Its estimated likelihood may be zero, making the entire class likelihood zero. Laplace/additive smoothing adds a small count to avoid zero probabilities."
+    },
+    {
+      "number": 12,
+      "question": "Explain Type I and Type II errors.",
+      "answer": "Type I is a false positive: predicting positive when the truth is negative. Type II is a false negative: predicting negative when the truth is positive."
+    },
+    {
+      "number": 13,
+      "question": "What is the role of the learning rate in gradient descent?",
+      "answer": "It scales the gradient step. Too small can make learning slow; too large can overshoot or destabilize training."
+    },
+    {
+      "number": 14,
+      "question": "Compare macro and micro averaging.",
+      "answer": "Macro computes a metric per class then averages classes equally. Micro aggregates TP/FP/FN across classes before computing the metric, so frequent classes can contribute more."
+    },
+    {
+      "number": 15,
+      "question": "Write the weight and bias update rules used in the lecture.",
+      "answer": "w(l,i,j) ← w(l,i,j) - eta·delta(l,i)·z(l-1,j); b(l,i) ← b(l,i) - eta·delta(l,i)."
+    },
+    {
+      "number": 16,
+      "question": "What is AdaBoost’s central idea?",
+      "answer": "Adaptively reweight training examples so later weak learners focus more on examples previously misclassified, then combine learners using a weighted vote."
+    },
+    {
+      "number": 17,
+      "question": "Compare random forests and boosted trees.",
+      "answer": "Random forests train diverse, often large trees independently and average/vote to reduce variance. Boosting trains learners sequentially to correct earlier mistakes, often reducing bias; it needs careful tuning to avoid overfitting."
+    },
+    {
+      "number": 18,
+      "question": "Given TP=40, FP=10, FN=20, calculate precision and recall.",
+      "answer": "Precision=40/(40+10)=0.80. Recall=40/(40+20)=0.667 (approximately)."
+    },
+    {
+      "number": 19,
+      "question": "Distinguish training, validation, and test data.",
+      "answer": "Training data fits model parameters; validation data supports model/hyperparameter selection; test data is held out for final performance estimation."
+    },
+    {
+      "number": 20,
+      "question": "Define clustering and explain how it differs from classification.",
+      "answer": "Clustering groups examples based on similarity without requiring predefined class labels; classification learns to predict known labels from labeled examples."
+    },
+    {
+      "number": 21,
+      "question": "Explain the conditional-independence assumption in Naive Bayes.",
+      "answer": "Given the class, the features are treated as conditionally independent, so P(x|C) is approximated by the product of individual feature likelihoods."
+    },
+    {
+      "number": 22,
+      "question": "For points (1,1) and (4,5), calculate squared Euclidean distance.",
+      "answer": "d²=(4-1)²+(5-1)²=9+16=25."
+    },
+    {
+      "number": 23,
+      "question": "What is the difference between an output layer and a hidden layer?",
+      "answer": "Hidden layers form internal representations; the output layer produces the final prediction, with its units corresponding to output values/classes."
+    },
+    {
+      "number": 24,
+      "question": "Why does bagging tend to reduce variance?",
+      "answer": "Models are trained on different resampled datasets and their predictions are aggregated, reducing sensitivity to any one sample, especially when errors are not perfectly correlated."
+    },
+    {
+      "number": 25,
+      "question": "Explain the role of hidden layers in a neural network.",
+      "answer": "Hidden layers apply learned weighted transformations and activations to form intermediate representations, allowing the network to model more complex relationships."
+    },
+    {
+      "number": 26,
+      "question": "Explain k-fold cross-validation.",
+      "answer": "Partition data into k folds; train on k-1 folds and validate on the remaining fold; repeat so each fold is held out once; average the results."
+    },
+    {
+      "number": 27,
+      "question": "Explain how changing a classification threshold affects precision and recall.",
+      "answer": "Raising the threshold usually predicts fewer positives: false positives may decrease and precision may rise, while false negatives may increase and recall may fall."
+    },
+    {
+      "number": 28,
+      "question": "Describe how a classification decision tree makes a prediction.",
+      "answer": "Start at the root, evaluate each feature test, follow the matching branch, and return the class or class distribution at the reached leaf."
+    },
+    {
+      "number": 29,
+      "question": "Explain overfitting in decision trees and give two ways to control it.",
+      "answer": "A tree overfits when it models noise or specific training examples. Limit depth, require minimum samples per leaf/split, or prune branches."
+    },
+    {
+      "number": 30,
+      "question": "Describe the bagging algorithm step by step.",
+      "answer": "For each of M models, draw a bootstrap sample, train a classifier, then aggregate predictions by voting for classification or averaging for regression."
+    },
+    {
+      "number": 31,
+      "question": "Why is a neural network’s error summed over training examples and output units?",
+      "answer": "Each example contributes prediction error, and multi-output networks have error contributions from multiple output units; the total aggregates these contributions."
+    },
+    {
+      "number": 32,
+      "question": "Define data leakage and give one example.",
+      "answer": "Leakage occurs when information unavailable at prediction time enters training or selection. Example: scaling or feature selection using the full dataset before splitting."
+    },
+    {
+      "number": 33,
+      "question": "What is leave-one-out cross-validation and one drawback?",
+      "answer": "Each observation is held out once while the model trains on all others. It can be computationally expensive and estimates can have high variance."
+    },
+    {
+      "number": 34,
+      "question": "For a classification problem with p=16 features, how many candidate features does the sqrt(p) rule suggest?",
+      "answer": "sqrt(16)=4 candidate features at a split."
+    },
+    {
+      "number": 35,
+      "question": "Define pruning and explain its purpose.",
+      "answer": "Pruning removes branches that add little predictive value; it reduces complexity and can improve generalization to unseen data."
+    },
+    {
+      "number": 36,
+      "question": "Using precision=0.8 and recall=0.5, calculate F1.",
+      "answer": "F1=2PR/(P+R)=2(0.8)(0.5)/(0.8+0.5)=0.615 approximately."
+    },
+    {
+      "number": 37,
+      "question": "State Bayes’ theorem and define the prior, likelihood, evidence, and posterior.",
+      "answer": "P(C|x)=P(x|C)P(C)/P(x). Prior P(C): class probability before evidence; likelihood P(x|C): probability of evidence under class; evidence P(x): probability of observed features; posterior P(C|x): updated class probability."
+    },
+    {
+      "number": 38,
+      "question": "Explain bootstrap estimation.",
+      "answer": "Repeatedly draw samples of size n from dataset D with replacement, compute a statistic for each sample, then use the mean of estimates to estimate the statistic and its variability."
+    },
+    {
+      "number": 39,
+      "question": "What is impurity in a decision tree, and why do splits aim to reduce it?",
+      "answer": "Impurity measures how mixed the labels are in a node. A useful split produces child nodes with lower weighted impurity and more homogeneous labels."
+    },
+    {
+      "number": 40,
+      "question": "What objective does K-means minimize?",
+      "answer": "The sum of squared Euclidean distances between each point and the centroid of its assigned cluster (within-cluster sum of squares)."
+    },
+    {
+      "number": 41,
+      "question": "Explain why the XOR problem cannot be solved by a single linear perceptron.",
+      "answer": "XOR is not linearly separable: no single straight decision boundary separates its positive and negative examples."
+    },
+    {
+      "number": 42,
+      "question": "What do learning curves show?",
+      "answer": "They plot training and validation performance as training-set size changes, helping diagnose high bias, high variance, and whether more data may help."
+    },
+    {
+      "number": 43,
+      "question": "Write the perceptron output equation and identify its components.",
+      "answer": "z=h(b+wTx). x is the input vector, w is the weight vector, b is the bias weight, h is the activation function, and z is the output."
+    },
+    {
+      "number": 44,
+      "question": "Explain why temporal data may need a chronological split.",
+      "answer": "Random splitting can let future observations influence predictions about the past. A chronological split trains on earlier data and evaluates on later data."
+    },
+    {
+      "number": 45,
+      "question": "Why should the test set not guide hyperparameter tuning?",
+      "answer": "Repeatedly selecting settings based on test results indirectly fits decisions to the test set, making the final estimate optimistic and no longer independent."
+    },
+    {
+      "number": 46,
+      "question": "What is one-hot encoding and when is it useful?",
+      "answer": "It represents a categorical value as a vector with one active entry and the others zero; it is useful when representing categories for a model."
+    },
+    {
+      "number": 47,
+      "question": "What is error analysis and how can it improve a model?",
+      "answer": "Inspect incorrect predictions and patterns in mistakes, such as confused classes or difficult subgroups; use findings to improve data, features, preprocessing, or model choice."
+    },
+    {
+      "number": 48,
+      "question": "A tree has 100% training accuracy but low test accuracy. Diagnose the likely issue.",
+      "answer": "Likely overfitting/high variance. Simplify or prune the tree, constrain depth, and assess with validation or cross-validation."
+    },
+    {
+      "number": 49,
+      "question": "Describe the main steps of a random forest.",
+      "answer": "Sample training rows, sample candidate features, train a tree, repeat for many trees, then aggregate tree predictions by majority vote or average."
+    },
+    {
+      "number": 50,
+      "question": "Why can a neural network solve more complex problems than a single perceptron?",
+      "answer": "Multiple layers and nonlinear activations allow it to represent more complex nonlinear relationships than a single linear decision boundary."
+    }
+  ]
+}

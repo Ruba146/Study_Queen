@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "What is a perceptron?",
+      "answer": "A",
+      "explanation": "A perceptron computes an output from a weighted sum of inputs followed by an activation function.",
+      "options": {
+        "A": "A function that maps a D-dimensional input vector to a real-valued output",
+        "B": "A method for grouping unlabeled data",
+        "C": "A table of class frequencies",
+        "D": "A procedure for splitting a dataset"
+      }
+    },
+    {
+      "number": 2,
+      "question": "What is the purpose of the bias input?",
+      "answer": "B",
+      "explanation": "The constant input of 1 allows the unit to shift its activation threshold through the bias weight.",
+      "options": {
+        "A": "It is always equal to zero",
+        "B": "It is an extra input fixed at one, with a trainable bias weight",
+        "C": "It replaces all feature values",
+        "D": "It is the predicted class"
+      }
+    },
+    {
+      "number": 3,
+      "question": "What is the first computation performed by a perceptron?",
+      "answer": "B",
+      "explanation": "The perceptron first computes the weighted sum plus bias, then applies the activation function.",
+      "options": {
+        "A": "Apply the activation function to each input separately",
+        "B": "Compute a=b+wᵀx",
+        "C": "Choose the class with the largest score",
+        "D": "Update the weights immediately"
+      }
+    },
+    {
+      "number": 4,
+      "question": "What is the second step in a perceptron?",
+      "answer": "A",
+      "explanation": "The activation function transforms the net input a into the unit output z.",
+      "options": {
+        "A": "Calculate z=h(a)",
+        "B": "Sort the features",
+        "C": "Calculate cross-validation folds",
+        "D": "Remove the bias"
+      }
+    },
+    {
+      "number": 5,
+      "question": "Which formula represents the sigmoid activation function?",
+      "answer": "B",
+      "explanation": "The sigmoid maps real-valued inputs to outputs between zero and one.",
+      "options": {
+        "A": "σ(a)=a²",
+        "B": "σ(a)=1/(1+e^(−a))",
+        "C": "σ(a)=1−a",
+        "D": "σ(a)=max(0,a)"
+      }
+    },
+    {
+      "number": 6,
+      "question": "What is the output range of the sigmoid function?",
+      "answer": "B",
+      "explanation": "For finite inputs, sigmoid outputs values strictly between 0 and 1.",
+      "options": {
+        "A": "Exactly −1 or 1",
+        "B": "Between 0 and 1, excluding the endpoints",
+        "C": "Any real number",
+        "D": "Only 0 or 1"
+      }
+    },
+    {
+      "number": 7,
+      "question": "Why is the step activation function unsuitable for gradient-descent training in the lecture?",
+      "answer": "B",
+      "explanation": "Gradient descent needs derivatives; the step function does not provide useful gradients.",
+      "options": {
+        "A": "It has too many parameters",
+        "B": "It is not differentiable and has zero gradient almost everywhere",
+        "C": "It always returns 0.5",
+        "D": "It requires one-hot labels"
+      }
+    },
+    {
+      "number": 8,
+      "question": "What does the step function in the lecture return when a=0?",
+      "answer": "B",
+      "explanation": "The lecture defines h(a)=0 for a<0 and h(a)=1 for a≥0.",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "0.5",
+        "D": "Undefined"
+      }
+    },
+    {
+      "number": 9,
+      "question": "Which Boolean function can a single perceptron represent in the lecture examples?",
+      "answer": "A",
+      "explanation": "AND, OR, and NOT can be represented by suitable single perceptrons.",
+      "options": {
+        "A": "AND",
+        "B": "XOR only",
+        "C": "All possible nonlinear functions",
+        "D": "No Boolean function"
+      }
+    },
+    {
+      "number": 10,
+      "question": "Why can a single perceptron not compute XOR?",
+      "answer": "B",
+      "explanation": "A single perceptron creates one linear decision boundary, which cannot separate XOR's positive and negative points.",
+      "options": {
+        "A": "XOR has no input values",
+        "B": "Its two classes are not linearly separable",
+        "C": "XOR has more than four classes",
+        "D": "A perceptron cannot use two inputs"
+      }
+    },
+    {
+      "number": 11,
+      "question": "What allows a neural network to represent XOR?",
+      "answer": "B",
+      "explanation": "A hidden layer creates intermediate representations that allow a nonlinear decision boundary.",
+      "options": {
+        "A": "Removing the bias",
+        "B": "Combining perceptrons through a hidden layer",
+        "C": "Using only one input",
+        "D": "Replacing all weights with zeros"
+      }
+    },
+    {
+      "number": 12,
+      "question": "What is a unit in the lecture's network terminology?",
+      "answer": "B",
+      "explanation": "The lecture calls both inputs and perceptrons units.",
+      "options": {
+        "A": "Only an output node",
+        "B": "An input or a perceptron in the network",
+        "C": "Only a training example",
+        "D": "A validation fold"
+      }
+    },
+    {
+      "number": 13,
+      "question": "What does the input layer represent?",
+      "answer": "A",
+      "explanation": "Input units hold the components of the input vector.",
+      "options": {
+        "A": "The input features supplied to the network",
+        "B": "The final predicted classes",
+        "C": "The loss values",
+        "D": "The validation results"
+      }
+    },
+    {
+      "number": 14,
+      "question": "How many input units should a network have for D input features?",
+      "answer": "B",
+      "explanation": "Each input unit represents one component of the D-dimensional input vector.",
+      "options": {
+        "A": "K",
+        "B": "D",
+        "C": "D×K",
+        "D": "One"
+      }
+    },
+    {
+      "number": 15,
+      "question": "For K-class classification, how many output units are used in the lecture's network?",
+      "answer": "C",
+      "explanation": "Each class has a corresponding output unit.",
+      "options": {
+        "A": "One unit regardless of K",
+        "B": "D units",
+        "C": "K units",
+        "D": "K−1 units"
+      }
+    },
+    {
+      "number": 16,
+      "question": "What is a hidden layer?",
+      "answer": "A",
+      "explanation": "Hidden layers process representations between the input and output layers.",
+      "options": {
+        "A": "A layer between input and output layers",
+        "B": "The training dataset",
+        "C": "The final test set",
+        "D": "A layer that contains the class labels"
+      }
+    },
+    {
+      "number": 17,
+      "question": "What does a weight w(l,i,j) represent?",
+      "answer": "A",
+      "explanation": "Weights are indexed by the receiving unit and the source unit in the previous layer.",
+      "options": {
+        "A": "A weight entering unit i in layer l from unit j in the previous layer",
+        "B": "The output label of class j",
+        "C": "The learning rate for layer i",
+        "D": "A validation score"
+      }
+    },
+    {
+      "number": 18,
+      "question": "What is the role of an activation function?",
+      "answer": "A",
+      "explanation": "The activation function introduces the unit's output transformation.",
+      "options": {
+        "A": "To transform the weighted sum into a unit output",
+        "B": "To choose the train/test split",
+        "C": "To remove all weights",
+        "D": "To calculate class frequencies"
+      }
+    },
+    {
+      "number": 19,
+      "question": "What is the purpose of a one-hot vector?",
+      "answer": "A",
+      "explanation": "Each class corresponds to one position in a K-dimensional target vector.",
+      "options": {
+        "A": "To encode a class label as a vector with one 1 and the remaining entries 0",
+        "B": "To scale all features to unit variance",
+        "C": "To encode every feature as a decimal",
+        "D": "To represent a learning rate"
+      }
+    },
+    {
+      "number": 20,
+      "question": "For classes dog, cat, fox in that order, what is the one-hot vector for cat?",
+      "answer": "B",
+      "explanation": "Cat is the second class, so its one-hot representation has a 1 in position two.",
+      "options": {
+        "A": "[1,0,0]",
+        "B": "[0,1,0]",
+        "C": "[0,0,1]",
+        "D": "[1,1,0]"
+      }
+    },
+    {
+      "number": 21,
+      "question": "How is a class predicted in the lecture's multiclass network?",
+      "answer": "B",
+      "explanation": "The predicted class corresponds to the output unit with the largest activation.",
+      "options": {
+        "A": "Choose the output unit with the smallest output",
+        "B": "Choose the output unit with the highest output",
+        "C": "Average all output labels",
+        "D": "Choose a random output unit"
+      }
+    },
+    {
+      "number": 22,
+      "question": "What is backpropagation used for?",
+      "answer": "A",
+      "explanation": "Backpropagation computes error signals from output units backward through hidden layers.",
+      "options": {
+        "A": "Learning network weights by propagating error information backward",
+        "B": "Creating one-hot vectors only",
+        "C": "Splitting data into folds",
+        "D": "Removing hidden layers"
+      }
+    },
+    {
+      "number": 23,
+      "question": "What is the order of the backpropagation training procedure?",
+      "answer": "B",
+      "explanation": "First compute outputs, then error signals from output to hidden layers, then update weights.",
+      "options": {
+        "A": "Update, forward, backward",
+        "B": "Forward pass, backward pass, weight update",
+        "C": "Backward pass, predict, split",
+        "D": "Normalize, cluster, vote"
+      }
+    },
+    {
+      "number": 24,
+      "question": "What does the learning rate η control?",
+      "answer": "B",
+      "explanation": "A learning rate scales how much each parameter changes during gradient descent.",
+      "options": {
+        "A": "The number of classes",
+        "B": "The step size of weight and bias updates",
+        "C": "The number of input features",
+        "D": "The number of output units"
+      }
+    },
+    {
+      "number": 25,
+      "question": "What is the output-unit delta for sigmoid units in the lecture?",
+      "answer": "B",
+      "explanation": "The lecture's output delta combines prediction error with the sigmoid derivative.",
+      "options": {
+        "A": "δ=(t−z)",
+        "B": "δ=(z−t)z(1−z)",
+        "C": "δ=z+t",
+        "D": "δ=η(z−t)"
+      }
+    },
+    {
+      "number": 26,
+      "question": "What is the hidden-unit delta based on?",
+      "answer": "B",
+      "explanation": "A hidden unit receives propagated error from all connected units in the next layer.",
+      "options": {
+        "A": "Only the target label",
+        "B": "The deltas in the next layer, connecting weights, and the hidden unit's sigmoid derivative",
+        "C": "The number of training examples only",
+        "D": "The bias alone"
+      }
+    },
+    {
+      "number": 27,
+      "question": "What is the weight update rule shown in the lecture?",
+      "answer": "B",
+      "explanation": "The update subtracts learning rate times delta times the input to that weight.",
+      "options": {
+        "A": "w←w+ηδ×input",
+        "B": "w←w−ηδ×input",
+        "C": "w←η+w",
+        "D": "w←w×δ"
+      }
+    },
+    {
+      "number": 28,
+      "question": "What is the bias update rule?",
+      "answer": "A",
+      "explanation": "The bias input is always 1, so its update is b←b−ηδ.",
+      "options": {
+        "A": "b←b−ηδ",
+        "B": "b←b+η",
+        "C": "b←δ−η",
+        "D": "b←b×η"
+      }
+    },
+    {
+      "number": 29,
+      "question": "Why should hidden-layer deltas be computed before updating weights?",
+      "answer": "A",
+      "explanation": "All deltas should describe the same current network; updating early mixes old and new parameters.",
+      "options": {
+        "A": "They must use the weights from the current, pre-update network",
+        "B": "They do not depend on weights",
+        "C": "It makes the network have fewer layers",
+        "D": "It removes the need for a learning rate"
+      }
+    },
+    {
+      "number": 30,
+      "question": "Why might several networks with the same structure be trained?",
+      "answer": "A",
+      "explanation": "Different random starts can lead to different learned weights and validation performance.",
+      "options": {
+        "A": "Random initial weights can lead to different outcomes, including local minima",
+        "B": "The input dimensions change every time",
+        "C": "The output labels are unknown",
+        "D": "Backpropagation requires different datasets"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "A perceptron first computes a weighted sum plus bias, then applies an activation function.",
+      "answer": true,
+      "explanation": "This is the two-step perceptron computation."
+    },
+    {
+      "number": 2,
+      "question": "The bias input is fixed at 1, but its weight is learned.",
+      "answer": true,
+      "explanation": "The bias input is constant while the bias weight is optimized."
+    },
+    {
+      "number": 3,
+      "question": "The sigmoid function returns only 0 or 1.",
+      "answer": false,
+      "explanation": "Sigmoid returns a continuous value between 0 and 1."
+    },
+    {
+      "number": 4,
+      "question": "The step function is differentiable everywhere.",
+      "answer": false,
+      "explanation": "It is discontinuous at zero and has no useful gradient for gradient descent."
+    },
+    {
+      "number": 5,
+      "question": "A single perceptron can compute AND and OR with suitable weights and bias.",
+      "answer": true,
+      "explanation": "The lecture demonstrates these Boolean functions."
+    },
+    {
+      "number": 6,
+      "question": "A single perceptron can compute XOR.",
+      "answer": false,
+      "explanation": "XOR is not linearly separable."
+    },
+    {
+      "number": 7,
+      "question": "A hidden layer can allow a network to compute XOR.",
+      "answer": true,
+      "explanation": "Combining intermediate perceptrons allows a nonlinear decision boundary."
+    },
+    {
+      "number": 8,
+      "question": "The input layer has one unit for every input feature.",
+      "answer": true,
+      "explanation": "For D-dimensional inputs, there are D input units."
+    },
+    {
+      "number": 9,
+      "question": "The output layer has K units for K classes in the lecture's multiclass setup.",
+      "answer": true,
+      "explanation": "Each output unit corresponds to one class."
+    },
+    {
+      "number": 10,
+      "question": "The number and sizes of hidden layers are fixed by the number of input features.",
+      "answer": false,
+      "explanation": "They are design choices or hyperparameters selected using validation data."
+    },
+    {
+      "number": 11,
+      "question": "A one-hot vector for K classes has K components.",
+      "answer": true,
+      "explanation": "Exactly one component is 1 and the rest are 0."
+    },
+    {
+      "number": 12,
+      "question": "In multiclass prediction, the class with the highest output activation is selected.",
+      "answer": true,
+      "explanation": "The maximum output unit determines the predicted class."
+    },
+    {
+      "number": 13,
+      "question": "Backpropagation is an application of gradient descent to neural networks.",
+      "answer": true,
+      "explanation": "It computes gradients through the network."
+    },
+    {
+      "number": 14,
+      "question": "The backward pass begins at the input layer.",
+      "answer": false,
+      "explanation": "The output-layer deltas are computed first, then propagated backward."
+    },
+    {
+      "number": 15,
+      "question": "The output-unit delta in the lecture is (z−t)z(1−z).",
+      "answer": true,
+      "explanation": "This is the stated sigmoid output delta."
+    },
+    {
+      "number": 16,
+      "question": "The hidden-unit delta depends on deltas from the next layer.",
+      "answer": true,
+      "explanation": "The next-layer error is propagated through connecting weights."
+    },
+    {
+      "number": 17,
+      "question": "A weight is updated by subtracting η times delta times its input.",
+      "answer": true,
+      "explanation": "This is the lecture's gradient-descent update rule."
+    },
+    {
+      "number": 18,
+      "question": "A bias is updated as b←b−ηδ.",
+      "answer": true,
+      "explanation": "The bias input is always one."
+    },
+    {
+      "number": 19,
+      "question": "All hidden-unit deltas should use weights after the update.",
+      "answer": false,
+      "explanation": "They should use the old weights from the same forward pass."
+    },
+    {
+      "number": 20,
+      "question": "Different random initial weights can lead to different trained networks.",
+      "answer": true,
+      "explanation": "The optimization path and final result can depend on initialization."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Define an artificial neural network.",
+      "answer": "An artificial neural network is a model made of interconnected computational units (perceptrons or neurons) arranged in layers. Units receive inputs, compute weighted sums, apply activation functions, and pass outputs to later units."
+    },
+    {
+      "number": 2,
+      "question": "Define a perceptron and state what it computes.",
+      "answer": "A perceptron maps a D-dimensional input vector to a real-valued output. It computes a weighted sum plus bias, a=b+wᵀx, and then applies an activation function: z=h(a)."
+    },
+    {
+      "number": 3,
+      "question": "Explain the role of the bias input and bias weight.",
+      "answer": "The bias input is an extra input fixed at 1. Its trainable weight b shifts the weighted sum and therefore changes the activation threshold or decision boundary."
+    },
+    {
+      "number": 4,
+      "question": "Write the two steps used by a perceptron.",
+      "answer": "Step 1: calculate a=b+Σ(i=1 to D) wi xi. Step 2: calculate z=h(a), where h is the activation function."
+    },
+    {
+      "number": 5,
+      "question": "What is an activation function?",
+      "answer": "An activation function h transforms the net input a into the output z. It determines how a unit responds to its weighted inputs."
+    },
+    {
+      "number": 6,
+      "question": "Write the sigmoid formula and describe its output.",
+      "answer": "σ(a)=1/(1+e^(−a)). Its output is between 0 and 1 for finite a. It is differentiable and is used in the lecture for gradient-based learning."
+    },
+    {
+      "number": 7,
+      "question": "Explain the step activation function.",
+      "answer": "The step function returns 0 when a<0 and 1 when a≥0. It is useful for intuitive Boolean examples, but it is not suitable for gradient descent because it is not differentiable at zero and has zero derivative almost everywhere."
+    },
+    {
+      "number": 8,
+      "question": "Why is sigmoid more suitable than step for gradient descent?",
+      "answer": "Sigmoid is differentiable, so small changes in weights can produce changes in output and the gradient indicates a direction for reducing error. The step function provides no useful gradient."
+    },
+    {
+      "number": 9,
+      "question": "Explain how a perceptron can implement AND.",
+      "answer": "Use a step activation, bias b=−1.5 and weights w1=w2=1. The net input is −1.5+x1+x2. It is negative for (0,0), (0,1), and (1,0), producing 0, and nonnegative for (1,1), producing 1."
+    },
+    {
+      "number": 10,
+      "question": "Verify the AND perceptron for input (1,1).",
+      "answer": "a=−1.5+(1)(1)+(1)(1)=0.5. Since a≥0, the step activation outputs 1, matching TRUE AND TRUE."
+    },
+    {
+      "number": 11,
+      "question": "Explain how a perceptron can implement OR.",
+      "answer": "Use a step activation, bias b=−0.5 and weights w1=w2=1. The net input is −0.5+x1+x2. Only (0,0) gives a negative value; the other three inputs produce nonnegative values."
+    },
+    {
+      "number": 12,
+      "question": "Verify the OR perceptron for input (0,1).",
+      "answer": "a=−0.5+(1)(0)+(1)(1)=0.5. The step activation returns 1, matching FALSE OR TRUE."
+    },
+    {
+      "number": 13,
+      "question": "Explain the NOT perceptron example.",
+      "answer": "Use one input, weight w1=−1, and bias b=0.5. For x=0, a=0.5 and output is 1; for x=1, a=−0.5 and output is 0."
+    },
+    {
+      "number": 14,
+      "question": "Define linear separability.",
+      "answer": "A dataset is linearly separable if a single straight line (in two dimensions), or a hyperplane in higher dimensions, can separate the classes without error."
+    },
+    {
+      "number": 15,
+      "question": "Why is XOR not linearly separable?",
+      "answer": "XOR is positive for (0,1) and (1,0), and negative for (0,0) and (1,1). No single straight line can separate these two alternating pairs, so one perceptron cannot compute XOR."
+    },
+    {
+      "number": 16,
+      "question": "How can a neural network compute XOR when one perceptron cannot?",
+      "answer": "A hidden layer combines multiple perceptrons. Intermediate units can compute functions such as OR and AND, and an output unit combines their outputs to create the XOR result."
+    },
+    {
+      "number": 17,
+      "question": "Define a layered neural network.",
+      "answer": "A layered network groups units into an input layer, one or more hidden layers, and an output layer. Outputs from one layer are supplied as inputs to units in the next layer."
+    },
+    {
+      "number": 18,
+      "question": "What does the input layer do?",
+      "answer": "It represents the components of the input vector. If each example has D features, the network has D input units."
+    },
+    {
+      "number": 19,
+      "question": "What does the output layer do in multiclass classification?",
+      "answer": "It contains one output unit for each class. The network computes all output activations and predicts the class corresponding to the largest output."
+    },
+    {
+      "number": 20,
+      "question": "What are hidden layers?",
+      "answer": "Hidden layers are intermediate layers between input and output. They learn internal representations and allow the network to model more complex relationships than a single perceptron."
+    },
+    {
+      "number": 21,
+      "question": "Which network structure choices are fixed by the data, and which are hyperparameters?",
+      "answer": "The input layer size is fixed by the number D of input features, and the output layer size is fixed by the number K of classes. The number of hidden layers and units per hidden layer are hyperparameters selected using validation data."
+    },
+    {
+      "number": 22,
+      "question": "Explain the weight indexing w(l,i,j).",
+      "answer": "The first index l identifies the receiving layer, the second i identifies the unit in that layer, and the third j identifies the unit in the previous layer whose output feeds into it. The weight is an incoming weight to unit (l,i)."
+    },
+    {
+      "number": 23,
+      "question": "What does fully connected mean in the lecture's example?",
+      "answer": "Every unit in a layer receives input from all units in the previous layer. The lecture notes that connectivity is itself a design choice and does not have to be fully connected."
+    },
+    {
+      "number": 24,
+      "question": "Why are target labels converted into one-hot vectors?",
+      "answer": "A K-class target is represented by K outputs, one for each class. The correct class has target 1 and all other classes have target 0. This avoids treating class IDs such as 1, 2, and 3 as numerical quantities with an artificial order."
+    },
+    {
+      "number": 25,
+      "question": "Convert the labels dog, cat, fox into one-hot vectors in that order.",
+      "answer": "Dog=[1,0,0], cat=[0,1,0], fox=[0,0,1]. Each vector has three components and exactly one 1."
+    },
+    {
+      "number": 26,
+      "question": "A network has five input features and three classes. How many input and output units are required?",
+      "answer": "Input units D=5. Output units K=3. The number and size of hidden layers are not determined by these values."
+    },
+    {
+      "number": 27,
+      "question": "How is a class selected from the output layer?",
+      "answer": "Compute the output activations for all K output units. Select the index k with the largest output z(L,k), and return class Ck."
+    },
+    {
+      "number": 28,
+      "question": "Define backpropagation.",
+      "answer": "Backpropagation is the procedure used to compute error signals (deltas) from the output layer backward through the network so that gradient descent can update the weights and biases."
+    },
+    {
+      "number": 29,
+      "question": "Describe the forward pass.",
+      "answer": "Starting from the input layer, calculate each unit's weighted sum plus bias, apply the activation function, and pass the resulting outputs to the next layer until all output units are computed."
+    },
+    {
+      "number": 30,
+      "question": "Describe the backward pass.",
+      "answer": "First calculate deltas for output units using their outputs and target values. Then calculate hidden-unit deltas by propagating the next layer's deltas backward through the connecting weights and multiplying by the local sigmoid derivative."
+    },
+    {
+      "number": 31,
+      "question": "Write the output-unit delta formula from the lecture.",
+      "answer": "For a sigmoid output unit: δ(l,i)=(z(l,i)−t(n,i)) z(l,i)(1−z(l,i)). Here z is the predicted output and t is the target for the training example."
+    },
+    {
+      "number": 32,
+      "question": "Write the hidden-unit delta formula from the lecture.",
+      "answer": "For a hidden unit: δ(l,i)=[Σk δ(l+1,k) w(l+1,k,i)] z(l,i)(1−z(l,i)). The sum includes the connected units in the next layer."
+    },
+    {
+      "number": 33,
+      "question": "Why does a hidden-unit delta include a sum?",
+      "answer": "A hidden unit can feed into multiple units in the next layer. Its error contribution must combine the deltas of all those next-layer units, weighted by the connections."
+    },
+    {
+      "number": 34,
+      "question": "Write the weight and bias update rules.",
+      "answer": "Weight: w(l,i,j)←w(l,i,j)−η δ(l,i) z(l−1,j). Bias: b(l,i)←b(l,i)−η δ(l,i). The learning rate is η."
+    },
+    {
+      "number": 35,
+      "question": "What is the learning rate?",
+      "answer": "The learning rate η controls the size of each gradient-descent update. A larger value makes bigger steps; a smaller value makes smaller steps."
+    },
+    {
+      "number": 36,
+      "question": "A weight is 0.8, η=0.5, δ=0.2, and its input is 0.6. Calculate the new weight.",
+      "answer": "w_new=0.8−(0.5)(0.2)(0.6)=0.8−0.06=0.74."
+    },
+    {
+      "number": 37,
+      "question": "A bias is 0.3, η=0.4, and δ=−0.25. Calculate the new bias.",
+      "answer": "b_new=0.3−(0.4)(−0.25)=0.3+0.10=0.40."
+    },
+    {
+      "number": 38,
+      "question": "A sigmoid output is z=0.7 and target t=1. Calculate the output delta.",
+      "answer": "δ=(z−t)z(1−z)=(0.7−1)(0.7)(0.3)=−0.063."
+    },
+    {
+      "number": 39,
+      "question": "A sigmoid output is z=0.4 and target t=0. Calculate the output delta.",
+      "answer": "δ=(0.4−0)(0.4)(0.6)=0.096."
+    },
+    {
+      "number": 40,
+      "question": "Why are output deltas computed before hidden deltas?",
+      "answer": "The target values are directly available for output units, so their deltas can be calculated first. Hidden-unit deltas depend on the deltas of units in the next layer, so the calculation proceeds backward."
+    },
+    {
+      "number": 41,
+      "question": "Why must deltas use the old weights before any parameter update?",
+      "answer": "All deltas must describe the same network that produced the forward-pass outputs. Updating a weight before computing the remaining deltas would mix parameters from two different network states."
+    },
+    {
+      "number": 42,
+      "question": "What happens to a weight connected to an input value of zero?",
+      "answer": "Its change is −ηδ×0=0, so that particular weight does not change for that training example. The bias can still change because its input is always 1."
+    },
+    {
+      "number": 43,
+      "question": "What is the error expression used in the tutorial's single-output examples?",
+      "answer": "For one output and target t, the squared error is E_n=½(t−z)². For multiple examples, the total error is obtained by summing the example errors."
+    },
+    {
+      "number": 44,
+      "question": "How can you check whether a weight update moved in the right direction?",
+      "answer": "Recompute the output and error after the update. In the tutorial's examples, a successful update reduces E_n. If error increases, check the sign in the delta and update formulas."
+    },
+    {
+      "number": 45,
+      "question": "Does backpropagation guarantee the globally best weights? Explain.",
+      "answer": "No. Gradient descent can stop in a local minimum or a region where error changes very slowly. The result can depend on random initialization, so one training run may not find the best solution."
+    },
+    {
+      "number": 46,
+      "question": "Why train multiple networks with the same architecture?",
+      "answer": "Weights are often initialized randomly. Different initial weights can lead to different optimization paths and final results. Training several networks and comparing validation performance reduces the risk of selecting a poor random run."
+    },
+    {
+      "number": 47,
+      "question": "How should the best network structure be selected?",
+      "answer": "Try several choices for hidden-layer count and units. For each structure, train multiple networks from different random initial weights, measure their performance on a separate validation set, and select the best-performing network."
+    },
+    {
+      "number": 48,
+      "question": "Why must the validation set be separate from the training set when choosing network structure?",
+      "answer": "The validation set provides an independent comparison of architectures and training runs. If it is used to fit the weights, it no longer gives an independent selection estimate."
+    },
+    {
+      "number": 49,
+      "question": "Summarize the complete neural-network training workflow.",
+      "answer": "Encode class labels as one-hot targets. Initialize weights and biases. For each training example, perform a forward pass, calculate output deltas, propagate deltas backward, and update all weights and biases. Repeat training, monitor error, and compare multiple random starts and structures on validation data."
+    },
+    {
+      "number": 50,
+      "question": "What is the difference between an epoch and a single training-example update?",
+      "answer": "A single update adjusts parameters using one training example. An epoch is one complete pass through the entire training set, during which the network processes all training examples and performs their updates."
+    }
+  ]
+}

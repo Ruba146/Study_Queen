@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "Applied variation 2: In K-means, what is minimized?",
+      "answer": "A",
+      "explanation": "K-means minimizes within-cluster squared Euclidean distance.",
+      "options": {
+        "A": "Sum of squared distances to assigned cluster means",
+        "B": "Number of features",
+        "C": "Classification false positives",
+        "D": "Tree depth"
+      }
+    },
+    {
+      "number": 2,
+      "question": "Applied variation 2: The F1-score is the:",
+      "answer": "B",
+      "explanation": "F1 balances precision and recall using their harmonic mean.",
+      "options": {
+        "A": "Arithmetic mean of accuracy and error",
+        "B": "Harmonic mean of precision and recall",
+        "C": "Product of TP and TN",
+        "D": "Mean of class priors"
+      }
+    },
+    {
+      "number": 3,
+      "question": "Applied variation 2: Backpropagation is the process of:",
+      "answer": "B",
+      "explanation": "It propagates error information to compute gradients for weights and biases.",
+      "options": {
+        "A": "Sampling data with replacement",
+        "B": "Computing gradients and updating network parameters",
+        "C": "Pruning a tree",
+        "D": "Building a dendrogram"
+      }
+    },
+    {
+      "number": 4,
+      "question": "Applied variation 2: What is k-fold cross-validation?",
+      "answer": "B",
+      "explanation": "Each fold serves as validation once while the others train the model.",
+      "options": {
+        "A": "Train once on all data and test on itself",
+        "B": "Split data into k folds and rotate the held-out fold",
+        "C": "Use k different target variables",
+        "D": "Remove k features"
+      }
+    },
+    {
+      "number": 5,
+      "question": "Applied variation 2: A Type I error corresponds to:",
+      "answer": "A",
+      "explanation": "Type I error is a false positive.",
+      "options": {
+        "A": "False positive",
+        "B": "False negative",
+        "C": "True positive",
+        "D": "True negative"
+      }
+    },
+    {
+      "number": 6,
+      "question": "Applied variation 2: What does pruning attempt to do?",
+      "answer": "B",
+      "explanation": "Pruning removes branches that add complexity without sufficient predictive benefit.",
+      "options": {
+        "A": "Increase tree depth indefinitely",
+        "B": "Reduce unnecessary branches to improve generalization",
+        "C": "Replace labels with features",
+        "D": "Convert regression into clustering"
+      }
+    },
+    {
+      "number": 7,
+      "question": "Applied variation 2: Bagging primarily reduces:",
+      "answer": "A",
+      "explanation": "Aggregating independently trained models reduces variance.",
+      "options": {
+        "A": "Variance",
+        "B": "Irreducible noise",
+        "C": "Number of classes",
+        "D": "Training-set size to zero"
+      }
+    },
+    {
+      "number": 8,
+      "question": "Applied variation 2: Which data split should be reserved for the final unbiased performance estimate?",
+      "answer": "C",
+      "explanation": "The test set is held out until final evaluation.",
+      "options": {
+        "A": "Training set",
+        "B": "Validation set repeatedly used for tuning",
+        "C": "Held-out test set",
+        "D": "Bootstrap sample"
+      }
+    },
+    {
+      "number": 9,
+      "question": "Applied variation 2: What is the purpose of hidden layers in a neural network?",
+      "answer": "A",
+      "explanation": "Hidden layers transform inputs into learned intermediate representations.",
+      "options": {
+        "A": "To learn intermediate representations",
+        "B": "To store the test set",
+        "C": "To replace activation functions",
+        "D": "To calculate class priors"
+      }
+    },
+    {
+      "number": 10,
+      "question": "Applied variation 2: Bootstrap sampling draws observations:",
+      "answer": "B",
+      "explanation": "Bootstrap samples are drawn with replacement.",
+      "options": {
+        "A": "Without replacement and only once",
+        "B": "With replacement",
+        "C": "Only from the test set",
+        "D": "In sorted order"
+      }
+    },
+    {
+      "number": 11,
+      "question": "Applied variation 2: Expected test error is commonly decomposed into:",
+      "answer": "A",
+      "explanation": "Expected test error = bias² + variance + irreducible noise.",
+      "options": {
+        "A": "Bias² + variance + noise",
+        "B": "Precision + recall + accuracy",
+        "C": "Prior + likelihood + posterior",
+        "D": "Mean + median + mode"
+      }
+    },
+    {
+      "number": 12,
+      "question": "Applied variation 2: For classification, a common random-forest feature candidate rule is:",
+      "answer": "B",
+      "explanation": "The lecture suggests sqrt(p) or log2(p) candidate features for classification.",
+      "options": {
+        "A": "p/3",
+        "B": "sqrt(p) or log2(p)",
+        "C": "p²",
+        "D": "1/p"
+      }
+    },
+    {
+      "number": 13,
+      "question": "Applied variation 2: AdaBoost combines weak learners using:",
+      "answer": "B",
+      "explanation": "Learners contribute according to their performance-based weights.",
+      "options": {
+        "A": "An unweighted mean only",
+        "B": "A weighted vote",
+        "C": "A single decision stump only",
+        "D": "The test labels"
+      }
+    },
+    {
+      "number": 14,
+      "question": "Applied variation 2: How does boosting differ from bagging?",
+      "answer": "A",
+      "explanation": "Boosting emphasizes examples previous learners handled poorly.",
+      "options": {
+        "A": "Boosting trains sequentially to focus on previous errors",
+        "B": "Boosting uses no training data",
+        "C": "Bagging always uses one model",
+        "D": "Bagging changes labels"
+      }
+    },
+    {
+      "number": 15,
+      "question": "Applied variation 2: If the learning rate is excessively large, training may:",
+      "answer": "B",
+      "explanation": "Large updates can overshoot minima or make training unstable.",
+      "options": {
+        "A": "Always converge faster",
+        "B": "Overshoot or become unstable",
+        "C": "Stop needing data",
+        "D": "Guarantee a global minimum"
+      }
+    },
+    {
+      "number": 16,
+      "question": "Applied variation 2: A weak learner in the lecture is one that can achieve:",
+      "answer": "B",
+      "explanation": "The lecture defines a weak learner as achieving under 50% training error.",
+      "options": {
+        "A": "Exactly zero training error",
+        "B": "Less than 50% training error over a training distribution",
+        "C": "100% test accuracy",
+        "D": "No better than random guessing"
+      }
+    },
+    {
+      "number": 17,
+      "question": "Applied variation 2: In a random forest, randomness is introduced by sampling:",
+      "answer": "B",
+      "explanation": "Forests use sampled training rows and feature subsets.",
+      "options": {
+        "A": "Only target labels",
+        "B": "Rows and candidate features",
+        "C": "Only the test set",
+        "D": "Only tree predictions"
+      }
+    },
+    {
+      "number": 18,
+      "question": "Applied variation 2: Data leakage occurs when:",
+      "answer": "B",
+      "explanation": "Leakage lets information from outside the proper training process influence the model.",
+      "options": {
+        "A": "Training uses only training data",
+        "B": "Information unavailable at prediction time influences model building",
+        "C": "The dataset has many rows",
+        "D": "A model has low variance"
+      }
+    },
+    {
+      "number": 19,
+      "question": "Applied variation 2: What is a common effect of allowing a decision tree to grow very deep?",
+      "answer": "B",
+      "explanation": "Deep trees can fit noise and generalize poorly.",
+      "options": {
+        "A": "It always reduces test error",
+        "B": "It can overfit the training data",
+        "C": "It removes all variance",
+        "D": "It prevents feature selection"
+      }
+    },
+    {
+      "number": 20,
+      "question": "Applied variation 2: In gradient descent, a positive learning rate eta controls:",
+      "answer": "A",
+      "explanation": "eta scales the gradient-based update step.",
+      "options": {
+        "A": "The size of parameter updates",
+        "B": "The number of output classes",
+        "C": "The number of folds",
+        "D": "The test-set proportion"
+      }
+    },
+    {
+      "number": 21,
+      "question": "Applied variation 2: Which metric answers: of all predicted positives, what fraction were correct?",
+      "answer": "B",
+      "explanation": "Precision = TP/(TP+FP).",
+      "options": {
+        "A": "Recall",
+        "B": "Precision",
+        "C": "Accuracy",
+        "D": "Specificity only"
+      }
+    },
+    {
+      "number": 22,
+      "question": "Applied variation 2: What is the bias input convention in the perceptron model?",
+      "answer": "B",
+      "explanation": "The extra bias input is fixed at 1; its weight is optimized.",
+      "options": {
+        "A": "Always 0",
+        "B": "Always 1",
+        "C": "Equal to the target",
+        "D": "Randomly removed"
+      }
+    },
+    {
+      "number": 23,
+      "question": "Applied variation 2: Which metric measures how many actual positive cases were found?",
+      "answer": "A",
+      "explanation": "Recall = TP/(TP+FN).",
+      "options": {
+        "A": "Recall",
+        "B": "Precision",
+        "C": "Error rate",
+        "D": "Macro accuracy"
+      }
+    },
+    {
+      "number": 24,
+      "question": "Applied variation 2: Leave-one-out cross-validation uses:",
+      "answer": "A",
+      "explanation": "Each iteration leaves one observation out for validation.",
+      "options": {
+        "A": "One observation as validation each time",
+        "B": "One feature as validation",
+        "C": "One class as training",
+        "D": "Only one model total"
+      }
+    },
+    {
+      "number": 25,
+      "question": "Applied variation 2: Why is a step activation problematic for ordinary gradient descent?",
+      "answer": "B",
+      "explanation": "Small parameter changes usually do not change its output, so gradients are unsuitable.",
+      "options": {
+        "A": "It is too smooth",
+        "B": "It is not differentiable at its threshold and is flat elsewhere",
+        "C": "It always outputs 0.5",
+        "D": "It requires clusters"
+      }
+    },
+    {
+      "number": 26,
+      "question": "Applied variation 2: What does one-hot encoding represent?",
+      "answer": "A",
+      "explanation": "Each category receives its own vector position, with one entry set to 1.",
+      "options": {
+        "A": "A category as a vector with one active position",
+        "B": "A continuous target as a single number",
+        "C": "A missing value",
+        "D": "A tree depth"
+      }
+    },
+    {
+      "number": 27,
+      "question": "Applied variation 2: Which clustering method assigns each point to its nearest centroid?",
+      "answer": "A",
+      "explanation": "K-means alternates assignment to nearest centroids and centroid updates.",
+      "options": {
+        "A": "K-means",
+        "B": "AdaBoost",
+        "C": "Naive Bayes",
+        "D": "Decision tree"
+      }
+    },
+    {
+      "number": 28,
+      "question": "Applied variation 2: Why is sigmoid useful for gradient-based training?",
+      "answer": "A",
+      "explanation": "Differentiability allows gradient descent to compute useful updates.",
+      "options": {
+        "A": "It is differentiable",
+        "B": "It has no parameters",
+        "C": "It always outputs integers",
+        "D": "It removes the need for weights"
+      }
+    },
+    {
+      "number": 29,
+      "question": "Applied variation 2: Macro-averaging gives:",
+      "answer": "B",
+      "explanation": "Compute each class metric and average classes equally.",
+      "options": {
+        "A": "More weight to the largest class",
+        "B": "Equal weight to each class metric",
+        "C": "Weight only to positive predictions",
+        "D": "No class-wise calculation"
+      }
+    },
+    {
+      "number": 30,
+      "question": "Applied variation 2: A perceptron first computes:",
+      "answer": "A",
+      "explanation": "It computes a=b+wTx and then applies h(a).",
+      "options": {
+        "A": "A weighted sum plus bias, then an activation",
+        "B": "A cluster assignment",
+        "C": "A tree split",
+        "D": "A confusion matrix"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "Machine ethics concerns ethical principles and decision procedures for machines.",
+      "answer": true,
+      "explanation": "it studies how machines can act in ethically responsible ways."
+    },
+    {
+      "number": 2,
+      "question": "Accurate data guarantees that any algorithm trained on it will be safe.",
+      "answer": false,
+      "explanation": "faulty algorithms and poor deployment can still cause harm."
+    },
+    {
+      "number": 3,
+      "question": "Agglomerative clustering is a bottom-up procedure.",
+      "answer": true,
+      "explanation": "it begins with singleton clusters and merges them."
+    },
+    {
+      "number": 4,
+      "question": "Learning curves can help identify high bias or high variance.",
+      "answer": true,
+      "explanation": "they compare training and validation performance as data size changes."
+    },
+    {
+      "number": 5,
+      "question": "More training data always fixes a faulty algorithm.",
+      "answer": false,
+      "explanation": "algorithmic flaws may remain even with adequate data."
+    },
+    {
+      "number": 6,
+      "question": "The K-means objective is the sum of within-cluster squared distances.",
+      "answer": true,
+      "explanation": "it minimizes squared distances to assigned centroids."
+    },
+    {
+      "number": 7,
+      "question": "EM's M-step updates mixture parameters based on the responsibilities.",
+      "answer": true,
+      "explanation": "it re-estimates model parameters."
+    },
+    {
+      "number": 8,
+      "question": "EM's E-step estimates responsibilities for mixture components.",
+      "answer": true,
+      "explanation": "it calculates soft membership probabilities."
+    },
+    {
+      "number": 9,
+      "question": "Utilitarianism focuses on maximizing overall good or welfare.",
+      "answer": true,
+      "explanation": "it evaluates consequences for those affected."
+    },
+    {
+      "number": 10,
+      "question": "A model's high overall accuracy proves that it performs equally well for every group.",
+      "answer": false,
+      "explanation": "subgroup performance may differ."
+    },
+    {
+      "number": 11,
+      "question": "K-means assigns a point to the cluster with the nearest current centroid.",
+      "answer": true,
+      "explanation": "this is the assignment step."
+    },
+    {
+      "number": 12,
+      "question": "Virtue ethics asks what a virtuous agent would do in a situation.",
+      "answer": true,
+      "explanation": "it focuses on virtuous character and action."
+    },
+    {
+      "number": 13,
+      "question": "K-medoids cluster representatives must be arithmetic means.",
+      "answer": false,
+      "explanation": "medoids are actual observed objects."
+    },
+    {
+      "number": 14,
+      "question": "Human review can provide an opportunity to challenge automated decisions.",
+      "answer": true,
+      "explanation": "oversight supports accountability."
+    },
+    {
+      "number": 15,
+      "question": "Single linkage uses the maximum distance between two clusters.",
+      "answer": false,
+      "explanation": "single linkage uses the minimum cross-cluster distance."
+    },
+    {
+      "number": 16,
+      "question": "Large data requirements can encourage organizations to collect sensitive information.",
+      "answer": true,
+      "explanation": "data hunger can create privacy and consent concerns."
+    },
+    {
+      "number": 17,
+      "question": "A higher dendrogram cut generally gives fewer clusters.",
+      "answer": true,
+      "explanation": "more merges are included above the cut."
+    },
+    {
+      "number": 18,
+      "question": "A high classification threshold often predicts fewer positive cases.",
+      "answer": true,
+      "explanation": "only stronger scores pass the threshold."
+    },
+    {
+      "number": 19,
+      "question": "A black-box prediction may be difficult to explain to affected people.",
+      "answer": true,
+      "explanation": "interpretability is a key concern."
+    },
+    {
+      "number": 20,
+      "question": "Complete linkage uses the maximum cross-cluster pairwise distance.",
+      "answer": true,
+      "explanation": "it considers the farthest pair."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Applied variation 2: Explain the role of hidden layers in a neural network.",
+      "answer": "Hidden layers apply learned weighted transformations and activations to form intermediate representations, allowing the network to model more complex relationships."
+    },
+    {
+      "number": 2,
+      "question": "Applied variation 2: Why is the bias term useful in a perceptron?",
+      "answer": "It shifts the activation threshold/decision boundary, allowing the model to fit patterns not constrained to pass through the origin."
+    },
+    {
+      "number": 3,
+      "question": "Applied variation 2: Describe the E-step and M-step of EM.",
+      "answer": "E-step estimates responsibilities using current parameters. M-step updates mixture parameters to maximize expected likelihood using those responsibilities."
+    },
+    {
+      "number": 4,
+      "question": "Applied variation 2: Compare random forests and boosted trees.",
+      "answer": "Random forests train diverse, often large trees independently and average/vote to reduce variance. Boosting trains learners sequentially to correct earlier mistakes, often reducing bias; it needs careful tuning to avoid overfitting."
+    },
+    {
+      "number": 5,
+      "question": "Applied variation 2: Explain soft assignment in an EM/GMM clustering model.",
+      "answer": "A point has a probability/responsibility for belonging to each mixture component rather than being assigned exclusively to one cluster."
+    },
+    {
+      "number": 6,
+      "question": "Applied variation 2: Define data leakage and give one example.",
+      "answer": "Leakage occurs when information unavailable at prediction time enters training or selection. Example: scaling or feature selection using the full dataset before splitting."
+    },
+    {
+      "number": 7,
+      "question": "Applied variation 2: Define clustering and explain how it differs from classification.",
+      "answer": "Clustering groups examples based on similarity without requiring predefined class labels; classification learns to predict known labels from labeled examples."
+    },
+    {
+      "number": 8,
+      "question": "Applied variation 2: Distinguish single, complete, and average linkage.",
+      "answer": "Single uses the minimum pairwise distance; complete uses the maximum; average uses the mean pairwise distance between points in two clusters."
+    },
+    {
+      "number": 9,
+      "question": "Applied variation 2: Compare step and sigmoid activation functions.",
+      "answer": "Step outputs a discrete 0/1 based on a threshold and is not suitable for ordinary gradient descent. Sigmoid is smooth/differentiable and maps real values into (0,1)."
+    },
+    {
+      "number": 10,
+      "question": "Applied variation 2: Why should the test set not guide hyperparameter tuning?",
+      "answer": "Repeatedly selecting settings based on test results indirectly fits decisions to the test set, making the final estimate optimistic and no longer independent."
+    },
+    {
+      "number": 11,
+      "question": "Applied variation 2: Compare K-means and K-medoids.",
+      "answer": "K-means represents a cluster by the arithmetic mean, which may not be an observed point and is sensitive to outliers. K-medoids uses an actual data object as the representative."
+    },
+    {
+      "number": 12,
+      "question": "Applied variation 2: Write the perceptron output equation and identify its components.",
+      "answer": "z=h(b+wTx). x is the input vector, w is the weight vector, b is the bias weight, h is the activation function, and z is the output."
+    },
+    {
+      "number": 13,
+      "question": "Applied variation 2: Why might EM and K-means produce different cluster assignments?",
+      "answer": "They use different assumptions and objectives: K-means uses nearest-centroid squared distance; EM for GMM uses probabilistic soft assignments and mixture distributions."
+    },
+    {
+      "number": 14,
+      "question": "Applied variation 2: Explain bootstrap estimation.",
+      "answer": "Repeatedly draw samples of size n from dataset D with replacement, compute a statistic for each sample, then use the mean of estimates to estimate the statistic and its variability."
+    },
+    {
+      "number": 15,
+      "question": "Applied variation 2: Define ethics and machine ethics.",
+      "answer": "Ethics studies right and wrong and how actions should be judged. Machine ethics concerns giving machines ethical principles or procedures for resolving ethical dilemmas."
+    },
+    {
+      "number": 16,
+      "question": "Applied variation 2: Distinguish training, validation, and test data.",
+      "answer": "Training data fits model parameters; validation data supports model/hyperparameter selection; test data is held out for final performance estimation."
+    },
+    {
+      "number": 17,
+      "question": "Applied variation 2: For a classification problem with p=16 features, how many candidate features does the sqrt(p) rule suggest?",
+      "answer": "sqrt(16)=4 candidate features at a split."
+    },
+    {
+      "number": 18,
+      "question": "Applied variation 2: Why can too many boosting iterations hurt test performance?",
+      "answer": "The ensemble can become overly complex and fit noise, reducing training error while increasing test error."
+    },
+    {
+      "number": 19,
+      "question": "Applied variation 2: Explain k-fold cross-validation.",
+      "answer": "Partition data into k folds; train on k-1 folds and validate on the remaining fold; repeat so each fold is held out once; average the results."
+    },
+    {
+      "number": 20,
+      "question": "Applied variation 2: Explain how changing a classification threshold affects precision and recall.",
+      "answer": "Raising the threshold usually predicts fewer positives: false positives may decrease and precision may rise, while false negatives may increase and recall may fall."
+    },
+    {
+      "number": 21,
+      "question": "Applied variation 2: Compare macro and micro averaging.",
+      "answer": "Macro computes a metric per class then averages classes equally. Micro aggregates TP/FP/FN across classes before computing the metric, so frequent classes can contribute more."
+    },
+    {
+      "number": 22,
+      "question": "Applied variation 2: Why can a neural network solve more complex problems than a single perceptron?",
+      "answer": "Multiple layers and nonlinear activations allow it to represent more complex nonlinear relationships than a single linear decision boundary."
+    },
+    {
+      "number": 23,
+      "question": "Applied variation 2: Explain “garbage in, garbage out” with a machine-learning example.",
+      "answer": "Inadequate, inaccurate, or unrepresentative training data can cause poor predictions even if the algorithm is well designed; biased image coverage can lead to misclassification of underrepresented groups."
+    },
+    {
+      "number": 24,
+      "question": "Applied variation 2: What is one-hot encoding and when is it useful?",
+      "answer": "It represents a categorical value as a vector with one active entry and the others zero; it is useful when representing categories for a model."
+    },
+    {
+      "number": 25,
+      "question": "Applied variation 2: What do learning curves show?",
+      "answer": "They plot training and validation performance as training-set size changes, helping diagnose high bias, high variance, and whether more data may help."
+    },
+    {
+      "number": 26,
+      "question": "Applied variation 2: Describe backpropagation in words.",
+      "answer": "Compute a forward prediction and error, propagate gradient information backward through layers using the chain rule, then update weights and biases using the learning rate."
+    },
+    {
+      "number": 27,
+      "question": "Applied variation 2: Describe the two main steps repeated by K-means.",
+      "answer": "Assign each point to its nearest centroid; recompute each centroid as the mean of points assigned to that cluster; repeat until assignments/centroids stabilize."
+    },
+    {
+      "number": 28,
+      "question": "Applied variation 2: Explain why the XOR problem cannot be solved by a single linear perceptron.",
+      "answer": "XOR is not linearly separable: no single straight decision boundary separates its positive and negative examples."
+    },
+    {
+      "number": 29,
+      "question": "Applied variation 2: Explain the idea of a weak learner in boosting.",
+      "answer": "A weak learner performs better than chance under the relevant training distribution; boosting combines multiple weak learners into a stronger predictor."
+    },
+    {
+      "number": 30,
+      "question": "Applied variation 2: Compare agglomerative and divisive hierarchical clustering.",
+      "answer": "Agglomerative is bottom-up, starting with individual points and merging. Divisive is top-down, starting with one cluster and splitting."
+    },
+    {
+      "number": 31,
+      "question": "Applied variation 2: Write the weight and bias update rules used in the lecture.",
+      "answer": "w(l,i,j) ← w(l,i,j) - eta·delta(l,i)·z(l-1,j); b(l,i) ← b(l,i) - eta·delta(l,i)."
+    },
+    {
+      "number": 32,
+      "question": "Applied variation 2: Why does bagging tend to reduce variance?",
+      "answer": "Models are trained on different resampled datasets and their predictions are aggregated, reducing sensitivity to any one sample, especially when errors are not perfectly correlated."
+    },
+    {
+      "number": 33,
+      "question": "Applied variation 2: What is AdaBoost’s central idea?",
+      "answer": "Adaptively reweight training examples so later weak learners focus more on examples previously misclassified, then combine learners using a weighted vote."
+    },
+    {
+      "number": 34,
+      "question": "Applied variation 2: A perceptron has b=-1, w=(2,1), and x=(1,2). Compute the pre-activation a.",
+      "answer": "a=b+wTx=-1+(2x1)+(1x2)=3."
+    },
+    {
+      "number": 35,
+      "question": "Applied variation 2: What objective does K-means minimize?",
+      "answer": "The sum of squared Euclidean distances between each point and the centroid of its assigned cluster (within-cluster sum of squares)."
+    },
+    {
+      "number": 36,
+      "question": "Applied variation 2: What is the difference between an output layer and a hidden layer?",
+      "answer": "Hidden layers form internal representations; the output layer produces the final prediction, with its units corresponding to output values/classes."
+    },
+    {
+      "number": 37,
+      "question": "Applied variation 2: Explain why temporal data may need a chronological split.",
+      "answer": "Random splitting can let future observations influence predictions about the past. A chronological split trains on earlier data and evaluates on later data."
+    },
+    {
+      "number": 38,
+      "question": "Applied variation 2: Why should K-means often be run multiple times with different initializations?",
+      "answer": "Random initial centroids can lead to different local optima; multiple restarts allow comparison and selection of a better objective value."
+    },
+    {
+      "number": 39,
+      "question": "Applied variation 2: What is leave-one-out cross-validation and one drawback?",
+      "answer": "Each observation is held out once while the model trains on all others. It can be computationally expensive and estimates can have high variance."
+    },
+    {
+      "number": 40,
+      "question": "Applied variation 2: Describe the main steps of a random forest.",
+      "answer": "Sample training rows, sample candidate features, train a tree, repeat for many trees, then aggregate tree predictions by majority vote or average."
+    },
+    {
+      "number": 41,
+      "question": "Applied variation 2: Why is a neural network’s error summed over training examples and output units?",
+      "answer": "Each example contributes prediction error, and multi-output networks have error contributions from multiple output units; the total aggregates these contributions."
+    },
+    {
+      "number": 42,
+      "question": "Applied variation 2: Explain Type I and Type II errors.",
+      "answer": "Type I is a false positive: predicting positive when the truth is negative. Type II is a false negative: predicting negative when the truth is positive."
+    },
+    {
+      "number": 43,
+      "question": "Applied variation 2: Explain the data-hungry vulnerability of machine learning.",
+      "answer": "Models may benefit from large datasets, creating incentives to collect or buy sensitive personal data and raising privacy and consent concerns."
+    },
+    {
+      "number": 44,
+      "question": "Applied variation 2: Describe the bagging algorithm step by step.",
+      "answer": "For each of M models, draw a bootstrap sample, train a classifier, then aggregate predictions by voting for classification or averaging for regression."
+    },
+    {
+      "number": 45,
+      "question": "Applied variation 2: For points (1,1) and (4,5), calculate squared Euclidean distance.",
+      "answer": "d²=(4-1)²+(5-1)²=9+16=25."
+    },
+    {
+      "number": 46,
+      "question": "Applied variation 2: What is error analysis and how can it improve a model?",
+      "answer": "Inspect incorrect predictions and patterns in mistakes, such as confused classes or difficult subgroups; use findings to improve data, features, preprocessing, or model choice."
+    },
+    {
+      "number": 47,
+      "question": "Applied variation 2: What is the role of the learning rate in gradient descent?",
+      "answer": "It scales the gradient step. Too small can make learning slow; too large can overshoot or destabilize training."
+    },
+    {
+      "number": 48,
+      "question": "Applied variation 2: Given TP=40, FP=10, FN=20, calculate precision and recall.",
+      "answer": "Precision=40/(40+10)=0.80. Recall=40/(40+20)=0.667 (approximately)."
+    },
+    {
+      "number": 49,
+      "question": "Applied variation 2: Using precision=0.8 and recall=0.5, calculate F1.",
+      "answer": "F1=2PR/(P+R)=2(0.8)(0.5)/(0.8+0.5)=0.615 approximately."
+    },
+    {
+      "number": 50,
+      "question": "Applied variation 2: What information does a dendrogram provide?",
+      "answer": "It shows the order and linkage distance at which clusters merge (or split), and can be cut at a chosen height to obtain a desired grouping."
+    }
+  ]
+}

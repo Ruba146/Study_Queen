@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "A tree split creates child nodes with lower weighted Gini impurity. What does this indicate?",
+      "answer": "A",
+      "explanation": "Lower weighted impurity means the child nodes are more homogeneous.",
+      "options": {
+        "A": "The split improves class purity",
+        "B": "The split increases all errors",
+        "C": "The tree became unsupervised",
+        "D": "The leaf predictions are continuous"
+      }
+    },
+    {
+      "number": 2,
+      "question": "Which approach is appropriate for time-ordered data?",
+      "answer": "B",
+      "explanation": "Temporal splitting avoids using future information to predict the past.",
+      "options": {
+        "A": "Randomly shuffle future and past observations without care",
+        "B": "Use a temporal split that respects chronology",
+        "C": "Train on future labels",
+        "D": "Use test data for feature selection"
+      }
+    },
+    {
+      "number": 3,
+      "question": "In EM for Gaussian mixture models, the E-step:",
+      "answer": "A",
+      "explanation": "The E-step estimates responsibilities or soft assignments.",
+      "options": {
+        "A": "Estimates soft membership probabilities",
+        "B": "Recomputes only the test set",
+        "C": "Deletes low-weight features",
+        "D": "Builds a decision tree"
+      }
+    },
+    {
+      "number": 4,
+      "question": "What distinguishes K-medoids from K-means?",
+      "answer": "A",
+      "explanation": "A medoid is an observed data point representing its cluster.",
+      "options": {
+        "A": "A medoid is an actual data object",
+        "B": "A medoid must be the global mean",
+        "C": "K-medoids is supervised",
+        "D": "K-means uses class labels"
+      }
+    },
+    {
+      "number": 5,
+      "question": "A model's validation score is used to choose between two feature sets. Which dataset is being used?",
+      "answer": "A",
+      "explanation": "Validation data supports model selection.",
+      "options": {
+        "A": "Validation set",
+        "B": "Final test set",
+        "C": "Future production labels",
+        "D": "Bootstrap-only sample"
+      }
+    },
+    {
+      "number": 6,
+      "question": "Agglomerative hierarchical clustering is:",
+      "answer": "A",
+      "explanation": "It starts with individual points and merges clusters.",
+      "options": {
+        "A": "Bottom-up: repeatedly merges clusters",
+        "B": "Top-down: repeatedly splits one cluster",
+        "C": "A supervised classifier",
+        "D": "A neural network"
+      }
+    },
+    {
+      "number": 7,
+      "question": "In K-means, what is minimized?",
+      "answer": "A",
+      "explanation": "K-means minimizes within-cluster squared Euclidean distance.",
+      "options": {
+        "A": "Sum of squared distances to assigned cluster means",
+        "B": "Number of features",
+        "C": "Classification false positives",
+        "D": "Tree depth"
+      }
+    },
+    {
+      "number": 8,
+      "question": "A model performs well on training data but poorly on unseen data. This suggests:",
+      "answer": "A",
+      "explanation": "The model has fit training-specific patterns that do not generalize.",
+      "options": {
+        "A": "Overfitting",
+        "B": "Perfect generalization",
+        "C": "No variance",
+        "D": "Data independence"
+      }
+    },
+    {
+      "number": 9,
+      "question": "Why is human oversight important in consequential AI decisions?",
+      "answer": "A",
+      "explanation": "Human oversight helps challenge errors and maintain responsibility.",
+      "options": {
+        "A": "It provides accountability and review of automated recommendations",
+        "B": "It guarantees perfect predictions",
+        "C": "It removes all bias automatically",
+        "D": "It makes testing unnecessary"
+      }
+    },
+    {
+      "number": 10,
+      "question": "Which clustering method assigns each point to its nearest centroid?",
+      "answer": "A",
+      "explanation": "K-means alternates assignment to nearest centroids and centroid updates.",
+      "options": {
+        "A": "K-means",
+        "B": "AdaBoost",
+        "C": "Naive Bayes",
+        "D": "Decision tree"
+      }
+    },
+    {
+      "number": 11,
+      "question": "A spam filter estimates P(Spam|word). Which probability is being estimated?",
+      "answer": "A",
+      "explanation": "P(Spam|word) is the posterior after observing the word.",
+      "options": {
+        "A": "Posterior probability",
+        "B": "Prior probability",
+        "C": "Evidence only",
+        "D": "Feature variance"
+      }
+    },
+    {
+      "number": 12,
+      "question": "Why can K-means produce different results on different runs?",
+      "answer": "A",
+      "explanation": "Different random initializations can lead to different local optima.",
+      "options": {
+        "A": "It uses random initial centroids",
+        "B": "It uses labels from the test set",
+        "C": "It never updates centers",
+        "D": "It is deterministic for all initializations"
+      }
+    },
+    {
+      "number": 13,
+      "question": "A dendrogram is used to:",
+      "answer": "A",
+      "explanation": "It displays the sequence and distances of hierarchical merges.",
+      "options": {
+        "A": "Visualize hierarchical cluster merges",
+        "B": "Measure neural-network gradients",
+        "C": "Choose a Bayes prior",
+        "D": "Calculate F1"
+      }
+    },
+    {
+      "number": 14,
+      "question": "What is a black-box concern in deep learning?",
+      "answer": "A",
+      "explanation": "Limited interpretability can undermine explanation and trust.",
+      "options": {
+        "A": "Difficulty explaining why a prediction was made",
+        "B": "The model cannot produce outputs",
+        "C": "The model uses no data",
+        "D": "It always has low accuracy"
+      }
+    },
+    {
+      "number": 15,
+      "question": "A dataset contains 90% negative and 10% positive cases. Which metric can reveal how many positives were found?",
+      "answer": "A",
+      "explanation": "Recall measures the fraction of actual positives identified.",
+      "options": {
+        "A": "Recall",
+        "B": "Overall error only",
+        "C": "Tree depth",
+        "D": "Variance"
+      }
+    },
+    {
+      "number": 16,
+      "question": "If the learning rate is excessively large, training may:",
+      "answer": "B",
+      "explanation": "Large updates can overshoot minima or make training unstable.",
+      "options": {
+        "A": "Always converge faster",
+        "B": "Overshoot or become unstable",
+        "C": "Stop needing data",
+        "D": "Guarantee a global minimum"
+      }
+    },
+    {
+      "number": 17,
+      "question": "A team standardizes features before splitting the data. What risk does this create?",
+      "answer": "A",
+      "explanation": "Preprocessing statistics can include information from the held-out data.",
+      "options": {
+        "A": "Data leakage",
+        "B": "Underfitting by definition",
+        "C": "Class imbalance",
+        "D": "A larger prior"
+      }
+    },
+    {
+      "number": 18,
+      "question": "What does one-hot encoding represent?",
+      "answer": "A",
+      "explanation": "Each category receives its own vector position, with one entry set to 1.",
+      "options": {
+        "A": "A category as a vector with one active position",
+        "B": "A continuous target as a single number",
+        "C": "A missing value",
+        "D": "A tree depth"
+      }
+    },
+    {
+      "number": 19,
+      "question": "In EM, the M-step:",
+      "answer": "A",
+      "explanation": "The M-step updates mixture parameters based on the soft assignments.",
+      "options": {
+        "A": "Updates model parameters using responsibilities",
+        "B": "Assigns every point to its nearest centroid only",
+        "C": "Calculates precision",
+        "D": "Splits a dendrogram"
+      }
+    },
+    {
+      "number": 20,
+      "question": "Virtue ethics focuses on:",
+      "answer": "A",
+      "explanation": "It models ethical behavior on the character and actions of a virtuous agent.",
+      "options": {
+        "A": "What a virtuous agent would do",
+        "B": "Maximizing tree count",
+        "C": "Minimizing squared distance",
+        "D": "The most common class"
+      }
+    },
+    {
+      "number": 21,
+      "question": "Why can data-hungry ML create privacy risks?",
+      "answer": "A",
+      "explanation": "The demand for large datasets can encourage excessive collection of sensitive information.",
+      "options": {
+        "A": "It may incentivize collecting sensitive personal data",
+        "B": "It removes personal information automatically",
+        "C": "It never uses user data",
+        "D": "It prevents data storage"
+      }
+    },
+    {
+      "number": 22,
+      "question": "Which ethical approach aims for the greatest good for the greatest number?",
+      "answer": "A",
+      "explanation": "Utilitarianism evaluates actions by their overall consequences.",
+      "options": {
+        "A": "Utilitarianism",
+        "B": "Virtue ethics",
+        "C": "Randomization",
+        "D": "Cross-validation"
+      }
+    },
+    {
+      "number": 23,
+      "question": "Which measure is most appropriate when false negatives are especially costly?",
+      "answer": "A",
+      "explanation": "High recall helps identify a larger fraction of actual positives.",
+      "options": {
+        "A": "Recall",
+        "B": "Precision only",
+        "C": "Training accuracy only",
+        "D": "Number of clusters"
+      }
+    },
+    {
+      "number": 24,
+      "question": "What is the purpose of hidden layers in a neural network?",
+      "answer": "A",
+      "explanation": "Hidden layers transform inputs into learned intermediate representations.",
+      "options": {
+        "A": "To learn intermediate representations",
+        "B": "To store the test set",
+        "C": "To replace activation functions",
+        "D": "To calculate class priors"
+      }
+    },
+    {
+      "number": 25,
+      "question": "In gradient descent, a positive learning rate eta controls:",
+      "answer": "A",
+      "explanation": "eta scales the gradient-based update step.",
+      "options": {
+        "A": "The size of parameter updates",
+        "B": "The number of output classes",
+        "C": "The number of folds",
+        "D": "The test-set proportion"
+      }
+    },
+    {
+      "number": 26,
+      "question": "What does “garbage in, garbage out” mean in machine learning?",
+      "answer": "A",
+      "explanation": "Model output quality is limited by the quality of its input/training data.",
+      "options": {
+        "A": "Bad or inaccurate input data can lead to bad predictions",
+        "B": "Large datasets always produce good results",
+        "C": "Algorithms do not depend on data",
+        "D": "Privacy is guaranteed"
+      }
+    },
+    {
+      "number": 27,
+      "question": "A bootstrap sample contains 100 draws from 100 training records. Can a record appear more than once?",
+      "answer": "A",
+      "explanation": "Replacement allows repeated records and omitted records.",
+      "options": {
+        "A": "Yes, because sampling is with replacement",
+        "B": "No, every record appears exactly once",
+        "C": "Only test records can repeat",
+        "D": "Only features can repeat"
+      }
+    },
+    {
+      "number": 28,
+      "question": "Complete linkage measures distance between clusters using:",
+      "answer": "B",
+      "explanation": "Complete linkage uses the maximum pairwise distance.",
+      "options": {
+        "A": "The minimum pairwise distance",
+        "B": "The maximum pairwise distance",
+        "C": "The average class probability",
+        "D": "The centroid label"
+      }
+    },
+    {
+      "number": 29,
+      "question": "Backpropagation is the process of:",
+      "answer": "B",
+      "explanation": "It propagates error information to compute gradients for weights and biases.",
+      "options": {
+        "A": "Sampling data with replacement",
+        "B": "Computing gradients and updating network parameters",
+        "C": "Pruning a tree",
+        "D": "Building a dendrogram"
+      }
+    },
+    {
+      "number": 30,
+      "question": "Which model family is built from many decision trees trained with row and feature randomness?",
+      "answer": "A",
+      "explanation": "Random forests combine trees built using sampled rows and candidate features.",
+      "options": {
+        "A": "Random forest",
+        "B": "Naive Bayes",
+        "C": "Single perceptron",
+        "D": "K-medoids"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "EM uses hard assignment only in all its steps.",
+      "answer": false,
+      "explanation": "the E-step computes soft responsibilities."
+    },
+    {
+      "number": 2,
+      "question": "K-means is guaranteed to find the global optimum.",
+      "answer": false,
+      "explanation": "it can converge to a local optimum."
+    },
+    {
+      "number": 3,
+      "question": "A Type I error is a false negative.",
+      "answer": false,
+      "explanation": "Type I is false positive; Type II is false negative."
+    },
+    {
+      "number": 4,
+      "question": "Increasing a classification threshold often trades recall for precision.",
+      "answer": true,
+      "explanation": "fewer cases are predicted positive, often reducing false positives but increasing false negatives."
+    },
+    {
+      "number": 5,
+      "question": "A validation set is commonly used for model selection.",
+      "answer": true,
+      "explanation": "it supports tuning and comparison."
+    },
+    {
+      "number": 6,
+      "question": "Learning curves can help diagnose whether more data may improve performance.",
+      "answer": true,
+      "explanation": "they compare performance as training data size changes."
+    },
+    {
+      "number": 7,
+      "question": "Human oversight makes it unnecessary to evaluate model performance.",
+      "answer": false,
+      "explanation": "oversight complements, not replaces, evaluation."
+    },
+    {
+      "number": 8,
+      "question": "K-means requires a chosen number of clusters K.",
+      "answer": true,
+      "explanation": "K is specified before clustering."
+    },
+    {
+      "number": 9,
+      "question": "Temporal splitting can help prevent future information from leaking into training.",
+      "answer": true,
+      "explanation": "chronology must be respected."
+    },
+    {
+      "number": 10,
+      "question": "Agglomerative clustering starts with each object as its own cluster.",
+      "answer": true,
+      "explanation": "it merges clusters bottom-up."
+    },
+    {
+      "number": 11,
+      "question": "Garbage in, garbage out means an accurate algorithm can still fail with poor data.",
+      "answer": true,
+      "explanation": "poor training data can produce poor predictions."
+    },
+    {
+      "number": 12,
+      "question": "Utilitarianism aims to maximize overall good or welfare.",
+      "answer": true,
+      "explanation": "it considers consequences for the greatest number."
+    },
+    {
+      "number": 13,
+      "question": "K-medoids uses an observed data point as the representative of a cluster.",
+      "answer": true,
+      "explanation": "the medoid is an actual object."
+    },
+    {
+      "number": 14,
+      "question": "The test set is usually used to estimate final generalization performance.",
+      "answer": true,
+      "explanation": "it remains held out until the end."
+    },
+    {
+      "number": 15,
+      "question": "Ethics concerns questions of right and wrong.",
+      "answer": true,
+      "explanation": "it examines what makes actions better or worse."
+    },
+    {
+      "number": 16,
+      "question": "A dendrogram can be cut at different heights to obtain different cluster counts.",
+      "answer": true,
+      "explanation": "the cut level determines the grouping."
+    },
+    {
+      "number": 17,
+      "question": "Privacy is unrelated to data-hungry machine learning.",
+      "answer": false,
+      "explanation": "extensive data collection can threaten privacy."
+    },
+    {
+      "number": 18,
+      "question": "A black-box model always provides a clear explanation for each prediction.",
+      "answer": false,
+      "explanation": "interpretability and explainability are concerns."
+    },
+    {
+      "number": 19,
+      "question": "K-means and EM always produce identical clusters.",
+      "answer": false,
+      "explanation": "they optimize different objectives and can yield different assignments."
+    },
+    {
+      "number": 20,
+      "question": "Faulty algorithms can cause harm even when the input data is adequate.",
+      "answer": true,
+      "explanation": "algorithm design and implementation can also be flawed."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "A dataset has 1,000 records. In 5-fold CV, how many folds are used for training in each iteration?",
+      "answer": "Four folds are used for training and one fold for validation in each iteration; each fold serves as validation once."
+    },
+    {
+      "number": 2,
+      "question": "Explain the difference between a unit of analysis and an individual data row.",
+      "answer": "The unit of analysis is the real entity or observation the study intends to reason about. Multiple rows may come from the same entity, so splitting by row can cause leakage across the same unit."
+    },
+    {
+      "number": 3,
+      "question": "Give two reasons why a decision tree is easy to explain but may still generalize poorly.",
+      "answer": "Its feature tests and branches are interpretable, but a deep tree can memorize noise or small training-specific patterns, causing overfitting."
+    },
+    {
+      "number": 4,
+      "question": "A model has training error 2% and validation error 25%. Diagnose and propose a remedy.",
+      "answer": "The large gap suggests overfitting/high variance. Simplify or regularize the model, collect more representative data, or use cross-validation to tune complexity."
+    },
+    {
+      "number": 5,
+      "question": "What information does a dendrogram provide?",
+      "answer": "It shows the order and linkage distance at which clusters merge (or split), and can be cut at a chosen height to obtain a desired grouping."
+    },
+    {
+      "number": 6,
+      "question": "Compare utilitarianism and virtue ethics as approaches to machine ethics.",
+      "answer": "Utilitarianism evaluates actions by overall consequences and greatest good; virtue ethics asks what a virtuous agent would do in the situation."
+    },
+    {
+      "number": 7,
+      "question": "Describe how class imbalance can affect a classifier's apparent accuracy.",
+      "answer": "A classifier can achieve high accuracy by predicting the majority class while missing many minority examples. Examine class-wise precision/recall, F1, confusion matrix, and possibly macro averages."
+    },
+    {
+      "number": 8,
+      "question": "Explain soft assignment in an EM/GMM clustering model.",
+      "answer": "A point has a probability/responsibility for belonging to each mixture component rather than being assigned exclusively to one cluster."
+    },
+    {
+      "number": 9,
+      "question": "Explain “garbage in, garbage out” with a machine-learning example.",
+      "answer": "Inadequate, inaccurate, or unrepresentative training data can cause poor predictions even if the algorithm is well designed; biased image coverage can lead to misclassification of underrepresented groups."
+    },
+    {
+      "number": 10,
+      "question": "Explain why AI systems used in healthcare or autonomous vehicles raise safety concerns.",
+      "answer": "Their decisions can directly affect physical well-being; failures may cause serious harm, so reliability, testing, monitoring, and human safeguards are essential."
+    },
+    {
+      "number": 11,
+      "question": "Why are privacy and consent important when collecting training data?",
+      "answer": "Personal data may be sensitive; collecting or using it without informed permission can violate individual rights and create misuse risks."
+    },
+    {
+      "number": 12,
+      "question": "A boosted ensemble's later learner focuses on examples missed by earlier learners. Explain the benefit.",
+      "answer": "It directs learning effort toward difficult or misclassified cases, allowing sequential learners to correct weaknesses in the current ensemble."
+    },
+    {
+      "number": 13,
+      "question": "Explain the difference between pre-pruning and post-pruning.",
+      "answer": "Pre-pruning stops growth early using limits such as depth or minimum samples. Post-pruning first grows a tree, then removes branches that do not improve validation/generalization enough."
+    },
+    {
+      "number": 14,
+      "question": "Describe two ways bias can enter an AI system.",
+      "answer": "Training data may underrepresent groups or encode historical bias; feature selection, labels, sampling, or algorithm design can also produce unequal outcomes."
+    },
+    {
+      "number": 15,
+      "question": "Why does annotation quality matter when evaluating supervised learning?",
+      "answer": "Incorrect or inconsistent labels create misleading targets and can make model errors appear to be model failures or hide true performance."
+    },
+    {
+      "number": 16,
+      "question": "A classifier produces TP=72, FP=18, FN=10, TN=100. Calculate precision.",
+      "answer": "Precision=TP/(TP+FP)=72/(72+18)=72/90=0.80."
+    },
+    {
+      "number": 17,
+      "question": "Why is human responsibility not removed by using an AI system?",
+      "answer": "People and organizations still choose, deploy, monitor, and act on system outputs; they remain accountable for validation, oversight, and consequences."
+    },
+    {
+      "number": 18,
+      "question": "Distinguish single, complete, and average linkage.",
+      "answer": "Single uses the minimum pairwise distance; complete uses the maximum; average uses the mean pairwise distance between points in two clusters."
+    },
+    {
+      "number": 19,
+      "question": "Using precision=0.80 and recallapproximately0.878, calculate F1.",
+      "answer": "F1=2PR/(P+R)=2x0.80x0.878/(0.80+0.878)approximately0.837."
+    },
+    {
+      "number": 20,
+      "question": "How can an algorithm be faulty even when its training data is adequate?",
+      "answer": "The model or implementation may be flawed, overfit/underfit, encode features incorrectly, or assign inappropriate feature weights, producing harmful decisions."
+    },
+    {
+      "number": 21,
+      "question": "Explain why random forests often tolerate many trees while boosting needs careful tuning.",
+      "answer": "Forest averaging stabilizes predictions and performance often plateaus as trees are added. Boosting can overfit if too many or too-complex learners drive training error down while test error rises."
+    },
+    {
+      "number": 22,
+      "question": "Compare K-means and K-medoids.",
+      "answer": "K-means represents a cluster by the arithmetic mean, which may not be an observed point and is sensitive to outliers. K-medoids uses an actual data object as the representative."
+    },
+    {
+      "number": 23,
+      "question": "What is a case-driven approach to machine ethics?",
+      "answer": "Use concrete moral cases and dilemmas from moral philosophy to guide the design of ethical decision procedures."
+    },
+    {
+      "number": 24,
+      "question": "Explain why a probabilistic classifier may choose the class with the largest posterior probability.",
+      "answer": "The posterior represents the probability of each class after observing the features. Under equal misclassification costs, choosing the largest posterior minimizes expected classification error."
+    },
+    {
+      "number": 25,
+      "question": "Describe a possible bias-variance trade-off when simplifying a tree.",
+      "answer": "A simpler tree may have higher bias because it cannot capture all patterns, but lower variance because it is less sensitive to training fluctuations."
+    },
+    {
+      "number": 26,
+      "question": "A random forest is used for a numeric target. How are tree predictions combined?",
+      "answer": "The lecture describes averaging predictions across trees for regression."
+    },
+    {
+      "number": 27,
+      "question": "What is the difference between interpretability and predictive performance?",
+      "answer": "Predictive performance measures how accurately a model predicts; interpretability concerns how understandable its reasoning or behavior is. Strong performance does not automatically provide explanations."
+    },
+    {
+      "number": 28,
+      "question": "A model has training and validation errors both around 30%. What might this indicate?",
+      "answer": "Likely high bias/underfitting or insufficient predictive information. Try a more expressive model, improved features, or better preprocessing."
+    },
+    {
+      "number": 29,
+      "question": "A random forest has 25 candidate input features. Use the lecture's classification rule to estimate sqrt(p).",
+      "answer": "sqrt(25)=5. A common rule is to consider about five candidate features at each split."
+    },
+    {
+      "number": 30,
+      "question": "A classifier is used to allocate limited support services. Identify two ethical safeguards.",
+      "answer": "Audit accuracy and group fairness; provide explanations and human review/appeal; protect privacy and document limitations."
+    },
+    {
+      "number": 31,
+      "question": "A tree has a root with 80 positive and 20 negative examples. A split creates two pure child nodes. Explain why this is a strong split.",
+      "answer": "The child nodes contain only one class each, so their impurity is zero. The weighted child impurity is lower than the mixed parent impurity."
+    },
+    {
+      "number": 32,
+      "question": "Explain why a model’s high accuracy may be insufficient for a medical screening task.",
+      "answer": "Accuracy can hide missed positive cases or class imbalance. Recall, precision, error costs, subgroup performance, and safety must also be considered."
+    },
+    {
+      "number": 33,
+      "question": "Explain the data-hungry vulnerability of machine learning.",
+      "answer": "Models may benefit from large datasets, creating incentives to collect or buy sensitive personal data and raising privacy and consent concerns."
+    },
+    {
+      "number": 34,
+      "question": "Compare sampling and reweighting in boosting/AdaBoost as described in the lecture.",
+      "answer": "The boosting description samples subsets emphasizing mistakes; AdaBoost instead reweights examples so later weak learners focus on hard cases, then uses a weighted vote."
+    },
+    {
+      "number": 35,
+      "question": "A regression tree leaf contains target values 4, 6, 8, and 10. What is its mean prediction?",
+      "answer": "Mean=(4+6+8+10)/4=7. The leaf prediction is 7 under the mean-value rule."
+    },
+    {
+      "number": 36,
+      "question": "Compare agglomerative and divisive hierarchical clustering.",
+      "answer": "Agglomerative is bottom-up, starting with individual points and merging. Divisive is top-down, starting with one cluster and splitting."
+    },
+    {
+      "number": 37,
+      "question": "Why should K-means often be run multiple times with different initializations?",
+      "answer": "Random initial centroids can lead to different local optima; multiple restarts allow comparison and selection of a better objective value."
+    },
+    {
+      "number": 38,
+      "question": "A medical classifier has P(Disease)=0.08, P(Positive|Disease)=0.90, and P(Positive|No Disease)=0.10. Explain how Bayes’ rule would be used to find P(Disease|Positive).",
+      "answer": "Use P(D|+)=P(+|D)P(D)/P(+), where P(+)=P(+|D)P(D)+P(+|not D)P(not D). Substitute: numerator=0.90x0.08=0.072; denominator=0.072+(0.10x0.92)=0.164; posteriorapproximately0.439."
+    },
+    {
+      "number": 39,
+      "question": "Explain why validation performance is not the same as final test performance.",
+      "answer": "Validation results influence model selection and can become indirectly optimized. The untouched test set is used once at the end for a less biased estimate."
+    },
+    {
+      "number": 40,
+      "question": "A Naive Bayes model predicts zero probability for a class because one feature value was absent in training. What should be changed?",
+      "answer": "Apply additive/Laplace smoothing to conditional likelihood estimates so unseen feature values receive a small nonzero probability."
+    },
+    {
+      "number": 41,
+      "question": "A decision tree is too complex for deployment. Suggest three controls and explain their effects.",
+      "answer": "Limit maximum depth, increase minimum samples per leaf/split, and prune branches. These controls reduce complexity and variance, often improving generalization."
+    },
+    {
+      "number": 42,
+      "question": "Explain why averaging many diverse models can stabilize predictions.",
+      "answer": "Independent or weakly correlated model errors can cancel when predictions are averaged, reducing variance and sensitivity to one training sample."
+    },
+    {
+      "number": 43,
+      "question": "Describe one advantage and one disadvantage of leave-one-out cross-validation.",
+      "answer": "It trains on nearly all observations each time, but requires many model fits and can have high variance."
+    },
+    {
+      "number": 44,
+      "question": "Define ethics and machine ethics.",
+      "answer": "Ethics studies right and wrong and how actions should be judged. Machine ethics concerns giving machines ethical principles or procedures for resolving ethical dilemmas."
+    },
+    {
+      "number": 45,
+      "question": "Using TP=72 and FN=10, calculate recall.",
+      "answer": "Recall=TP/(TP+FN)=72/(72+10)=72/82approximately0.878."
+    },
+    {
+      "number": 46,
+      "question": "What does the black-box problem mean in deep learning?",
+      "answer": "It can be difficult to interpret why a complex model produced a prediction, raising concerns about explainability, trust, and accountability."
+    },
+    {
+      "number": 47,
+      "question": "Why might EM and K-means produce different cluster assignments?",
+      "answer": "They use different assumptions and objectives: K-means uses nearest-centroid squared distance; EM for GMM uses probabilistic soft assignments and mixture distributions."
+    },
+    {
+      "number": 48,
+      "question": "A dataset has 200 records. Describe how one bootstrap replicate is created.",
+      "answer": "Draw 200 records independently with replacement from the original 200. Some records may repeat and some may not be selected."
+    },
+    {
+      "number": 49,
+      "question": "Describe the E-step and M-step of EM.",
+      "answer": "E-step estimates responsibilities using current parameters. M-step updates mixture parameters to maximize expected likelihood using those responsibilities."
+    },
+    {
+      "number": 50,
+      "question": "A feature was selected using the full dataset before the train/test split. Explain the leakage.",
+      "answer": "The selection process used information from future test observations, so the test data influenced model construction and the final score may be optimistic."
+    }
+  ]
+}

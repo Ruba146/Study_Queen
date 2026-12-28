@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "A cluster representative must be an actual observed data point. Which method fits?",
+      "answer": "A",
+      "explanation": "A medoid is selected from the observed objects.",
+      "options": {
+        "A": "K-medoids",
+        "B": "K-means",
+        "C": "Gaussian mixture mean only",
+        "D": "Decision tree"
+      }
+    },
+    {
+      "number": 2,
+      "question": "Which is a key reason to use multiple K-means restarts?",
+      "answer": "A",
+      "explanation": "Restarts help avoid relying on one unlucky initialization.",
+      "options": {
+        "A": "Different initial centroids can lead to different local solutions",
+        "B": "It removes the need to choose K",
+        "C": "It converts clustering to classification",
+        "D": "It guarantees a unique global optimum"
+      }
+    },
+    {
+      "number": 3,
+      "question": "A perceptron receives x=(2,1), weights w=(1,3), and bias b=-2. What is a=b+wTx?",
+      "answer": "A",
+      "explanation": "a=-2+(1x2)+(3x1)=3.",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "5",
+        "D": "-1"
+      }
+    },
+    {
+      "number": 4,
+      "question": "Applied variation 2: What is the role of the prior P(C) in Bayes’ rule?",
+      "answer": "B",
+      "explanation": "It represents the class probability before seeing the evidence.",
+      "options": {
+        "A": "Probability of the features",
+        "B": "Probability of the class before observing the features",
+        "C": "Probability of a prediction error",
+        "D": "Probability that features are independent"
+      }
+    },
+    {
+      "number": 5,
+      "question": "What is propagated backward during backpropagation?",
+      "answer": "A",
+      "explanation": "Gradients are propagated backward to compute parameter updates.",
+      "options": {
+        "A": "Gradient information from the error",
+        "B": "Raw test labels",
+        "C": "Cluster membership only",
+        "D": "Bootstrap samples"
+      }
+    },
+    {
+      "number": 6,
+      "question": "A point has membership probabilities 0.7 and 0.3 for two Gaussian components. This is an example of:",
+      "answer": "A",
+      "explanation": "EM can represent fractional membership responsibilities.",
+      "options": {
+        "A": "Soft assignment",
+        "B": "Hard thresholding",
+        "C": "Tree pruning",
+        "D": "One-hot class coding"
+      }
+    },
+    {
+      "number": 7,
+      "question": "A learner is trained next on cases that the previous learner classified incorrectly. Which ensemble strategy is this?",
+      "answer": "A",
+      "explanation": "Boosting focuses subsequent learners on earlier errors.",
+      "options": {
+        "A": "Boosting",
+        "B": "Bagging",
+        "C": "K-means",
+        "D": "Cross-validation"
+      }
+    },
+    {
+      "number": 8,
+      "question": "Which ethical theory evaluates an action by its overall consequences for everyone affected?",
+      "answer": "A",
+      "explanation": "Utilitarianism focuses on consequences and overall welfare.",
+      "options": {
+        "A": "Utilitarianism",
+        "B": "Virtue ethics",
+        "C": "Agglomerative clustering",
+        "D": "Naive Bayes"
+      }
+    },
+    {
+      "number": 9,
+      "question": "A screening system should avoid missing true positive cases. Which metric deserves particular attention?",
+      "answer": "A",
+      "explanation": "Recall focuses on identifying actual positives.",
+      "options": {
+        "A": "Recall",
+        "B": "Precision alone",
+        "C": "Training loss only",
+        "D": "Number of hidden layers"
+      }
+    },
+    {
+      "number": 10,
+      "question": "An organization collects more personal records than needed to train a model. Which ethical risk is most direct?",
+      "answer": "A",
+      "explanation": "Excessive collection of sensitive data can threaten privacy.",
+      "options": {
+        "A": "Privacy risk",
+        "B": "Type II error",
+        "C": "Centroid drift",
+        "D": "Tree depth"
+      }
+    },
+    {
+      "number": 11,
+      "question": "Applied variation 2: In Naive Bayes, why is the model called “naive”?",
+      "answer": "A",
+      "explanation": "It assumes conditional independence of features given the class.",
+      "options": {
+        "A": "It assumes features are conditionally independent given the class",
+        "B": "It assumes all classes are equally likely",
+        "C": "It ignores the prior",
+        "D": "It requires numeric features only"
+      }
+    },
+    {
+      "number": 12,
+      "question": "Which statement about a hidden unit is correct?",
+      "answer": "A",
+      "explanation": "Hidden units transform inputs into intermediate learned features.",
+      "options": {
+        "A": "It computes an intermediate representation",
+        "B": "It is always the final predicted label",
+        "C": "It stores the validation set",
+        "D": "It is a cluster centroid"
+      }
+    },
+    {
+      "number": 13,
+      "question": "An AI tool recommends denying a person a service but gives no understandable reason. Which issue is highlighted?",
+      "answer": "A",
+      "explanation": "Black-box predictions raise explanation and accountability concerns.",
+      "options": {
+        "A": "Explainability and accountability",
+        "B": "Bootstrap variance",
+        "C": "K-means objective",
+        "D": "Feature scaling"
+      }
+    },
+    {
+      "number": 14,
+      "question": "What does a confusion matrix summarize?",
+      "answer": "A",
+      "explanation": "It organizes TP, FP, TN, and FN counts.",
+      "options": {
+        "A": "Counts of correct and incorrect class predictions",
+        "B": "The sequence of cluster merges",
+        "C": "Neural-network weights only",
+        "D": "Feature scaling parameters"
+      }
+    },
+    {
+      "number": 15,
+      "question": "Which algorithm repeatedly updates cluster means after assigning points?",
+      "answer": "A",
+      "explanation": "K-means alternates assignment and centroid update steps.",
+      "options": {
+        "A": "K-means",
+        "B": "AdaBoost",
+        "C": "Naive Bayes",
+        "D": "Random forest"
+      }
+    },
+    {
+      "number": 16,
+      "question": "Applied variation 2: A decision tree split is useful when it:",
+      "answer": "B",
+      "explanation": "A good split makes child nodes more homogeneous.",
+      "options": {
+        "A": "Increases impurity",
+        "B": "Separates examples into purer child nodes",
+        "C": "Creates the largest number of leaves",
+        "D": "Uses every feature"
+      }
+    },
+    {
+      "number": 17,
+      "question": "A model's training and validation errors are both high. What is a likely diagnosis?",
+      "answer": "A",
+      "explanation": "High errors on both sets often indicate underfitting/high bias.",
+      "options": {
+        "A": "High bias / underfitting",
+        "B": "High variance only",
+        "C": "Data leakage is certain",
+        "D": "Perfect fit"
+      }
+    },
+    {
+      "number": 18,
+      "question": "Applied variation 2: Which quantity is the probability of class C after observing features x?",
+      "answer": "B",
+      "explanation": "P(C|x) — this is the posterior probability.",
+      "options": {
+        "A": "P(x|C)",
+        "B": "P(C|x)",
+        "C": "P(x)",
+        "D": "P(C,x|x)"
+      }
+    },
+    {
+      "number": 19,
+      "question": "A model trained on underrepresented groups may perform worse for them. Which concern is this?",
+      "answer": "A",
+      "explanation": "Unequal representation can produce systematic performance differences.",
+      "options": {
+        "A": "Bias and fairness",
+        "B": "Only computational cost",
+        "C": "Only learning rate",
+        "D": "Only clustering initialization"
+      }
+    },
+    {
+      "number": 20,
+      "question": "A classification threshold is increased. Which outcome is commonly expected?",
+      "answer": "A",
+      "explanation": "A higher threshold generally makes positive predictions less frequent.",
+      "options": {
+        "A": "Fewer cases predicted positive",
+        "B": "More cases predicted positive",
+        "C": "All false negatives disappear",
+        "D": "The prior becomes zero"
+      }
+    },
+    {
+      "number": 21,
+      "question": "Applied variation 2: A regression tree typically predicts at a leaf using:",
+      "answer": "A",
+      "explanation": "Regression leaves commonly predict the average target value in the leaf.",
+      "options": {
+        "A": "The mean target value of training examples in that leaf",
+        "B": "The most frequent class",
+        "C": "The largest feature value",
+        "D": "A posterior class probability"
+      }
+    },
+    {
+      "number": 22,
+      "question": "A model has low training error and much higher validation error. What is a likely diagnosis?",
+      "answer": "A",
+      "explanation": "The gap suggests the model fits training details that do not generalize.",
+      "options": {
+        "A": "High variance / overfitting",
+        "B": "High bias only",
+        "C": "Perfect calibration",
+        "D": "No model complexity"
+      }
+    },
+    {
+      "number": 23,
+      "question": "Which averaging method computes a metric separately for every class before averaging?",
+      "answer": "A",
+      "explanation": "Macro averaging gives each class equal weight.",
+      "options": {
+        "A": "Macro average",
+        "B": "Micro average",
+        "C": "Weighted sum of trees",
+        "D": "Posterior average"
+      }
+    },
+    {
+      "number": 24,
+      "question": "A dendrogram is cut higher rather than lower. What usually happens to the number of clusters?",
+      "answer": "A",
+      "explanation": "A higher cut joins more branches into fewer clusters.",
+      "options": {
+        "A": "It decreases",
+        "B": "It increases",
+        "C": "It remains fixed at one per object",
+        "D": "It becomes the number of features"
+      }
+    },
+    {
+      "number": 25,
+      "question": "Applied variation 2: Why is Laplace smoothing used in Naive Bayes?",
+      "answer": "B",
+      "explanation": "It prevents a zero conditional probability from making the whole class likelihood zero.",
+      "options": {
+        "A": "To remove correlated features",
+        "B": "To avoid zero likelihoods for unseen feature values",
+        "C": "To normalize the target",
+        "D": "To increase the number of classes"
+      }
+    },
+    {
+      "number": 26,
+      "question": "If eta is close to zero, what is a likely training effect?",
+      "answer": "A",
+      "explanation": "A tiny learning rate makes each update very small.",
+      "options": {
+        "A": "Very small updates and slow learning",
+        "B": "Guaranteed divergence",
+        "C": "No need for gradients",
+        "D": "Perfect generalization"
+      }
+    },
+    {
+      "number": 27,
+      "question": "Applied variation 2: What does a leaf node in a classification tree represent?",
+      "answer": "B",
+      "explanation": "A leaf gives the prediction for examples reaching it.",
+      "options": {
+        "A": "A feature test",
+        "B": "A final predicted class or class distribution",
+        "C": "The root feature only",
+        "D": "A cross-validation fold"
+      }
+    },
+    {
+      "number": 28,
+      "question": "A sigmoid activation receives a very large positive input. Its output approaches:",
+      "answer": "A",
+      "explanation": "Sigmoid approaches 1 for large positive inputs.",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "-1",
+        "D": "The input value"
+      }
+    },
+    {
+      "number": 29,
+      "question": "A researcher evaluates a model on data collected later in time than the training period. What split principle is being followed?",
+      "answer": "A",
+      "explanation": "Chronological evaluation respects time order.",
+      "options": {
+        "A": "Temporal holdout",
+        "B": "Random bootstrap only",
+        "C": "One-hot encoding",
+        "D": "Agglomerative merging"
+      }
+    },
+    {
+      "number": 30,
+      "question": "In hierarchical clustering, which linkage uses the average of all cross-cluster pairwise distances?",
+      "answer": "A",
+      "explanation": "Average linkage uses the mean pairwise distance.",
+      "options": {
+        "A": "Average linkage",
+        "B": "Single linkage",
+        "C": "Complete linkage",
+        "D": "Nearest centroid"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "A validation set and a test set serve exactly the same purpose.",
+      "answer": false,
+      "explanation": "validation supports tuning; test estimates final performance."
+    },
+    {
+      "number": 2,
+      "question": "Boosting can reduce bias by correcting earlier learners' mistakes.",
+      "answer": true,
+      "explanation": "sequential refinement is the central idea."
+    },
+    {
+      "number": 3,
+      "question": "A regression tree is designed to predict numeric target values.",
+      "answer": true,
+      "explanation": "regression trees predict continuous/numeric outcomes."
+    },
+    {
+      "number": 4,
+      "question": "The perceptron bias weight is optimized during training.",
+      "answer": true,
+      "explanation": "the bias parameter is learned along with feature weights."
+    },
+    {
+      "number": 5,
+      "question": "A bootstrap sample may omit some original records.",
+      "answer": true,
+      "explanation": "sampling with replacement can repeat some records and leave others out."
+    },
+    {
+      "number": 6,
+      "question": "A decision-tree leaf can store a class distribution rather than only a single label.",
+      "answer": true,
+      "explanation": "a leaf may represent class proportions/probabilities."
+    },
+    {
+      "number": 7,
+      "question": "Bagging usually trains its base models independently.",
+      "answer": true,
+      "explanation": "the models can be trained separately on bootstrap samples."
+    },
+    {
+      "number": 8,
+      "question": "Backpropagation applies the chain rule to compute gradients through layers.",
+      "answer": true,
+      "explanation": "gradients are propagated from output toward earlier layers."
+    },
+    {
+      "number": 9,
+      "question": "A single perceptron can represent every possible nonlinear decision boundary.",
+      "answer": false,
+      "explanation": "a single perceptron is limited to a linear decision boundary."
+    },
+    {
+      "number": 10,
+      "question": "A class prior and a feature likelihood describe the same quantity.",
+      "answer": false,
+      "explanation": "the prior concerns the class; the likelihood concerns the observed features given that class."
+    },
+    {
+      "number": 11,
+      "question": "Precision can be low when a classifier produces many false positives.",
+      "answer": true,
+      "explanation": "false positives increase the denominator without increasing true positives."
+    },
+    {
+      "number": 12,
+      "question": "Macro-F1 can be useful when equal class importance is desired.",
+      "answer": true,
+      "explanation": "macro averaging gives classes equal contribution."
+    },
+    {
+      "number": 13,
+      "question": "A final test score is fully independent if the test set is used repeatedly to choose models.",
+      "answer": false,
+      "explanation": "repeated selection on test performance contaminates the estimate."
+    },
+    {
+      "number": 14,
+      "question": "A posterior probability is updated after observing evidence.",
+      "answer": true,
+      "explanation": "the posterior combines prior information with the likelihood of the evidence."
+    },
+    {
+      "number": 15,
+      "question": "A temporal split may be more appropriate than random splitting for time-dependent data.",
+      "answer": true,
+      "explanation": "it preserves chronological order."
+    },
+    {
+      "number": 16,
+      "question": "A confusion matrix can be used to identify false positives and false negatives.",
+      "answer": true,
+      "explanation": "it records the different prediction outcomes."
+    },
+    {
+      "number": 17,
+      "question": "Random forests select every feature at every split without randomness.",
+      "answer": false,
+      "explanation": "they randomly select a subset of candidate features."
+    },
+    {
+      "number": 18,
+      "question": "A sigmoid activation is differentiable and supports gradient-based optimization.",
+      "answer": true,
+      "explanation": "its derivative can be used in gradient calculations."
+    },
+    {
+      "number": 19,
+      "question": "The learning rate multiplies the gradient in the parameter update.",
+      "answer": true,
+      "explanation": "it controls the update step size."
+    },
+    {
+      "number": 20,
+      "question": "Recall can be low when many actual positives are missed.",
+      "answer": true,
+      "explanation": "false negatives reduce recall."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Applied variation 2: Compare prior probability and posterior probability.",
+      "answer": "The prior is the class belief before observing features; the posterior is the updated probability after using the observed evidence through Bayes’ rule."
+    },
+    {
+      "number": 2,
+      "question": "Applied variation 2: Explain overfitting in decision trees and give two ways to control it.",
+      "answer": "A tree overfits when it models noise or specific training examples. Limit depth, require minimum samples per leaf/split, or prune branches."
+    },
+    {
+      "number": 3,
+      "question": "Compare utilitarian and virtue-ethics reasoning in a hypothetical autonomous system decision.",
+      "answer": "Utilitarian reasoning weighs outcomes and seeks the greatest overall welfare. Virtue ethics asks what a virtuous, responsible agent would do in the circumstances."
+    },
+    {
+      "number": 4,
+      "question": "Applied variation 2: State Bayes’ theorem and define the prior, likelihood, evidence, and posterior.",
+      "answer": "P(C|x)=P(x|C)P(C)/P(x). Prior P(C): class probability before evidence; likelihood P(x|C): probability of evidence under class; evidence P(x): probability of observed features; posterior P(C|x): updated class probability."
+    },
+    {
+      "number": 5,
+      "question": "Describe three safeguards for an AI system that recommends access to public services.",
+      "answer": "Validate on representative data, audit subgroup performance, provide explanations and appeal routes, protect privacy, keep human review, and document limitations and responsibility."
+    },
+    {
+      "number": 6,
+      "question": "A K-means run uses K=3. What does K specify?",
+      "answer": "K is the number of clusters requested; the algorithm seeks three centroid-based groups."
+    },
+    {
+      "number": 7,
+      "question": "Explain the meaning of one-hot encoding for a three-class target.",
+      "answer": "Use a three-element vector: for example, class 2 is [0,1,0], with exactly one active position identifying the category."
+    },
+    {
+      "number": 8,
+      "question": "Applied variation 2: A tree has 100% training accuracy but low test accuracy. Diagnose the likely issue.",
+      "answer": "Likely overfitting/high variance. Simplify or prune the tree, constrain depth, and assess with validation or cross-validation."
+    },
+    {
+      "number": 9,
+      "question": "For point A=(2,3) and centroid C=(5,7), calculate squared Euclidean distance.",
+      "answer": "d²=(5-2)²+(7-3)²=9+16=25."
+    },
+    {
+      "number": 10,
+      "question": "Applied variation 2: What is impurity in a decision tree, and why do splits aim to reduce it?",
+      "answer": "Impurity measures how mixed the labels are in a node. A useful split produces child nodes with lower weighted impurity and more homogeneous labels."
+    },
+    {
+      "number": 11,
+      "question": "Applied variation 2: Define pruning and explain its purpose.",
+      "answer": "Pruning removes branches that add little predictive value; it reduces complexity and can improve generalization to unseen data."
+    },
+    {
+      "number": 12,
+      "question": "Explain why an EM point can be assigned most strongly to a component whose mean is not the nearest mean.",
+      "answer": "Membership depends on the full Gaussian component likelihood, including covariance/shape and mixture weight, not only Euclidean distance to the mean."
+    },
+    {
+      "number": 13,
+      "question": "For sigmoid σ (a)=1/(1+e^(-a)), what is σ (0)?",
+      "answer": "σ (0)=1/(1+1)=0.5."
+    },
+    {
+      "number": 14,
+      "question": "Why does EM alternate between E and M steps?",
+      "answer": "The E-step estimates latent memberships using current parameters; the M-step updates parameters using those estimates. Alternation improves the model likelihood until convergence or stopping."
+    },
+    {
+      "number": 15,
+      "question": "Why should high-impact AI systems be monitored after deployment?",
+      "answer": "Data and environments can change, failures may emerge, and monitoring helps detect drift, unfair outcomes, safety issues, and unintended consequences."
+    },
+    {
+      "number": 16,
+      "question": "Applied variation 2: Explain the difference between classification trees and regression trees.",
+      "answer": "Classification trees predict categorical classes; regression trees predict numeric values, commonly using the mean target value in a leaf."
+    },
+    {
+      "number": 17,
+      "question": "Why are weights and biases both updated during neural-network training?",
+      "answer": "Weights control the strength of connections; biases shift unit activation thresholds. Both affect predictions and are optimized to reduce error."
+    },
+    {
+      "number": 18,
+      "question": "Explain why XOR requires a hidden layer or another nonlinear decision mechanism.",
+      "answer": "XOR is not linearly separable, so one perceptron cannot separate its classes with a single line. Hidden nonlinear transformations can create a representation where separation is possible."
+    },
+    {
+      "number": 19,
+      "question": "Which linkage is more influenced by the farthest pair across clusters, and why?",
+      "answer": "Complete linkage, because it defines cluster distance using the maximum cross-cluster pairwise distance."
+    },
+    {
+      "number": 20,
+      "question": "A hierarchical clustering diagram shows two groups merging at distance 7. What does that height represent?",
+      "answer": "It represents the linkage distance or dissimilarity at which those clusters were joined."
+    },
+    {
+      "number": 21,
+      "question": "A K-means cluster contains (1,2), (3,4), and (5,6). Calculate its updated centroid.",
+      "answer": "Mean x=(1+3+5)/3=3; mean y=(2+4+6)/3=4. Updated centroid=(3,4)."
+    },
+    {
+      "number": 22,
+      "question": "Explain why false-positive and false-negative costs may change the preferred threshold.",
+      "answer": "If false negatives are more costly, choose a threshold that favors recall; if false positives are more costly, a higher threshold may favor precision. The appropriate trade-off depends on application costs."
+    },
+    {
+      "number": 23,
+      "question": "Explain how single linkage can create chaining.",
+      "answer": "Because it uses the minimum pairwise distance, a sequence of nearby points can connect otherwise separated groups into a long chain."
+    },
+    {
+      "number": 24,
+      "question": "Explain why a technically accurate model can still be ethically problematic.",
+      "answer": "It may use data collected without consent, be difficult to explain, create unequal harms, be misused, or be deployed without accountability or oversight."
+    },
+    {
+      "number": 25,
+      "question": "If a step activation returns 1 when a ≥ 0 and 0 otherwise, what is the output for a=-0.5?",
+      "answer": "The output is 0 because the pre-activation is below zero."
+    },
+    {
+      "number": 26,
+      "question": "Applied variation 2: Describe how a classification decision tree makes a prediction.",
+      "answer": "Start at the root, evaluate each feature test, follow the matching branch, and return the class or class distribution at the reached leaf."
+    },
+    {
+      "number": 27,
+      "question": "Explain why a differentiable activation is important for gradient descent.",
+      "answer": "Gradient descent needs derivatives of the error with respect to model parameters. A differentiable activation allows gradients to pass through the unit."
+    },
+    {
+      "number": 28,
+      "question": "Explain how data hunger can conflict with privacy.",
+      "answer": "Large datasets may improve model fitting, but the incentive to gather more data can encourage collecting sensitive personal information without adequate consent or safeguards."
+    },
+    {
+      "number": 29,
+      "question": "Describe the difference between hard clustering and soft clustering.",
+      "answer": "Hard clustering assigns each point to one cluster. Soft clustering gives degrees/probabilities of membership across clusters."
+    },
+    {
+      "number": 30,
+      "question": "Two centroids are at (0,0) and (4,0). A point is at (3,1). Which centroid is nearer using squared distance?",
+      "answer": "To (0,0): 3²+1²=10. To (4,0): (-1)²+1²=2. The point is assigned to centroid (4,0)."
+    },
+    {
+      "number": 31,
+      "question": "Describe a practical error-analysis workflow after a model makes mistakes.",
+      "answer": "Collect incorrect predictions, group errors by class or subgroup, inspect confusing examples and features, identify recurring causes, then adjust data, features, preprocessing, or model design and re-evaluate."
+    },
+    {
+      "number": 32,
+      "question": "A model's validation score improves as training data grows. What does this suggest?",
+      "answer": "More data may be helping generalization; the learning curve indicates performance has not yet fully plateaued."
+    },
+    {
+      "number": 33,
+      "question": "A model performs poorly on one demographic group because that group is scarcely represented in training data. Explain the likely mechanism.",
+      "answer": "The model has insufficient examples to learn reliable patterns for that group, producing uneven performance and fairness concerns."
+    },
+    {
+      "number": 34,
+      "question": "Applied variation 2: A feature value has never appeared with a class in the training data. Explain the problem and remedy.",
+      "answer": "Its estimated likelihood may be zero, making the entire class likelihood zero. Laplace/additive smoothing adds a small count to avoid zero probabilities."
+    },
+    {
+      "number": 35,
+      "question": "Give an example of a black-box decision and explain why an affected person may object.",
+      "answer": "A system denies a loan or parole without explaining influential factors. The person cannot understand, challenge, or correct the basis of the decision."
+    },
+    {
+      "number": 36,
+      "question": "A K-means solution has a lower within-cluster squared error than another run with the same K. Which solution is preferred under the objective?",
+      "answer": "The solution with lower within-cluster squared error is preferred, assuming the same data and K."
+    },
+    {
+      "number": 37,
+      "question": "What does accountability mean when an organization deploys an AI model?",
+      "answer": "The organization remains responsible for how the model is selected, validated, monitored, and used; it cannot transfer responsibility to the algorithm."
+    },
+    {
+      "number": 38,
+      "question": "A neural network has two hidden layers and one output layer. Describe the forward pass.",
+      "answer": "Inputs are weighted and biased at the first layer, passed through its activation; outputs become inputs to the next layer; this repeats until the output layer produces the prediction."
+    },
+    {
+      "number": 39,
+      "question": "Describe how a medoid differs from a centroid in practical terms.",
+      "answer": "A centroid is the coordinate-wise mean and may not be an actual observation; a medoid is one of the actual data objects selected as the representative."
+    },
+    {
+      "number": 40,
+      "question": "Explain why K-means can be sensitive to outliers.",
+      "answer": "The arithmetic mean is pulled by extreme values, so outliers can shift centroids and affect assignments."
+    },
+    {
+      "number": 41,
+      "question": "Applied variation 2: Define bias, variance, and irreducible noise.",
+      "answer": "Bias is error from overly restrictive assumptions; variance is sensitivity to the particular training sample; noise is irreducible uncertainty in the data/problem."
+    },
+    {
+      "number": 42,
+      "question": "A neural network output is 0.8 and target is 1.0. Using half squared error, calculate the example error.",
+      "answer": "E=1/2(t-z)^2=0.5(1.0-0.8)^2=0.5x0.04=0.02."
+    },
+    {
+      "number": 43,
+      "question": "What information is needed to update a weight during backpropagation?",
+      "answer": "The learning rate, the delta/error-gradient term for the receiving unit, and the activation from the previous layer: w ← w-etadeltaz_previous."
+    },
+    {
+      "number": 44,
+      "question": "A company wants to use facial measurements to make high-stakes decisions. Identify concerns raised by the ethics lecture.",
+      "answer": "Privacy and consent, biased representation, misuse, limited generalization, explainability, safety, and the need for human accountability and oversight."
+    },
+    {
+      "number": 45,
+      "question": "A Gaussian mixture model has three components. What does a responsibility value represent?",
+      "answer": "It is the estimated probability that a particular data point was generated by a particular mixture component."
+    },
+    {
+      "number": 46,
+      "question": "Explain why model documentation should include limitations.",
+      "answer": "Users need to know the data scope, known weaknesses, uncertainty, and unsuitable uses so they do not over-trust or misuse predictions."
+    },
+    {
+      "number": 47,
+      "question": "Explain why scaling may matter before distance-based clustering.",
+      "answer": "Features with larger numeric ranges can dominate Euclidean distance. Scaling places features on comparable ranges so distance reflects multiple features."
+    },
+    {
+      "number": 48,
+      "question": "Write the perceptron pre-activation equation for D input features.",
+      "answer": "a=b+sum(i=1 to D) w_i x_i. It is the bias plus the weighted sum of input features."
+    },
+    {
+      "number": 49,
+      "question": "Applied variation 2: Explain the conditional-independence assumption in Naive Bayes.",
+      "answer": "Given the class, the features are treated as conditionally independent, so P(x|C) is approximated by the product of individual feature likelihoods."
+    },
+    {
+      "number": 50,
+      "question": "For b=0.5, w=(-1,2), and x=(3,1), calculate a.",
+      "answer": "a=0.5+(-1x3)+(2x1)=-0.5."
+    }
+  ]
+}

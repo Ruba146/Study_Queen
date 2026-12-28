@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "What is the basic meaning of ethics?",
+      "answer": "B",
+      "explanation": "Ethics concerns good and bad and right and wrong.",
+      "options": {
+        "A": "The study of data structures",
+        "B": "The study of good and bad, right and wrong",
+        "C": "The process of training a model",
+        "D": "The measurement of accuracy"
+      }
+    },
+    {
+      "number": 2,
+      "question": "Machine ethics is mainly concerned with:",
+      "answer": "B",
+      "explanation": "Machine ethics aims at ethically responsible machine decision-making.",
+      "options": {
+        "A": "Making machines faster",
+        "B": "Giving machines ethical principles or procedures for resolving dilemmas",
+        "C": "Removing all human oversight",
+        "D": "Increasing training data"
+      }
+    },
+    {
+      "number": 3,
+      "question": "Which is listed as a vulnerability in machine learning?",
+      "answer": "A",
+      "explanation": "The lecture lists data hunger, garbage in/garbage out, faulty algorithms, and black-box deep learning.",
+      "options": {
+        "A": "Data hunger",
+        "B": "Perfect transparency",
+        "C": "Guaranteed fairness",
+        "D": "No need for testing"
+      }
+    },
+    {
+      "number": 4,
+      "question": "Why can data hunger create privacy concerns?",
+      "answer": "B",
+      "explanation": "The need for large datasets can incentivize harvesting or buying sensitive data.",
+      "options": {
+        "A": "Models never need data",
+        "B": "Organizations may collect sensitive personal data to obtain large datasets",
+        "C": "It prevents companies from buying data",
+        "D": "It guarantees anonymization"
+      }
+    },
+    {
+      "number": 5,
+      "question": "Garbage In/Garbage Out means:",
+      "answer": "B",
+      "explanation": "The quality of predictions depends partly on the quality of training data.",
+      "options": {
+        "A": "Good data always creates bias",
+        "B": "Poor or inaccurate training data can lead to poor predictions",
+        "C": "Algorithms do not use data",
+        "D": "Only deep learning is affected"
+      }
+    },
+    {
+      "number": 6,
+      "question": "A faulty algorithm can produce bad predictions even when:",
+      "answer": "A",
+      "explanation": "The algorithm itself may be poorly designed, for example through overfitting or underfitting.",
+      "options": {
+        "A": "The training data is adequate and accurate",
+        "B": "There is no model",
+        "C": "The system has no features",
+        "D": "The output is hidden"
+      }
+    },
+    {
+      "number": 7,
+      "question": "Which issue is associated with deep learning being a black box?",
+      "answer": "A",
+      "explanation": "Black-box behavior raises interpretability, explainability, and trust issues.",
+      "options": {
+        "A": "Interpretability and explainability",
+        "B": "Battery life",
+        "C": "File compression",
+        "D": "Network bandwidth"
+      }
+    },
+    {
+      "number": 8,
+      "question": "In the lecture, responsibility requires:",
+      "answer": "B",
+      "explanation": "The slide explicitly identifies control and knowledge.",
+      "options": {
+        "A": "Speed and accuracy",
+        "B": "Control and knowledge",
+        "C": "Money and ownership",
+        "D": "Training and testing"
+      }
+    },
+    {
+      "number": 9,
+      "question": "Who may bear responsibility for AI outcomes according to the lecture?",
+      "answer": "B",
+      "explanation": "Developers choose algorithms/data, management releases products, and users apply AI.",
+      "options": {
+        "A": "Only the AI itself",
+        "B": "Developers, company management, and users",
+        "C": "Only data annotators",
+        "D": "No one"
+      }
+    },
+    {
+      "number": 10,
+      "question": "Which is one way to build morality into AI?",
+      "answer": "A",
+      "explanation": "The lecture describes utilitarianism as one possible approach.",
+      "options": {
+        "A": "Utilitarian rules",
+        "B": "Removing all constraints",
+        "C": "Using only random decisions",
+        "D": "Ignoring consequences"
+      }
+    },
+    {
+      "number": 11,
+      "question": "Utilitarianism aims to:",
+      "answer": "A",
+      "explanation": "This is the utilitarian goal described in the lecture.",
+      "options": {
+        "A": "Maximize the greatest good for the greatest number",
+        "B": "Always prioritize the machine owner",
+        "C": "Avoid every decision",
+        "D": "Maximize model complexity"
+      }
+    },
+    {
+      "number": 12,
+      "question": "Virtue ethics in machines involves:",
+      "answer": "A",
+      "explanation": "The lecture suggests modeling machine behavior on a virtuous agent.",
+      "options": {
+        "A": "Modeling what a virtuous agent would do",
+        "B": "Maximizing training-set size",
+        "C": "Removing ethical rules",
+        "D": "Using only numerical features"
+      }
+    },
+    {
+      "number": 13,
+      "question": "The Doctrine of Double Effect distinguishes between:",
+      "answer": "B",
+      "explanation": "DDE distinguishes intended harm from harm that is merely foreseen.",
+      "options": {
+        "A": "Training and test data",
+        "B": "Intending harm and foreseeing harm",
+        "C": "Accuracy and precision",
+        "D": "Privacy and security"
+      }
+    },
+    {
+      "number": 14,
+      "question": "According to one interpretation of DDE, a harmful side effect may be permissible when:",
+      "answer": "B",
+      "explanation": "Both conditions are specified in the lecture.",
+      "options": {
+        "A": "There is a better way to achieve the good",
+        "B": "The good is proportionate to the harm and no better way exists",
+        "C": "The action is profitable",
+        "D": "The system is autonomous"
+      }
+    },
+    {
+      "number": 15,
+      "question": "A deepfake is described as:",
+      "answer": "B",
+      "explanation": "The lecture describes deepfakes as realistic fabricated videos using GANs.",
+      "options": {
+        "A": "A missing value",
+        "B": "A realistic fabricated video made using generative techniques",
+        "C": "A type of database",
+        "D": "A fairness metric"
+      }
+    },
+    {
+      "number": 16,
+      "question": "One positive use of facial recognition mentioned is:",
+      "answer": "B",
+      "explanation": "The lecture notes possible benefits such as finding missing children.",
+      "options": {
+        "A": "Tracking every citizen without consent",
+        "B": "Finding missing or kidnapped children",
+        "C": "Creating stereotypes",
+        "D": "Increasing misinformation"
+      }
+    },
+    {
+      "number": 17,
+      "question": "One negative use of facial recognition mentioned is:",
+      "answer": "B",
+      "explanation": "Surveillance and discriminatory profiling are identified risks.",
+      "options": {
+        "A": "Helping police identify missing children",
+        "B": "Monitoring citizens or discriminating against minorities",
+        "C": "Reducing search time",
+        "D": "Improving image quality"
+      }
+    },
+    {
+      "number": 18,
+      "question": "Informational privacy is:",
+      "answer": "A",
+      "explanation": "The lecture identifies informational privacy as the key privacy concern in ML ethics.",
+      "options": {
+        "A": "The right to control or safeguard personal information",
+        "B": "The number of features in a dataset",
+        "C": "A model evaluation score",
+        "D": "A form of boosting"
+      }
+    },
+    {
+      "number": 19,
+      "question": "Anonymized personal data may still pose privacy risks because ML can:",
+      "answer": "A",
+      "explanation": "Pattern detection may enable re-identification even without direct access to identity.",
+      "options": {
+        "A": "Re-identify individuals through pattern detection",
+        "B": "Always delete all records",
+        "C": "Prevent pattern detection",
+        "D": "Guarantee consent"
+      }
+    },
+    {
+      "number": 20,
+      "question": "Reliability concerns arise partly because ML systems can be:",
+      "answer": "A",
+      "explanation": "The lecture highlights opacity, unpredictability, and training-data quality.",
+      "options": {
+        "A": "Opaque and unpredictable",
+        "B": "Always explainable",
+        "C": "Independent of data quality",
+        "D": "Perfectly stable"
+      }
+    },
+    {
+      "number": 21,
+      "question": "A model that performs well in research conditions may:",
+      "answer": "B",
+      "explanation": "Research performance does not guarantee equivalent clinical performance.",
+      "options": {
+        "A": "Always perform equally well clinically",
+        "B": "Perform differently under real clinical conditions",
+        "C": "Need no validation",
+        "D": "Be automatically fair"
+      }
+    },
+    {
+      "number": 22,
+      "question": "Algorithmic bias may:",
+      "answer": "B",
+      "explanation": "The lecture explains that learned biases can be reproduced or amplified.",
+      "options": {
+        "A": "Only occur intentionally",
+        "B": "Reproduce existing biases and sometimes amplify them",
+        "C": "Guarantee fairness",
+        "D": "Be unrelated to training data"
+      }
+    },
+    {
+      "number": 23,
+      "question": "In the lecture, fairness is described as:",
+      "answer": "B",
+      "explanation": "The lecture contrasts mathematically defined algorithmic bias with socially defined fairness.",
+      "options": {
+        "A": "Purely mathematical",
+        "B": "Socially defined",
+        "C": "The same as accuracy",
+        "D": "A type of neural network"
+      }
+    },
+    {
+      "number": 24,
+      "question": "Which may cause unfair outcomes?",
+      "answer": "B",
+      "explanation": "The lecture lists lack of diversity in training or test data and insufficient error analysis.",
+      "options": {
+        "A": "Diverse training and test data",
+        "B": "Insufficient diversity in training data",
+        "C": "Thorough error analysis",
+        "D": "Representative evaluation"
+      }
+    },
+    {
+      "number": 25,
+      "question": "Safety is especially important for ML systems that:",
+      "answer": "A",
+      "explanation": "Autonomous vehicles and critical healthcare are examples.",
+      "options": {
+        "A": "Interact with the physical world or govern critical healthcare",
+        "B": "Only sort text files",
+        "C": "Run offline",
+        "D": "Have small datasets"
+      }
+    },
+    {
+      "number": 26,
+      "question": "Misuse means:",
+      "answer": "B",
+      "explanation": "The lecture warns that legitimate classifiers may be repurposed.",
+      "options": {
+        "A": "A system can only be used as intended",
+        "B": "A classifier built for legitimate purposes can be used by others for harmful purposes",
+        "C": "The model has no predictions",
+        "D": "The data is always public"
+      }
+    },
+    {
+      "number": 27,
+      "question": "Which is an example of a machine-learning vulnerability from the lecture?",
+      "answer": "A",
+      "explanation": "Overfitting and underfitting are examples of faulty algorithms.",
+      "options": {
+        "A": "Overfitting",
+        "B": "Perfect calibration",
+        "C": "Guaranteed explainability",
+        "D": "Zero data requirements"
+      }
+    },
+    {
+      "number": 28,
+      "question": "The lecture's electric-car impact example encourages us to consider:",
+      "answer": "B",
+      "explanation": "The slide considers raw materials, manufacturing, automakers, and usage.",
+      "options": {
+        "A": "Only drivers",
+        "B": "Different stages and affected groups across a technology's lifecycle",
+        "C": "Only manufacturers",
+        "D": "Only environmental benefits"
+      }
+    },
+    {
+      "number": 29,
+      "question": "Why is human oversight relevant to self-driving cars in the lecture?",
+      "answer": "A",
+      "explanation": "The slide states that a fully attentive driver must be prepared to take over.",
+      "options": {
+        "A": "Current features are described as not making the vehicle autonomous",
+        "B": "Cars cannot use sensors",
+        "C": "AI never affects safety",
+        "D": "Drivers are not involved"
+      }
+    },
+    {
+      "number": 30,
+      "question": "Which statement best captures the lecture's overall message?",
+      "answer": "B",
+      "explanation": "The lecture spans vulnerabilities, impact, responsibility, privacy, reliability, bias, fairness, safety, and misuse.",
+      "options": {
+        "A": "AI impact is limited to model accuracy",
+        "B": "AI creates technical, social, ethical, and safety consequences that require responsibility",
+        "C": "Ethics is unrelated to ML",
+        "D": "Only users are responsible"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "Ethics concerns good and bad, right and wrong.",
+      "answer": true,
+      "explanation": "This is the lecture's basic definition of ethics."
+    },
+    {
+      "number": 2,
+      "question": "Machine ethics aims to help machines make ethically responsible decisions.",
+      "answer": true,
+      "explanation": "It concerns ethical principles or procedures for resolving dilemmas."
+    },
+    {
+      "number": 3,
+      "question": "Machine learning always works well with very little data.",
+      "answer": false,
+      "explanation": "The lecture describes ML as data hungry."
+    },
+    {
+      "number": 4,
+      "question": "Collecting large datasets can create privacy concerns.",
+      "answer": true,
+      "explanation": "Organizations may collect sensitive personal data."
+    },
+    {
+      "number": 5,
+      "question": "Inadequate training data can cause poor predictions even if the algorithm is well designed.",
+      "answer": true,
+      "explanation": "This is the Garbage In/Garbage Out problem."
+    },
+    {
+      "number": 6,
+      "question": "A faulty algorithm cannot cause problems if the data is accurate.",
+      "answer": false,
+      "explanation": "The algorithm itself may still be faulty."
+    },
+    {
+      "number": 7,
+      "question": "Deep learning can raise interpretability and explainability concerns.",
+      "answer": true,
+      "explanation": "The lecture describes deep learning as a black box."
+    },
+    {
+      "number": 8,
+      "question": "The lecture says responsibility requires control and knowledge.",
+      "answer": true,
+      "explanation": "Both are explicitly listed."
+    },
+    {
+      "number": 9,
+      "question": "Only the AI system itself is responsible for its outcomes.",
+      "answer": false,
+      "explanation": "Developers, management, and users may have responsibilities."
+    },
+    {
+      "number": 10,
+      "question": "Utilitarianism aims at the greatest good for the greatest number.",
+      "answer": true,
+      "explanation": "This is the example given for ethical rules in machines."
+    },
+    {
+      "number": 11,
+      "question": "Virtue ethics models what a virtuous agent would do.",
+      "answer": true,
+      "explanation": "This is the second approach listed."
+    },
+    {
+      "number": 12,
+      "question": "The Doctrine of Double Effect ignores the difference between intended and foreseen harm.",
+      "answer": false,
+      "explanation": "It relies on precisely that distinction."
+    },
+    {
+      "number": 13,
+      "question": "DDE conditions include proportionality of good to harm and no better alternative.",
+      "answer": true,
+      "explanation": "Both conditions appear on the slide."
+    },
+    {
+      "number": 14,
+      "question": "The lecture presents deepfakes as realistic fabricated media.",
+      "answer": true,
+      "explanation": "They can depict people saying or doing things they never did."
+    },
+    {
+      "number": 15,
+      "question": "Facial recognition has only negative effects.",
+      "answer": false,
+      "explanation": "The lecture identifies both positive and negative uses."
+    },
+    {
+      "number": 16,
+      "question": "Informational privacy is a key privacy concern in ML ethics.",
+      "answer": true,
+      "explanation": "The lecture explicitly says so."
+    },
+    {
+      "number": 17,
+      "question": "Anonymized personal data can never be re-identified.",
+      "answer": false,
+      "explanation": "Pattern detection may enable re-identification."
+    },
+    {
+      "number": 18,
+      "question": "ML reliability is affected by opacity, unpredictability, and data quality.",
+      "answer": true,
+      "explanation": "These are stated reliability concerns."
+    },
+    {
+      "number": 19,
+      "question": "Strong research performance guarantees strong clinical performance.",
+      "answer": false,
+      "explanation": "The lecture says this is not guaranteed."
+    },
+    {
+      "number": 20,
+      "question": "Fairness and algorithmic bias are defined in exactly the same way.",
+      "answer": false,
+      "explanation": "Bias is mathematically defined; fairness is socially defined."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Define ethics.",
+      "answer": "Ethics concerns good and bad, right and wrong. Ethical theories ask what makes an action ethically better or worse than an alternative."
+    },
+    {
+      "number": 2,
+      "question": "Define machine ethics.",
+      "answer": "Machine ethics concerns giving machines ethical principles or procedures to resolve ethical dilemmas so they can act responsibly through ethical decision-making."
+    },
+    {
+      "number": 3,
+      "question": "List the four machine-learning vulnerabilities in the lecture.",
+      "answer": "1) Machine learning is data hungry. 2) Garbage In/Garbage Out. 3) Faulty algorithms. 4) Deep learning is a black box."
+    },
+    {
+      "number": 4,
+      "question": "Explain why machine learning is data hungry and how this can affect privacy.",
+      "answer": "ML often needs large datasets to learn well. This can incentivize organizations to harvest or buy data, including sensitive personal information, potentially violating privacy."
+    },
+    {
+      "number": 5,
+      "question": "Explain Garbage In/Garbage Out.",
+      "answer": "If training data is inadequate or inaccurate, a model can make poor predictions even when the algorithm is well designed. The lecture's Google Photos example illustrates how insufficient representation can lead to harmful mislabeling."
+    },
+    {
+      "number": 6,
+      "question": "Give two examples of faulty algorithm behavior listed in the lecture.",
+      "answer": "Overfitting, underfitting, or assigning too much or too little weight to certain features."
+    },
+    {
+      "number": 7,
+      "question": "Why is deep learning sometimes called a black box?",
+      "answer": "Its internal decision process may be difficult to interpret or explain. This creates challenges for trust, accountability, and understanding why a prediction was made."
+    },
+    {
+      "number": 8,
+      "question": "What two conditions does the lecture say are required for responsibility?",
+      "answer": "Control and knowledge."
+    },
+    {
+      "number": 9,
+      "question": "Identify the parties that may be responsible for AI outcomes and explain their roles.",
+      "answer": "Developers choose algorithms, priors/constraints, and data; company management releases products and features; users may apply AI for their own purposes. The AI itself lacks human understanding, sensitivity, and wisdom."
+    },
+    {
+      "number": 10,
+      "question": "Explain utilitarianism as an approach to machine ethics.",
+      "answer": "A utilitarian machine would aim to secure the greatest good for the greatest number by embedding relevant moral rules or principles."
+    },
+    {
+      "number": 11,
+      "question": "Explain virtue ethics as an approach to machine ethics.",
+      "answer": "It models machine behavior on what a virtuous agent would do in a particular situation."
+    },
+    {
+      "number": 12,
+      "question": "What is a case-driven approach to machine ethics?",
+      "answer": "It uses concrete cases and scenarios from moral philosophy to guide the design of ethical machine behavior."
+    },
+    {
+      "number": 13,
+      "question": "Explain the Doctrine of Double Effect (DDE).",
+      "answer": "DDE distinguishes intending harm from merely foreseeing harm. Under one interpretation, an action may be permissible if the good is proportionate to the harm and no better way exists, even though a harmful side effect is foreseen."
+    },
+    {
+      "number": 14,
+      "question": "Compare the Sidetrack and Footbridge trolley scenarios.",
+      "answer": "Both involve saving five people at the cost of one life. Sidetrack redirects the trolley toward one person; Footbridge requires physically pushing a person. The contrast probes whether the means and intention matter morally."
+    },
+    {
+      "number": 15,
+      "question": "What is the Empty Track scenario intended to illustrate?",
+      "answer": "It presents a clear case where the trolley can be diverted to an empty track, suggesting that clear cases can help establish ethical boundaries for machines."
+    },
+    {
+      "number": 16,
+      "question": "List the safety measures suggested for self-driving cars.",
+      "answer": "More regulated testing on actual streets with oversight and community consultation; consider dedicated lanes; equip vehicles to communicate and coordinate with one another."
+    },
+    {
+      "number": 17,
+      "question": "What are deepfakes, and why are they ethically concerning?",
+      "answer": "Deepfakes are realistic fabricated videos generated using techniques such as GANs. They can depict people saying or doing things they never did, enabling harassment, disinformation, and erosion of trust."
+    },
+    {
+      "number": 18,
+      "question": "Give one positive and one negative impact of facial recognition from the lecture.",
+      "answer": "Positive: helping police find criminals or identify missing/kidnapped children. Negative: government surveillance of citizens or profiling/discrimination against minorities."
+    },
+    {
+      "number": 19,
+      "question": "Define informational privacy in the context of ML ethics.",
+      "answer": "It concerns privacy of personal information. Data protection is a means of safeguarding informational privacy."
+    },
+    {
+      "number": 20,
+      "question": "List three data-protection risks posed by machine learning.",
+      "answer": "Large training datasets raise access and protection questions; pattern detection may re-identify anonymized data; ML may use or generate less commonly used personal data such as emotional data."
+    },
+    {
+      "number": 21,
+      "question": "Explain reliability concerns in ML systems.",
+      "answer": "ML systems can be opaque and unpredictable. Outputs depend on training-data quality, and data integrity can be threatened by security breaches or technical and organizational factors."
+    },
+    {
+      "number": 22,
+      "question": "Why might a medical AI model perform differently in research and clinical settings?",
+      "answer": "Research may use well-labeled data under controlled conditions. Clinical settings differ, so the same model may not perform as well in practice; research success does not guarantee clinical reliability."
+    },
+    {
+      "number": 23,
+      "question": "Define algorithmic bias and explain how it can arise.",
+      "answer": "Bias occurs when ML reproduces existing biases in data, intentionally or unintentionally. For example, gender or racial biases in recruitment or probation decisions may be replicated."
+    },
+    {
+      "number": 24,
+      "question": "How can machine learning amplify bias?",
+      "answer": "The model learns patterns and stereotypes present in its training data and may make them stronger in its predictions. The lecture's cooking-image example shows women appearing 33% more often in training images but 68% more often in predictions."
+    },
+    {
+      "number": 25,
+      "question": "Distinguish algorithmic bias from fairness as presented in the lecture.",
+      "answer": "Algorithmic bias is mathematically defined, while fairness is socially defined. Fairness asks whether decisions create discriminatory or unjust impacts across demographic groups."
+    },
+    {
+      "number": 26,
+      "question": "List three possible causes of unfair ML outcomes mentioned in the lecture.",
+      "answer": "Insufficient diversity in training data, insufficient diversity in test data, and insufficient error analysis."
+    },
+    {
+      "number": 27,
+      "question": "Why is safety a key ethical issue in machine learning?",
+      "answer": "It is especially important when systems interact with the physical world or govern critical services, such as autonomous vehicles and critical healthcare."
+    },
+    {
+      "number": 28,
+      "question": "Explain misuse of machine learning.",
+      "answer": "A classifier may be built for a legitimate purpose but can be repurposed by others for harmful or discriminatory uses."
+    },
+    {
+      "number": 29,
+      "question": "Using the electric-car slide, explain how to assess the impact of a technology.",
+      "answer": "Consider its lifecycle and stakeholders: raw-material mining and geopolitical effects, workers and manufacturing, automakers and investors, drivers, and wider effects such as pollution."
+    },
+    {
+      "number": 30,
+      "question": "Scenario: A model trained on an unrepresentative dataset performs poorly for one demographic group. Identify the ethical issues and propose actions.",
+      "answer": "Issues include data quality, representation bias, fairness, and reliability. Improve dataset diversity, evaluate performance across groups, perform error analysis, document limitations, and monitor real-world performance."
+    },
+    {
+      "number": 31,
+      "question": "Scenario: A company collects users' photos from the web without clear awareness or consent to train face recognition. What concerns arise?",
+      "answer": "Informational privacy, data protection, transparency, and potential surveillance or misuse. The organization should assess lawful basis, necessity, user awareness, safeguards, and limits on use."
+    },
+    {
+      "number": 32,
+      "question": "Scenario: A deep-learning system denies a person a benefit but cannot explain its decision. What concerns arise?",
+      "answer": "Black-box opacity, explainability, trust, accountability, and fairness. The decision should be reviewable, explainable where possible, and subject to meaningful human oversight."
+    },
+    {
+      "number": 33,
+      "question": "Scenario: A self-driving car faces an unavoidable collision choice. What should designers consider?",
+      "answer": "Ethical principles, the distinction between intended and foreseen harm, proportionality, available alternatives, passenger and public safety, and clear safety protocols. The lecture does not prescribe one universal answer."
+    },
+    {
+      "number": 34,
+      "question": "Explain why responsibility cannot simply be assigned to the AI itself.",
+      "answer": "The lecture says AI lacks understanding of relevance, experience, sensitivity, and wisdom. Responsibility therefore also concerns developers, management, and users, especially where they have control and knowledge."
+    },
+    {
+      "number": 35,
+      "question": "What does the lecture mean by impact being difficult to predict?",
+      "answer": "AI is changing rapidly, so its full effects may not yet be known. This supports careful deployment, monitoring, and avoiding reckless release."
+    },
+    {
+      "number": 36,
+      "question": "Explain the relationship between privacy and data protection.",
+      "answer": "Informational privacy is the concern; data protection is a means to safeguard it by controlling access, use, and handling of personal data."
+    },
+    {
+      "number": 37,
+      "question": "Why is error analysis important for fairness?",
+      "answer": "Without examining errors across demographic groups, unequal failure rates may remain hidden. Error analysis helps identify where a model harms or disadvantages particular groups."
+    },
+    {
+      "number": 38,
+      "question": "Scenario: A model performs well in a lab but poorly in a hospital. What lesson does this illustrate?",
+      "answer": "Performance under research conditions does not guarantee reliability in clinical conditions. Real-world validation and monitoring are necessary before deployment."
+    },
+    {
+      "number": 39,
+      "question": "List the five broad ethical issue areas emphasized near the end of the lecture.",
+      "answer": "Privacy and protection, reliability, bias, fairness, safety, and misuse. (The lecture discusses these as key issue areas.)"
+    },
+    {
+      "number": 40,
+      "question": "What is one important limitation of relying only on model accuracy?",
+      "answer": "Accuracy alone does not reveal privacy violations, bias, unfair impact, lack of explainability, safety risks, or misuse. Ethical evaluation must consider broader social consequences."
+    },
+    {
+      "number": 41,
+      "question": "Explain why AI impact should be assessed across stakeholders.",
+      "answer": "Benefits and harms may be distributed differently among developers, companies, workers, users, communities, and governments. A lifecycle view avoids focusing only on the end user."
+    },
+    {
+      "number": 42,
+      "question": "Describe how lack of diversity in test data can affect fairness.",
+      "answer": "A test set that underrepresents some groups may fail to reveal unequal errors. The model may appear effective overall while performing poorly for underrepresented groups."
+    },
+    {
+      "number": 43,
+      "question": "What is the role of company management in AI responsibility?",
+      "answer": "Management decides whether and how products and features are released, so it has responsibility for deployment decisions and safeguards."
+    },
+    {
+      "number": 44,
+      "question": "What is the role of users in AI responsibility?",
+      "answer": "Users may apply AI to their own ends; they are responsible for how they use outputs and whether they repurpose systems in harmful ways."
+    },
+    {
+      "number": 45,
+      "question": "Why should testing autonomous vehicles in public streets be regulated?",
+      "answer": "Real streets expose people to safety risks. The lecture suggests oversight bodies decide when and where testing occurs, consulting the community."
+    },
+    {
+      "number": 46,
+      "question": "Explain how vehicle-to-vehicle communication may improve safety.",
+      "answer": "Connected vehicles could coordinate actions, potentially reducing accidents in situations where independent decisions might conflict."
+    },
+    {
+      "number": 47,
+      "question": "What is meant by 'AI can work too well' as a human vulnerability?",
+      "answer": "Some systems may become highly capable at recognition or fabrication, creating risks such as pervasive surveillance or convincing deepfakes that people struggle to detect."
+    },
+    {
+      "number": 48,
+      "question": "Give a balanced account of facial recognition technology.",
+      "answer": "It can support finding criminals or missing children, but it can also enable constant surveillance, profiling, and discrimination against minorities."
+    },
+    {
+      "number": 49,
+      "question": "Summarize the central lesson of Lecture 14.",
+      "answer": "AI creates technical vulnerabilities and wider ethical impacts. Responsible development requires attention to data, algorithms, explainability, privacy, reliability, bias, fairness, safety, misuse, and human responsibility."
+    },
+    {
+      "number": 50,
+      "question": "Explain why impact assessment should include both benefits and harms.",
+      "answer": "A technology can benefit some groups while imposing costs on others. Assessment should examine who gains, who is excluded, and who bears risks across the full lifecycle."
+    }
+  ]
+}

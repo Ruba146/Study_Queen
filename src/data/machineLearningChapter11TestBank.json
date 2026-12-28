@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "Why is training accuracy usually not a reliable estimate of future performance?",
+      "answer": "A",
+      "explanation": "Training accuracy measures fit to data already seen and can be inflated by memorization.",
+      "options": {
+        "A": "The model has already optimized on the training data",
+        "B": "Training data always contains fewer classes",
+        "C": "It is measured after deployment",
+        "D": "It is independent of the model"
+      }
+    },
+    {
+      "number": 2,
+      "question": "What is in-sample data?",
+      "answer": "B",
+      "explanation": "In-sample data is the training data used to build the model.",
+      "options": {
+        "A": "Data never seen by the model",
+        "B": "Data available when building and training the model",
+        "C": "Only future observations",
+        "D": "Only incorrectly labeled data"
+      }
+    },
+    {
+      "number": 3,
+      "question": "What is out-of-sample data?",
+      "answer": "B",
+      "explanation": "Out-of-sample or held-out data tests generalization to unseen examples.",
+      "options": {
+        "A": "Data used to fit model parameters",
+        "B": "Data not seen during training",
+        "C": "Duplicate training records",
+        "D": "Data used only for feature scaling"
+      }
+    },
+    {
+      "number": 4,
+      "question": "Why should the final test set remain untouched during model development?",
+      "answer": "B",
+      "explanation": "Repeated feedback from the test set leaks information into model choices.",
+      "options": {
+        "A": "To reduce the number of features",
+        "B": "Repeated use can cause overfitting to the test set",
+        "C": "To increase training accuracy",
+        "D": "Because test data has no labels"
+      }
+    },
+    {
+      "number": 5,
+      "question": "What is a validation set used for?",
+      "answer": "B",
+      "explanation": "Validation data supports development and tuning while the test set remains separate.",
+      "options": {
+        "A": "Final unbiased performance report only",
+        "B": "Choosing models, preprocessing, features, and hyperparameters",
+        "C": "Replacing all training data",
+        "D": "Estimating labels without a model"
+      }
+    },
+    {
+      "number": 6,
+      "question": "In k-fold cross-validation, how many times is the model evaluated?",
+      "answer": "B",
+      "explanation": "Each of the k folds serves as the held-out fold once.",
+      "options": {
+        "A": "Once",
+        "B": "k times",
+        "C": "k squared times",
+        "D": "Only when k=10"
+      }
+    },
+    {
+      "number": 7,
+      "question": "In 5-fold cross-validation, what fraction is used for training in each fold?",
+      "answer": "C",
+      "explanation": "Four of five folds are used for training, so 80%.",
+      "options": {
+        "A": "20%",
+        "B": "40%",
+        "C": "80%",
+        "D": "100%"
+      }
+    },
+    {
+      "number": 8,
+      "question": "Which k values are commonly used according to the lecture?",
+      "answer": "B",
+      "explanation": "Five-fold and ten-fold cross-validation are common compromises.",
+      "options": {
+        "A": "2 and 3",
+        "B": "5 and 10",
+        "C": "20 and 50",
+        "D": "Only n"
+      }
+    },
+    {
+      "number": 9,
+      "question": "What is leave-one-out cross-validation?",
+      "answer": "A",
+      "explanation": "Each instance is held out once while all remaining instances train the model.",
+      "options": {
+        "A": "k-fold CV where k equals the number of instances",
+        "B": "A random 50/50 split",
+        "C": "Testing on the training data",
+        "D": "Using one feature at a time"
+      }
+    },
+    {
+      "number": 10,
+      "question": "What is one benefit of multiple cross-validation estimates?",
+      "answer": "B",
+      "explanation": "Averaging folds reduces dependence on one particular split and the spread shows variability.",
+      "options": {
+        "A": "They remove all noise",
+        "B": "They provide a more robust estimate and show variability",
+        "C": "They guarantee perfect accuracy",
+        "D": "They eliminate the need for labels"
+      }
+    },
+    {
+      "number": 11,
+      "question": "When predicting future events, how should training and test periods usually be arranged?",
+      "answer": "C",
+      "explanation": "This avoids using future information to predict the past.",
+      "options": {
+        "A": "Train on future and test on past",
+        "B": "Randomly mix all time periods",
+        "C": "Train on earlier periods and test on later periods",
+        "D": "Use only the latest period for training"
+      }
+    },
+    {
+      "number": 12,
+      "question": "What is accuracy?",
+      "answer": "C",
+      "explanation": "Accuracy is the fraction of all instances classified correctly.",
+      "options": {
+        "A": "TP/(TP+FP)",
+        "B": "TP/(TP+FN)",
+        "C": "Correct predictions divided by all predictions",
+        "D": "2PR/(P+R)"
+      }
+    },
+    {
+      "number": 13,
+      "question": "A dataset has 96 positive-class? No: 96% negative examples. What can a classifier that always predicts negative achieve?",
+      "answer": "C",
+      "explanation": "Always predicting the majority negative class yields 96% accuracy but catches no positives.",
+      "options": {
+        "A": "0% accuracy",
+        "B": "4% accuracy",
+        "C": "96% accuracy",
+        "D": "100% recall for the positive class"
+      }
+    },
+    {
+      "number": 14,
+      "question": "What is a true positive?",
+      "answer": "A",
+      "explanation": "A true positive is a positive instance correctly predicted as positive.",
+      "options": {
+        "A": "Actual positive predicted positive",
+        "B": "Actual negative predicted positive",
+        "C": "Actual positive predicted negative",
+        "D": "Actual negative predicted negative"
+      }
+    },
+    {
+      "number": 15,
+      "question": "What is a false positive?",
+      "answer": "B",
+      "explanation": "A false positive is a negative instance incorrectly predicted positive.",
+      "options": {
+        "A": "Actual positive predicted negative",
+        "B": "Actual negative predicted positive",
+        "C": "Actual negative predicted negative",
+        "D": "Actual positive predicted positive"
+      }
+    },
+    {
+      "number": 16,
+      "question": "What is a false negative?",
+      "answer": "A",
+      "explanation": "A false negative is a positive instance missed by the classifier.",
+      "options": {
+        "A": "Actual positive predicted negative",
+        "B": "Actual negative predicted positive",
+        "C": "Actual negative predicted negative",
+        "D": "Actual positive predicted positive"
+      }
+    },
+    {
+      "number": 17,
+      "question": "What does recall measure?",
+      "answer": "B",
+      "explanation": "Recall=TP/(TP+FN), the fraction of actual positives detected.",
+      "options": {
+        "A": "How many predicted positives are correct",
+        "B": "How many actual positives are found",
+        "C": "How many negatives are rejected",
+        "D": "Overall correct predictions"
+      }
+    },
+    {
+      "number": 18,
+      "question": "What does precision measure?",
+      "answer": "B",
+      "explanation": "Precision=TP/(TP+FP), the reliability of positive predictions.",
+      "options": {
+        "A": "How many actual positives are found",
+        "B": "How many predicted positives are truly positive",
+        "C": "Overall accuracy",
+        "D": "The number of true negatives"
+      }
+    },
+    {
+      "number": 19,
+      "question": "Which metric is most directly reduced by false negatives?",
+      "answer": "A",
+      "explanation": "False negatives increase the denominator of recall without increasing true positives.",
+      "options": {
+        "A": "Recall",
+        "B": "Precision",
+        "C": "Specificity only",
+        "D": "Accuracy only"
+      }
+    },
+    {
+      "number": 20,
+      "question": "Which metric is most directly reduced by false positives?",
+      "answer": "B",
+      "explanation": "False positives increase the denominator of precision.",
+      "options": {
+        "A": "Recall",
+        "B": "Precision",
+        "C": "True negative rate only",
+        "D": "Support"
+      }
+    },
+    {
+      "number": 21,
+      "question": "What is the F1 score?",
+      "answer": "B",
+      "explanation": "F1=2PR/(P+R), so both precision and recall need to be high.",
+      "options": {
+        "A": "Arithmetic mean of accuracy and error",
+        "B": "Harmonic mean of precision and recall",
+        "C": "Difference between precision and recall",
+        "D": "Product of TP and TN"
+      }
+    },
+    {
+      "number": 22,
+      "question": "Why is the harmonic mean useful for F1?",
+      "answer": "B",
+      "explanation": "A low precision or recall pulls F1 down substantially.",
+      "options": {
+        "A": "It is always larger than both inputs",
+        "B": "It is strongly affected by the lower of precision and recall",
+        "C": "It ignores low values",
+        "D": "It is identical to accuracy"
+      }
+    },
+    {
+      "number": 23,
+      "question": "What usually happens when the positive decision threshold is increased?",
+      "answer": "B",
+      "explanation": "A higher threshold selects fewer, more confident positive predictions, often reducing false positives but missing more positives.",
+      "options": {
+        "A": "More cases are predicted positive",
+        "B": "Precision tends to increase and recall tends to decrease",
+        "C": "Both precision and recall always increase",
+        "D": "No predictions change"
+      }
+    },
+    {
+      "number": 24,
+      "question": "What usually happens when the decision threshold is decreased?",
+      "answer": "B",
+      "explanation": "Lowering the bar labels more examples positive, catching more true positives but potentially adding false positives.",
+      "options": {
+        "A": "Fewer cases are predicted positive",
+        "B": "Recall tends to increase and precision may decrease",
+        "C": "Recall always decreases",
+        "D": "The model is retrained"
+      }
+    },
+    {
+      "number": 25,
+      "question": "What is macro averaging?",
+      "answer": "B",
+      "explanation": "Macro gives each class equal weight regardless of its support.",
+      "options": {
+        "A": "Pooling all instances before calculating a metric",
+        "B": "Calculating each class metric then averaging classes equally",
+        "C": "Weighting classes by their size",
+        "D": "Reporting only the largest class"
+      }
+    },
+    {
+      "number": 26,
+      "question": "What is micro averaging?",
+      "answer": "B",
+      "explanation": "Micro weights individual instances through pooled counts.",
+      "options": {
+        "A": "Averaging class metrics equally",
+        "B": "Pooling TP, FP, and FN across classes before calculating",
+        "C": "Ignoring minority classes",
+        "D": "Calculating one score per fold"
+      }
+    },
+    {
+      "number": 27,
+      "question": "In single-label multiclass classification, micro-F1 equals which metric?",
+      "answer": "B",
+      "explanation": "Pooled micro precision, recall, and F1 equal accuracy in single-label classification.",
+      "options": {
+        "A": "Macro-F1",
+        "B": "Accuracy",
+        "C": "Specificity",
+        "D": "Training error only"
+      }
+    },
+    {
+      "number": 28,
+      "question": "What is a confusion matrix?",
+      "answer": "B",
+      "explanation": "It counts true-label versus predicted-label outcomes.",
+      "options": {
+        "A": "A table of feature correlations",
+        "B": "A table comparing true labels with predicted labels",
+        "C": "A table of hyperparameter values",
+        "D": "A graph of learning rate"
+      }
+    },
+    {
+      "number": 29,
+      "question": "What does grid search do?",
+      "answer": "B",
+      "explanation": "Grid search systematically evaluates all combinations on validation data.",
+      "options": {
+        "A": "Tests one setting at a time without combinations",
+        "B": "Evaluates every specified combination of hyperparameter settings",
+        "C": "Randomly deletes features",
+        "D": "Uses the test set to train"
+      }
+    },
+    {
+      "number": 30,
+      "question": "What is a useful purpose of error analysis?",
+      "answer": "B",
+      "explanation": "Examining confusions, parameters, and misclassified examples helps explain and improve a model.",
+      "options": {
+        "A": "Only report one accuracy number",
+        "B": "Understand error types and guide feature engineering or selection",
+        "C": "Guarantee that no errors remain",
+        "D": "Replace the need for testing"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "Training accuracy is always a good estimate of performance on unseen data.",
+      "answer": false,
+      "explanation": "The model was optimized on training data and may overfit."
+    },
+    {
+      "number": 2,
+      "question": "Out-of-sample data was not seen during model training.",
+      "answer": true,
+      "explanation": "It is held out to estimate generalization."
+    },
+    {
+      "number": 3,
+      "question": "Repeatedly checking the test set while tuning can cause test-set overfitting.",
+      "answer": true,
+      "explanation": "Model choices gradually adapt to the test set."
+    },
+    {
+      "number": 4,
+      "question": "A validation set is separate from the final test set.",
+      "answer": true,
+      "explanation": "Validation is used for model development; test is reserved for final evaluation."
+    },
+    {
+      "number": 5,
+      "question": "In k-fold cross-validation, each fold is used as the test fold once.",
+      "answer": true,
+      "explanation": "The procedure repeats k times."
+    },
+    {
+      "number": 6,
+      "question": "Ten-fold cross-validation trains on 90% of the data in each iteration.",
+      "answer": true,
+      "explanation": "Nine folds train and one fold validates."
+    },
+    {
+      "number": 7,
+      "question": "Leave-one-out cross-validation uses k equal to the number of instances.",
+      "answer": true,
+      "explanation": "One instance is held out per iteration."
+    },
+    {
+      "number": 8,
+      "question": "For time-dependent data, it is usually appropriate to train on later periods and test on earlier periods.",
+      "answer": false,
+      "explanation": "Train on earlier periods and test on later periods."
+    },
+    {
+      "number": 9,
+      "question": "Accuracy equals 1 minus error.",
+      "answer": true,
+      "explanation": "Accuracy and error are complements."
+    },
+    {
+      "number": 10,
+      "question": "A classifier can achieve high accuracy while failing to detect a rare positive class.",
+      "answer": true,
+      "explanation": "A majority-class baseline can score highly on imbalanced data."
+    },
+    {
+      "number": 11,
+      "question": "A false positive is an actual positive predicted as negative.",
+      "answer": false,
+      "explanation": "That is a false negative; FP is actual negative predicted positive."
+    },
+    {
+      "number": 12,
+      "question": "Recall is TP divided by TP plus FN.",
+      "answer": true,
+      "explanation": "Recall measures the proportion of actual positives detected."
+    },
+    {
+      "number": 13,
+      "question": "Precision is TP divided by TP plus FP.",
+      "answer": true,
+      "explanation": "Precision measures the proportion of predicted positives that are correct."
+    },
+    {
+      "number": 14,
+      "question": "Increasing the decision threshold usually increases recall.",
+      "answer": false,
+      "explanation": "It usually raises precision and lowers recall."
+    },
+    {
+      "number": 15,
+      "question": "F1 is the harmonic mean of precision and recall.",
+      "answer": true,
+      "explanation": "F1=2PR/(P+R)."
+    },
+    {
+      "number": 16,
+      "question": "Macro averaging gives every class equal weight.",
+      "answer": true,
+      "explanation": "It averages class-specific scores."
+    },
+    {
+      "number": 17,
+      "question": "Micro averaging pools counts and gives each instance equal weight.",
+      "answer": true,
+      "explanation": "It calculates the metric after pooling class-level counts."
+    },
+    {
+      "number": 18,
+      "question": "In single-label classification, micro-F1 equals accuracy.",
+      "answer": true,
+      "explanation": "Every incorrect instance contributes one pooled FP and one pooled FN."
+    },
+    {
+      "number": 19,
+      "question": "A confusion matrix shows which true classes are confused with which predicted classes.",
+      "answer": true,
+      "explanation": "Off-diagonal cells show specific confusions."
+    },
+    {
+      "number": 20,
+      "question": "Grid search evaluates combinations of settings on validation data.",
+      "answer": true,
+      "explanation": "It systematically searches a specified parameter grid."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Explain why training accuracy can be misleading.",
+      "answer": "Training accuracy is measured on examples the model has already seen and optimized against. A complex model may memorize training examples, so high training accuracy does not guarantee good performance on unseen data."
+    },
+    {
+      "number": 2,
+      "question": "Define in-sample and out-of-sample data.",
+      "answer": "In-sample data is available during model building and is used for training. Out-of-sample data is unseen during training and is used to estimate how the model generalizes."
+    },
+    {
+      "number": 3,
+      "question": "Explain the roles of training, validation, and test sets.",
+      "answer": "Training fits model parameters. Validation compares models and tunes preprocessing, features, and hyperparameters. The test set is held untouched until the final evaluation to provide an independent estimate."
+    },
+    {
+      "number": 4,
+      "question": "Why should the test set be used only once at the end?",
+      "answer": "Repeatedly checking test performance and changing the model based on it leaks information from the test set into development. The model can become overfit to that particular test sample, making its reported score optimistic."
+    },
+    {
+      "number": 5,
+      "question": "Describe k-fold cross-validation.",
+      "answer": "Split data into k folds. For each run, train on k−1 folds and evaluate on the remaining fold. Repeat k times so every fold is used for evaluation once, then average the k scores."
+    },
+    {
+      "number": 6,
+      "question": "In 5-fold cross-validation, how much data is used for training and validation in each run?",
+      "answer": "Four folds (80%) are used for training and one fold (20%) for validation. Each fold is the validation fold once."
+    },
+    {
+      "number": 7,
+      "question": "In 10-fold cross-validation, how much data is used for training in each run?",
+      "answer": "Nine of ten folds are used for training, which is 90%; the remaining 10% is the validation fold."
+    },
+    {
+      "number": 8,
+      "question": "What is leave-one-out cross-validation and when can it be useful?",
+      "answer": "It is k-fold cross-validation where k equals the number of instances. One instance is held out at a time and all others train the model. It can be useful for small datasets because nearly all data is used for training each time."
+    },
+    {
+      "number": 9,
+      "question": "Give two benefits of cross-validation.",
+      "answer": "It provides multiple held-out performance estimates, making the result less dependent on one split. It also reveals variability across folds, which can be summarized with a standard deviation or used in uncertainty assessment."
+    },
+    {
+      "number": 10,
+      "question": "Why is the unit of analysis important when splitting data?",
+      "answer": "Related observations from the same unit should not appear in both training and test sets if the goal is to generalize to new units. For example, when predicting people, split by person rather than by individual queries from the same person."
+    },
+    {
+      "number": 11,
+      "question": "How should data be split when time matters?",
+      "answer": "Use earlier time periods for training and later periods for testing. This mirrors real deployment and avoids using future information to predict the past."
+    },
+    {
+      "number": 12,
+      "question": "How can annotation errors affect evaluation?",
+      "answer": "Incorrect ground-truth labels can make correct predictions appear wrong or vice versa. Evaluation scores therefore depend on annotation quality as well as model quality."
+    },
+    {
+      "number": 13,
+      "question": "Define accuracy and error, and state their relationship.",
+      "answer": "Accuracy=(number of correct predictions)/(total instances). Error=(number of incorrect predictions)/(total instances). Accuracy=1−Error and Error=1−Accuracy."
+    },
+    {
+      "number": 14,
+      "question": "Why can accuracy be misleading on imbalanced data?",
+      "answer": "If 99.9% of examples are legitimate, a classifier that always predicts legitimate obtains 99.9% accuracy while detecting no fraud. Precision, recall, F1, and the confusion matrix reveal performance on the rare class."
+    },
+    {
+      "number": 15,
+      "question": "Define TP, FP, TN, and FN.",
+      "answer": "TP: actual positive predicted positive. FP: actual negative predicted positive. TN: actual negative predicted negative. FN: actual positive predicted negative."
+    },
+    {
+      "number": 16,
+      "question": "A classifier predicts 40 fraud cases correctly, flags 10 legitimate cases as fraud, and misses 20 fraud cases. Find TP, FP, and FN.",
+      "answer": "TP=40, FP=10, FN=20."
+    },
+    {
+      "number": 17,
+      "question": "Using TP=40, FP=10, FN=20, calculate precision.",
+      "answer": "Precision=TP/(TP+FP)=40/(40+10)=40/50=0.80 or 80%."
+    },
+    {
+      "number": 18,
+      "question": "Using TP=40, FP=10, FN=20, calculate recall.",
+      "answer": "Recall=TP/(TP+FN)=40/(40+20)=40/60≈0.667 or 66.7%."
+    },
+    {
+      "number": 19,
+      "question": "Using precision=0.80 and recall=0.667, calculate F1.",
+      "answer": "F1=2PR/(P+R)=2(0.80)(0.667)/(0.80+0.667)≈0.727 or 72.7%."
+    },
+    {
+      "number": 20,
+      "question": "Explain the difference between precision and recall.",
+      "answer": "Precision asks: of all examples predicted positive, how many truly are positive? Recall asks: of all actual positive examples, how many did the model find? Precision is affected by false positives; recall is affected by false negatives."
+    },
+    {
+      "number": 21,
+      "question": "Explain Type I and Type II errors in classification.",
+      "answer": "A false positive is a Type I error: a negative case is incorrectly called positive. A false negative is a Type II error: a positive case is missed. Which error matters more depends on the application."
+    },
+    {
+      "number": 22,
+      "question": "A screening test is for a serious treatable disease, and every positive receives a cheap confirmatory test. Should recall or precision be favored?",
+      "answer": "Favor recall. Missing a true disease case may be harmful, while false positives only lead to an additional inexpensive confirmatory test."
+    },
+    {
+      "number": 23,
+      "question": "A bank automatically freezes accounts flagged as fraudulent. Should precision or recall be favored?",
+      "answer": "Favor precision because false positives can freeze legitimate customers' accounts. The cost of incorrectly flagging an innocent account is high."
+    },
+    {
+      "number": 24,
+      "question": "Explain the effect of raising the decision threshold.",
+      "answer": "A higher threshold means fewer examples are predicted positive. The selected positives are usually more confident, so precision tends to increase, but some true positives are missed and recall tends to decrease."
+    },
+    {
+      "number": 25,
+      "question": "Explain the effect of lowering the decision threshold.",
+      "answer": "A lower threshold labels more examples as positive. This tends to increase recall because more actual positives are captured, but precision may decrease because more negative examples are also flagged."
+    },
+    {
+      "number": 26,
+      "question": "Write the formula for F1 and explain why both precision and recall should be high.",
+      "answer": "F1=2PR/(P+R). It is the harmonic mean, which is strongly affected by the smaller value. A high F1 therefore requires both precision and recall to be reasonably high."
+    },
+    {
+      "number": 27,
+      "question": "What is macro averaging?",
+      "answer": "Calculate a metric separately for each class, then take the unweighted mean of those class scores. Every class contributes equally, regardless of its number of examples."
+    },
+    {
+      "number": 28,
+      "question": "What is micro averaging?",
+      "answer": "Pool the TP, FP, and FN counts across all classes first, then calculate precision, recall, and F1. It weights instances equally and is influenced more by larger classes."
+    },
+    {
+      "number": 29,
+      "question": "Why does micro-F1 equal accuracy in single-label multiclass classification?",
+      "answer": "Each correct prediction contributes one TP for its true class. Each incorrect prediction contributes one FP for the predicted class and one FN for the true class. Thus pooled FP=pooled FN=number of errors, and micro precision, recall, and F1 equal the fraction correct."
+    },
+    {
+      "number": 30,
+      "question": "A three-class model has class F1 scores 0.80, 0.70, and 0.60. Calculate macro-F1.",
+      "answer": "Macro-F1=(0.80+0.70+0.60)/3=2.10/3=0.70."
+    },
+    {
+      "number": 31,
+      "question": "Explain when macro averaging is more informative than micro averaging.",
+      "answer": "Macro is useful when all classes matter equally, especially when classes are imbalanced or a minority class is important. Micro can be dominated by large classes and hide poor minority-class performance."
+    },
+    {
+      "number": 32,
+      "question": "What is a confusion matrix?",
+      "answer": "A table that counts each combination of true label and predicted label. Diagonal cells are correct predictions; off- diagonal cells show which classes are confused."
+    },
+    {
+      "number": 33,
+      "question": "How do you calculate FP and FN for a class from a multiclass confusion matrix?",
+      "answer": "For a chosen class, FP is the total of its prediction column excluding the diagonal cell. FN is the total of its true- label row excluding the diagonal cell."
+    },
+    {
+      "number": 34,
+      "question": "Why is examining a confusion matrix better than reporting accuracy alone?",
+      "answer": "Accuracy gives one overall number, while a confusion matrix identifies particular class confusions. Some mistakes may be harmless, while others may be serious or reveal a systematic problem."
+    },
+    {
+      "number": 35,
+      "question": "What is model selection?",
+      "answer": "Model selection uses validation performance to choose among algorithms, preprocessing methods, feature sets, and hyperparameter settings."
+    },
+    {
+      "number": 36,
+      "question": "Why is choosing a model directly on the test set risky?",
+      "answer": "The best result on one particular test sample may not generalize. Repeated selection based on test performance overfits the test set."
+    },
+    {
+      "number": 37,
+      "question": "Describe the two cross-validation approaches for model selection in the lecture.",
+      "answer": "One approach uses cross-validation to tune settings and then evaluates the chosen model once on a separate held-out test set. The other is nested cross-validation, with an outer fold for testing and inner validation folds for choosing settings."
+    },
+    {
+      "number": 38,
+      "question": "What is grid search?",
+      "answer": "Grid search evaluates every combination of values from specified hyperparameter and preprocessing options on validation data, then selects the best-performing combination."
+    },
+    {
+      "number": 39,
+      "question": "A grid has 5 regularization values, 2 regularizer types, 3 kernel settings, 5 feature-selection settings, and 2 preprocessing options. How many combinations are tested?",
+      "answer": "Multiply the choices: 5×2×3×5×2=300 combinations."
+    },
+    {
+      "number": 40,
+      "question": "A grid has 4 learning rates, 3 tree depths, and 2 feature sets, with 10-fold cross-validation. How many model fits are needed, including one final fit?",
+      "answer": "Combinations=4×3×2=24. Cross-validation fits=24×10=240. Add one final model fit: 241 total fits."
+    },
+    {
+      "number": 41,
+      "question": "Why should related hyperparameters be optimized together?",
+      "answer": "Hyperparameters can interact. For example, the best regularization strength may depend on whether L1 or L2 regularization is used. Optimizing one setting independently may miss the best combination."
+    },
+    {
+      "number": 42,
+      "question": "What questions should diagnosis and understanding answer?",
+      "answer": "Why the model makes its predictions, what kinds of errors it makes, and what changes could improve its performance."
+    },
+    {
+      "number": 43,
+      "question": "How can examining learned parameters help diagnose a model?",
+      "answer": "Inspect a decision tree or weight vector. Unexpected feature associations may reveal that the model is learning an unintended pattern. However, feature interactions mean an unintuitive parameter is not automatically wrong."
+    },
+    {
+      "number": 44,
+      "question": "Why should we inspect misclassified examples?",
+      "answer": "Individual errors may reveal ambiguous examples, poor labels, missing features, or systematic cases the model struggles with. Looking at actual examples helps explain the source of errors."
+    },
+    {
+      "number": 45,
+      "question": "How can predicted probabilities help error analysis?",
+      "answer": "A mistake where the true class was the second most probable is less severe than one where it ranked tenth. Probabilities reveal how close or confident the model was."
+    },
+    {
+      "number": 46,
+      "question": "How can error analysis guide feature engineering and feature selection?",
+      "answer": "If two classes are often confused, create a feature that distinguishes them. If a feature encourages a meaningless association, consider removing it or changing the representation."
+    },
+    {
+      "number": 47,
+      "question": "A model has 85% accuracy. Why inspect its confusion matrix before changing algorithms?",
+      "answer": "The matrix shows where the 15% of errors occur. If errors concentrate between two classes, a targeted feature may help more than switching algorithms. If errors are spread out, the task or labels may be inherently difficult."
+    },
+    {
+      "number": 48,
+      "question": "Summarize the full evaluation workflow.",
+      "answer": "Separate training, validation, and test data. Use cross-validation for reliable estimates and tuning. Select metrics that reflect class balance and error costs. Evaluate the final model once on the test set, inspect the confusion matrix and misclassified examples, then use diagnosis to guide improvements."
+    },
+    {
+      "number": 49,
+      "question": "What is the difference between a confusion matrix and a classification report?",
+      "answer": "A confusion matrix gives the counts for each true-label/predicted-label pair. A classification report summarizes per-class precision, recall, F1, and support, often with macro and weighted averages."
+    },
+    {
+      "number": 50,
+      "question": "Why can suspiciously high test performance indicate data leakage?",
+      "answer": "The test set may accidentally contain training information, duplicated or related observations, or features that reveal the target. This makes the evaluation unlike real deployment and inflates the apparent performance."
+    }
+  ]
+}

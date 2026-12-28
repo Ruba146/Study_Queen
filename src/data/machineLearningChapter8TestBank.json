@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "What is the main goal of a probabilistic classifier?",
+      "answer": "B",
+      "explanation": "It estimates P(Y|X) and selects the class with the highest posterior probability.",
+      "options": {
+        "A": "To output only a fixed rule",
+        "B": "To estimate class probabilities and choose the most probable class",
+        "C": "To remove all uncertainty from data",
+        "D": "To predict only continuous values"
+      }
+    },
+    {
+      "number": 2,
+      "question": "In the expression y* = argmax_y P(y|x), what does argmax mean?",
+      "answer": "B",
+      "explanation": "argmax returns the value of y that maximizes the posterior probability.",
+      "options": {
+        "A": "Add all class probabilities",
+        "B": "Choose the class with the largest probability",
+        "C": "Choose the smallest class label",
+        "D": "Calculate the average probability"
+      }
+    },
+    {
+      "number": 3,
+      "question": "What is joint probability P(A,B)?",
+      "answer": "B",
+      "explanation": "Joint probability describes the occurrence of both events together.",
+      "options": {
+        "A": "Probability of A given B",
+        "B": "Probability that A and B occur together",
+        "C": "Probability of A or B only",
+        "D": "The prior probability of A"
+      }
+    },
+    {
+      "number": 4,
+      "question": "What does conditional probability P(A|B) represent?",
+      "answer": "A",
+      "explanation": "The condition after the vertical bar is the information assumed to be known.",
+      "options": {
+        "A": "Probability of A given that B has occurred",
+        "B": "Probability of B given A",
+        "C": "Probability that A and B are impossible",
+        "D": "The sum of P(A) and P(B)"
+      }
+    },
+    {
+      "number": 5,
+      "question": "Which expression is the product rule for joint probability?",
+      "answer": "B",
+      "explanation": "The joint probability equals the conditional probability multiplied by the probability of the condition.",
+      "options": {
+        "A": "P(A,B)=P(A)+P(B)",
+        "B": "P(A,B)=P(A|B)P(B)",
+        "C": "P(A,B)=P(A)/P(B)",
+        "D": "P(A,B)=P(A|B)-P(B)"
+      }
+    },
+    {
+      "number": 6,
+      "question": "Which formula is Bayes’ rule?",
+      "answer": "A",
+      "explanation": "Bayes’ rule combines likelihood, prior, and evidence.",
+      "options": {
+        "A": "P(Y|X)=P(X|Y)P(Y)/P(X)",
+        "B": "P(Y|X)=P(Y)+P(X)",
+        "C": "P(Y|X)=P(X)/P(Y)",
+        "D": "P(Y|X)=P(X|Y)/P(Y|X)"
+      }
+    },
+    {
+      "number": 7,
+      "question": "In Bayes’ rule, P(Y) is called the:",
+      "answer": "C",
+      "explanation": "The prior is the probability of the class before observing the current instance.",
+      "options": {
+        "A": "Evidence",
+        "B": "Likelihood",
+        "C": "Prior probability",
+        "D": "Posterior probability"
+      }
+    },
+    {
+      "number": 8,
+      "question": "In Bayes’ rule, P(Y|X) is called the:",
+      "answer": "A",
+      "explanation": "The posterior is the updated class probability after observing X.",
+      "options": {
+        "A": "Posterior probability",
+        "B": "Prior probability",
+        "C": "Evidence",
+        "D": "Feature value"
+      }
+    },
+    {
+      "number": 9,
+      "question": "What does P(X|Y) represent?",
+      "answer": "B",
+      "explanation": "Likelihood measures how compatible the observed features are with a class.",
+      "options": {
+        "A": "The prior of Y",
+        "B": "The likelihood of observing X when class Y is true",
+        "C": "The posterior of X",
+        "D": "The probability of Y being absent"
+      }
+    },
+    {
+      "number": 10,
+      "question": "What does P(X) represent in Bayes’ rule?",
+      "answer": "B",
+      "explanation": "P(X) is the evidence and is common to all candidate classes for the same instance.",
+      "options": {
+        "A": "The class prior",
+        "B": "The evidence or probability of observing X",
+        "C": "The likelihood for one class only",
+        "D": "The number of features"
+      }
+    },
+    {
+      "number": 11,
+      "question": "Why can P(X) be omitted when comparing classes in Naïve Bayes?",
+      "answer": "B",
+      "explanation": "Since P(X) does not vary with Y, it does not change which class has the largest score.",
+      "options": {
+        "A": "It is always zero",
+        "B": "It is the same for every candidate class for the same X",
+        "C": "It is equal to P(Y)",
+        "D": "It is not a probability"
+      }
+    },
+    {
+      "number": 12,
+      "question": "What is the prior probability commonly estimated from?",
+      "answer": "A",
+      "explanation": "Class frequency in the training data provides an estimate of P(Y).",
+      "options": {
+        "A": "The percentage of training instances in each class",
+        "B": "The number of features only",
+        "C": "The test-set accuracy",
+        "D": "The largest feature value"
+      }
+    },
+    {
+      "number": 13,
+      "question": "What is the central 'naïve' assumption of Naïve Bayes?",
+      "answer": "B",
+      "explanation": "Given the class label, the model assumes feature values are conditionally independent.",
+      "options": {
+        "A": "All classes are equally likely",
+        "B": "Features are conditionally independent given the class",
+        "C": "Features must be continuous",
+        "D": "Every feature has the same value"
+      }
+    },
+    {
+      "number": 14,
+      "question": "Under the Naïve Bayes assumption, how is P(X|Y) factorized?",
+      "answer": "B",
+      "explanation": "The joint likelihood is approximated by multiplying individual feature likelihoods.",
+      "options": {
+        "A": "P(X|Y)=ΣᵢP(xᵢ|Y)",
+        "B": "P(X|Y)=∏ᵢP(xᵢ|Y)",
+        "C": "P(X|Y)=P(Y)",
+        "D": "P(X|Y)=1−P(Y)"
+      }
+    },
+    {
+      "number": 15,
+      "question": "Which quantities are estimated during Naïve Bayes training?",
+      "answer": "B",
+      "explanation": "Training estimates class priors and feature-likelihood model parameters.",
+      "options": {
+        "A": "Only P(X)",
+        "B": "P(Y) and the parameters of P(xᵢ|Y)",
+        "C": "Only the final accuracy",
+        "D": "Only the class names"
+      }
+    },
+    {
+      "number": 16,
+      "question": "What is the prediction rule used by Naïve Bayes?",
+      "answer": "B",
+      "explanation": "The evidence P(X) can be omitted for class comparison.",
+      "options": {
+        "A": "Choose Y maximizing P(Y) only",
+        "B": "Choose Y maximizing P(X|Y)P(Y)",
+        "C": "Choose Y minimizing P(X)",
+        "D": "Choose Y with the fewest examples"
+      }
+    },
+    {
+      "number": 17,
+      "question": "In the lecture’s animal example, what prior is assigned to cats?",
+      "answer": "C",
+      "explanation": "Dogs are stated to be 99 times more common, so the cat prior is 0.01.",
+      "options": {
+        "A": "0.99",
+        "B": "0.50",
+        "C": "0.01",
+        "D": "0.027"
+      }
+    },
+    {
+      "number": 18,
+      "question": "In the lecture’s animal example, what is P(weight=14|cat)?",
+      "answer": "B",
+      "explanation": "The slide gives the likelihood 0.027 for a 14-pound animal given that it is a cat.",
+      "options": {
+        "A": "0.004",
+        "B": "0.027",
+        "C": "0.99",
+        "D": "0.01"
+      }
+    },
+    {
+      "number": 19,
+      "question": "What is the unnormalized cat score in the lecture example?",
+      "answer": "A",
+      "explanation": "Multiply the cat likelihood by the cat prior.",
+      "options": {
+        "A": "0.027×0.01 = 0.00027",
+        "B": "0.004×0.99 = 0.00396",
+        "C": "0.027+0.01 = 0.037",
+        "D": "0.99×0.01 = 0.0099"
+      }
+    },
+    {
+      "number": 20,
+      "question": "What is the unnormalized dog score in the lecture example?",
+      "answer": "B",
+      "explanation": "Multiply the dog likelihood 0.004 by the dog prior 0.99.",
+      "options": {
+        "A": "0.027×0.01 = 0.00027",
+        "B": "0.004×0.99 = 0.00396",
+        "C": "0.004+0.99 = 0.994",
+        "D": "0.99×0.027 = 0.02673"
+      }
+    },
+    {
+      "number": 21,
+      "question": "What class is selected in the lecture’s 14-pound animal example?",
+      "answer": "B",
+      "explanation": "The dog score 0.00396 is greater than the cat score 0.00027.",
+      "options": {
+        "A": "Cat",
+        "B": "Dog",
+        "C": "Both equally",
+        "D": "Cannot be determined"
+      }
+    },
+    {
+      "number": 22,
+      "question": "Which statement about P(X) is correct for comparing classes?",
+      "answer": "B",
+      "explanation": "For a fixed observed instance, the evidence is common to each class comparison.",
+      "options": {
+        "A": "It changes for every candidate Y",
+        "B": "It is constant across candidate classes for fixed X",
+        "C": "It is the same as the prior",
+        "D": "It is always one"
+      }
+    },
+    {
+      "number": 23,
+      "question": "Which is a stated advantage of Naïve Bayes?",
+      "answer": "B",
+      "explanation": "The lecture lists easy, fast training and fast inference as advantages.",
+      "options": {
+        "A": "It always models feature interactions",
+        "B": "It is easy and fast to train",
+        "C": "It requires huge training datasets",
+        "D": "It always gives perfectly calibrated confidence"
+      }
+    },
+    {
+      "number": 24,
+      "question": "Which is a stated limitation of Naïve Bayes?",
+      "answer": "B",
+      "explanation": "The conditional-independence assumption means interactions are not explicitly modeled.",
+      "options": {
+        "A": "It cannot classify",
+        "B": "It does not account for feature interactions",
+        "C": "It cannot use discrete features",
+        "D": "It cannot estimate class priors"
+      }
+    },
+    {
+      "number": 25,
+      "question": "According to the lecture, Naïve Bayes can be used with:",
+      "answer": "C",
+      "explanation": "The lecture explicitly states that all three feature types can be supported.",
+      "options": {
+        "A": "Only binary features",
+        "B": "Only continuous features",
+        "C": "Continuous, discrete, or mixed features",
+        "D": "Only image pixels"
+      }
+    },
+    {
+      "number": 26,
+      "question": "Which probability model is mentioned as suitable for some continuous variables?",
+      "answer": "A",
+      "explanation": "The lecture mentions Gaussian modeling and kernel density estimation.",
+      "options": {
+        "A": "Gaussian distribution",
+        "B": "Uniform labels only",
+        "C": "A decision tree",
+        "D": "A confusion matrix"
+      }
+    },
+    {
+      "number": 27,
+      "question": "Which situation is a reasonable use case for Naïve Bayes?",
+      "answer": "A",
+      "explanation": "The lecture recommends it for limited data, weak feature dependence, and fast implementation.",
+      "options": {
+        "A": "Very limited training data and features not highly interdependent",
+        "B": "Features are strongly dependent and a detailed interaction model is essential",
+        "C": "No class labels are available",
+        "D": "The task requires a clustering hierarchy"
+      }
+    },
+    {
+      "number": 28,
+      "question": "What may happen when dependent features are treated as independent?",
+      "answer": "A",
+      "explanation": "The lecture warns that dependent variables can have their influence overcounted, harming confidence estimates.",
+      "options": {
+        "A": "Their influence may be overcounted",
+        "B": "All priors become zero",
+        "C": "The model becomes a regression tree",
+        "D": "The evidence becomes a class label"
+      }
+    },
+    {
+      "number": 29,
+      "question": "Which example of Naïve Bayes application appears in the lecture?",
+      "answer": "A",
+      "explanation": "The lecture describes choosing the digit label using likelihoods for pixel intensities.",
+      "options": {
+        "A": "Digit classification using pixel intensities",
+        "B": "Sorting a list alphabetically",
+        "C": "Finding shortest paths in a graph",
+        "D": "Rendering a 3D scene"
+      }
+    },
+    {
+      "number": 30,
+      "question": "For temperature prediction, what type of model is mentioned for y−xᵢ?",
+      "answer": "A",
+      "explanation": "The slide says each feature predicts y with an offset and variance, where y−xᵢ is univariate Gaussian.",
+      "options": {
+        "A": "Univariate Gaussian",
+        "B": "Decision stump",
+        "C": "Bernoulli class label only",
+        "D": "Uniform categorical distribution"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "A probabilistic classifier can represent uncertainty by estimating class probabilities.",
+      "answer": true,
+      "explanation": "It estimates probabilities rather than returning only an unexplained label."
+    },
+    {
+      "number": 2,
+      "question": "The prior probability P(Y) is calculated after observing the current instance X.",
+      "answer": false,
+      "explanation": "P(Y) is the class probability before observing the current instance."
+    },
+    {
+      "number": 3,
+      "question": "The posterior probability is P(Y|X).",
+      "answer": true,
+      "explanation": "It is the probability of the class given the observed features."
+    },
+    {
+      "number": 4,
+      "question": "The likelihood P(X|Y) describes the probability of observing X under class Y.",
+      "answer": true,
+      "explanation": "This is the definition of likelihood in Bayes’ rule."
+    },
+    {
+      "number": 5,
+      "question": "P(X) is the probability of observing the data X.",
+      "answer": true,
+      "explanation": "It is also called the evidence."
+    },
+    {
+      "number": 6,
+      "question": "For a fixed X, P(X) changes for each candidate class Y.",
+      "answer": false,
+      "explanation": "P(X) is common to all candidate classes for the same observed X."
+    },
+    {
+      "number": 7,
+      "question": "Naïve Bayes assumes conditional independence of features given the class label.",
+      "answer": true,
+      "explanation": "This is the key assumption of the algorithm."
+    },
+    {
+      "number": 8,
+      "question": "Naïve Bayes assumes that all features are independent without conditioning on the class.",
+      "answer": false,
+      "explanation": "The assumption is conditional independence given Y."
+    },
+    {
+      "number": 9,
+      "question": "Naïve Bayes training estimates P(Y) from the data.",
+      "answer": true,
+      "explanation": "The class prior is estimated from class frequencies."
+    },
+    {
+      "number": 10,
+      "question": "Naïve Bayes training estimates feature-likelihood parameters P(xᵢ|Y).",
+      "answer": true,
+      "explanation": "The feature probability models are estimated for each feature and class."
+    },
+    {
+      "number": 11,
+      "question": "Naïve Bayes prediction selects the class that maximizes P(X|Y)P(Y).",
+      "answer": true,
+      "explanation": "The common evidence P(X) can be omitted for comparison."
+    },
+    {
+      "number": 12,
+      "question": "In the lecture example, cats have prior probability 0.99.",
+      "answer": false,
+      "explanation": "Dogs are 99 times more common, so the cat prior is 0.01."
+    },
+    {
+      "number": 13,
+      "question": "In the lecture example, the dog score is 0.00396.",
+      "answer": true,
+      "explanation": "0.004 multiplied by 0.99 equals 0.00396."
+    },
+    {
+      "number": 14,
+      "question": "In the lecture example, the animal is classified as a cat.",
+      "answer": false,
+      "explanation": "The dog score is greater than the cat score."
+    },
+    {
+      "number": 15,
+      "question": "Naïve Bayes can work with continuous, discrete, or mixed features.",
+      "answer": true,
+      "explanation": "The lecture explicitly lists these feature types."
+    },
+    {
+      "number": 16,
+      "question": "Naïve Bayes explicitly models all feature interactions.",
+      "answer": false,
+      "explanation": "The lecture lists lack of feature-interaction modeling as a limitation."
+    },
+    {
+      "number": 17,
+      "question": "Naïve Bayes is described as fast at inference.",
+      "answer": true,
+      "explanation": "Fast inference is one of the stated advantages."
+    },
+    {
+      "number": 18,
+      "question": "Naïve Bayes always provides a good confidence estimate when features are dependent.",
+      "answer": false,
+      "explanation": "Dependent features may be overcounted, producing poor confidence estimates."
+    },
+    {
+      "number": 19,
+      "question": "The lecture mentions digit classification as an application.",
+      "answer": true,
+      "explanation": "Pixel-intensity likelihoods can be combined to choose a digit label."
+    },
+    {
+      "number": 20,
+      "question": "The lecture recommends Naïve Bayes when features are not highly interdependent and fast training is desired.",
+      "answer": true,
+      "explanation": "These are listed among the conditions in which it can be useful."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Define a probabilistic model in classification.",
+      "answer": "A probabilistic classifier estimates P(Y|X), the probability of each class given the observed features. It predicts the class with the highest posterior probability."
+    },
+    {
+      "number": 2,
+      "question": "Explain the meaning of y* = argmax_y P(y|x).",
+      "answer": "For the observed instance x, calculate or compare the posterior probability for each possible class y. Choose the class whose posterior probability is largest."
+    },
+    {
+      "number": 3,
+      "question": "Define joint probability.",
+      "answer": "Joint probability P(A,B) is the probability that events A and B occur together."
+    },
+    {
+      "number": 4,
+      "question": "Define conditional probability.",
+      "answer": "Conditional probability P(A|B) is the probability that A occurs when B is known to have occurred."
+    },
+    {
+      "number": 5,
+      "question": "State the product rule for joint probability.",
+      "answer": "P(A,B)=P(A|B)P(B). It expresses the joint probability using a conditional probability and the probability of the condition."
+    },
+    {
+      "number": 6,
+      "question": "State Bayes’ rule.",
+      "answer": "P(Y|X)=P(X|Y)P(Y)/P(X), assuming P(X)>0."
+    },
+    {
+      "number": 7,
+      "question": "Explain prior probability.",
+      "answer": "P(Y) is the prior probability of class Y. It represents how likely the class is before observing the current instance and is commonly estimated from the proportion of training examples in that class."
+    },
+    {
+      "number": 8,
+      "question": "Explain likelihood.",
+      "answer": "P(X|Y) is the likelihood: the probability of observing the features X when the class is Y."
+    },
+    {
+      "number": 9,
+      "question": "Explain posterior probability.",
+      "answer": "P(Y|X) is the posterior probability: the probability of class Y after observing features X."
+    },
+    {
+      "number": 10,
+      "question": "Explain evidence in Bayes’ rule.",
+      "answer": "P(X) is the evidence, or the probability of observing the data X. It normalizes the class scores to probabilities."
+    },
+    {
+      "number": 11,
+      "question": "Why does P(X) not affect the winning class in Naïve Bayes prediction?",
+      "answer": "For one fixed instance X, P(X) is the same for every candidate class Y. Dividing all class scores by the same positive number does not change their order, so it can be omitted when choosing the maximum."
+    },
+    {
+      "number": 12,
+      "question": "What is the naïve assumption?",
+      "answer": "Naïve Bayes assumes that features are conditionally independent given the class label. This means the joint likelihood can be represented as the product of individual feature likelihoods."
+    },
+    {
+      "number": 13,
+      "question": "Write the Naïve Bayes factorization for features x₁,…,x . ₙ",
+      "answer": "P(X|Y)≈∏ᵢP(xᵢ|Y). The approximation follows from conditional independence given Y."
+    },
+    {
+      "number": 14,
+      "question": "Describe the training stage of Naïve Bayes.",
+      "answer": "Estimate the class prior P(Y) from the training labels. For every class and feature, estimate the parameters of the feature probability model P(xᵢ|Y)."
+    },
+    {
+      "number": 15,
+      "question": "Describe the prediction stage of Naïve Bayes.",
+      "answer": "For a new instance, calculate P(Y) multiplied by the feature likelihoods for each class. Choose the class with the largest product."
+    },
+    {
+      "number": 16,
+      "question": "Why is the class prior important?",
+      "answer": "The prior represents how common each class is before considering the current features. A common class may receive a larger prior score, as in the lecture’s dog-versus-cat example."
+    },
+    {
+      "number": 17,
+      "question": "Explain the animal example setup from the lecture.",
+      "answer": "The task is to classify an animal weighing 14 pounds. Dogs are 99 times more common than cats. The cat prior is 0.01 and the dog prior is 0.99. The likelihoods are 0.027 for cat and 0.004 for dog."
+    },
+    {
+      "number": 18,
+      "question": "Calculate the unnormalized cat score in the lecture example.",
+      "answer": "Cat score = P(weight=14|cat)P(cat)=0.027×0.01=0.00027."
+    },
+    {
+      "number": 19,
+      "question": "Calculate the unnormalized dog score in the lecture example.",
+      "answer": "Dog score = P(weight=14|dog)P(dog)=0.004×0.99=0.00396."
+    },
+    {
+      "number": 20,
+      "question": "Give the conclusion of the animal example and justify it.",
+      "answer": "Predict dog because 0.00396 is greater than 0.00027. The dog’s much larger prior outweighs its smaller likelihood in this example."
+    },
+    {
+      "number": 21,
+      "question": "A class has 40 examples out of 200 training examples. Estimate its prior.",
+      "answer": "P(Y)=40/200=0.20. The class prior is 20%."
+    },
+    {
+      "number": 22,
+      "question": "A feature has likelihood 0.6 for class A and the prior of A is 0.3. Find the unnormalized score.",
+      "answer": "Score(A)=0.6×0.3=0.18. This is an unnormalized score because the evidence P(X) has not been used."
+    },
+    {
+      "number": 23,
+      "question": "Two classes have scores 0.12 and 0.08. Which class is predicted?",
+      "answer": "Predict the first class, because 0.12 is the larger score. The common evidence denominator would not change this comparison."
+    },
+    {
+      "number": 24,
+      "question": "For two features, P(x₁|Y)=0.5 and P(x₂|Y)=0.4. Under the naïve assumption, calculate the joint likelihood approximation.",
+      "answer": "P(X|Y)≈0.5×0.4=0.20."
+    },
+    {
+      "number": 25,
+      "question": "For three features with likelihoods 0.2, 0.5, and 0.1 and prior 0.4, calculate the class score.",
+      "answer": "Score=0.2×0.5×0.1×0.4=0.004."
+    },
+    {
+      "number": 26,
+      "question": "A class has prior 0.7. Two feature likelihoods are 0.3 and 0.2. Calculate its Naïve Bayes score.",
+      "answer": "Score=0.7×0.3×0.2=0.042."
+    },
+    {
+      "number": 27,
+      "question": "Why is the assumption called naïve?",
+      "answer": "It makes a simplifying assumption that features are conditionally independent given the class. Real-world features may be related, so the assumption can be unrealistic."
+    },
+    {
+      "number": 28,
+      "question": "What happens if two features are strongly dependent?",
+      "answer": "Naïve Bayes may count similar evidence more than once because it multiplies the feature likelihoods as if they were conditionally independent. This can produce overconfident or poorly calibrated probabilities."
+    },
+    {
+      "number": 29,
+      "question": "Does Naïve Bayes account for feature interactions? Explain.",
+      "answer": "No. The lecture lists this as a limitation. The model uses individual feature likelihoods and does not explicitly represent interactions among features."
+    },
+    {
+      "number": 30,
+      "question": "List the main advantages of Naïve Bayes.",
+      "answer": "It is easy and fast to train, fast at inference, and can handle continuous, discrete, or mixed features when suitable probability models are selected."
+    },
+    {
+      "number": 31,
+      "question": "List the main limitations of Naïve Bayes.",
+      "answer": "It does not explicitly account for feature interactions, and dependent features can be overcounted, resulting in poor confidence estimates."
+    },
+    {
+      "number": 32,
+      "question": "When does the lecture suggest using Naïve Bayes?",
+      "answer": "When training data is limited, features are not highly interdependent, and a fast method to code, train, and test is desired."
+    },
+    {
+      "number": 33,
+      "question": "When might another model be preferable according to the lecture?",
+      "answer": "If sufficient data is available, logistic regression or linear regression will usually work better according to the lecture because they are more flexible and make fewer assumptions."
+    },
+    {
+      "number": 34,
+      "question": "How can Naïve Bayes handle discrete features?",
+      "answer": "Estimate the probability of each feature value for each class from the training data, then multiply the relevant conditional probabilities with the class prior."
+    },
+    {
+      "number": 35,
+      "question": "How can Naïve Bayes handle continuous features?",
+      "answer": "Choose a probability density model for each feature conditioned on the class. The lecture mentions Gaussian distributions and kernel density estimation as suitable choices."
+    },
+    {
+      "number": 36,
+      "question": "What is the role of a Gaussian model in the lecture?",
+      "answer": "For continuous variables, a Gaussian can model the feature distribution within a class. The lecture’s temperature example describes y−xᵢ as a univariate Gaussian with an offset and variance."
+    },
+    {
+      "number": 37,
+      "question": "Explain the digit-classification example.",
+      "answer": "For each candidate digit label, combine the likelihoods of the observed pixel intensities. Choose the label with the largest product of likelihoods, together with its prior."
+    },
+    {
+      "number": 38,
+      "question": "Explain the temperature-prediction example.",
+      "answer": "Each feature provides a prediction of y with an offset and variance. The difference y−xᵢ is modeled using a univariate Gaussian, and the feature probability models contribute to the probabilistic prediction."
+    },
+    {
+      "number": 39,
+      "question": "Why can Naïve Bayes be useful with limited training data?",
+      "answer": "Its simple probability parameters are relatively easy to estimate, and the lecture notes less risk of overfitting when data is limited."
+    },
+    {
+      "number": 40,
+      "question": "What is meant by 'overcounting' dependent variables?",
+      "answer": "When correlated features are multiplied as if independent, the same underlying evidence may be counted multiple times, making the model’s confidence appear stronger than it should."
+    },
+    {
+      "number": 41,
+      "question": "Differentiate prior and posterior.",
+      "answer": "Prior P(Y) is the class probability before observing X. Posterior P(Y|X) is the updated class probability after observing X."
+    },
+    {
+      "number": 42,
+      "question": "Differentiate likelihood and posterior.",
+      "answer": "Likelihood P(X|Y) asks how probable the observed features are under a specified class. Posterior P(Y|X) asks how probable the class is after seeing the features."
+    },
+    {
+      "number": 43,
+      "question": "Differentiate joint and conditional probability.",
+      "answer": "Joint probability is the probability of two or more events occurring together. Conditional probability is the probability of one event under the condition that another event is known to have occurred."
+    },
+    {
+      "number": 44,
+      "question": "A dataset contains 90 dogs and 10 cats. Find both priors.",
+      "answer": "P(dog)=90/100=0.9 and P(cat)=10/100=0.1."
+    },
+    {
+      "number": 45,
+      "question": "Using the priors above, suppose P(X|dog)=0.02 and P(X|cat)=0.15. Calculate both scores and classify.",
+      "answer": "Dog score=0.02×0.9=0.018. Cat score=0.15×0.1=0.015. Predict dog because 0.018 is larger."
+    },
+    {
+      "number": 46,
+      "question": "A feature likelihood is 0.25 for class A and 0.5 for class B. Their priors are 0.6 and 0.4. Which class wins?",
+      "answer": "A score=0.25×0.6=0.15. B score=0.5×0.4=0.20. Predict B."
+    },
+    {
+      "number": 47,
+      "question": "Why do we estimate P(xᵢ|Y) for every feature and class?",
+      "answer": "The prediction score depends on how likely each observed feature is under each candidate class. These conditional feature models are the likelihood components of Naïve Bayes."
+    },
+    {
+      "number": 48,
+      "question": "What is meant by model design in the lecture’s summary?",
+      "answer": "It refers to choosing the probability function used to model feature values, such as a discrete probability model, a Gaussian model, or kernel density estimation."
+    },
+    {
+      "number": 49,
+      "question": "Summarize the complete Naïve Bayes workflow in order.",
+      "answer": "(1) Estimate class priors P(Y). (2) Estimate each feature model P(xᵢ|Y). (3) For a new X, multiply the prior by the feature likelihoods for each class. (4) Choose the class with the largest score."
+    },
+    {
+      "number": 50,
+      "question": "State the most important ideas to remember from Chapter 8.",
+      "answer": "Probabilistic classification chooses the class with the largest posterior. Bayes’ rule combines likelihood, prior, and evidence. Naïve Bayes estimates priors and feature likelihoods and assumes conditional independence of features given the label."
+    }
+  ]
+}

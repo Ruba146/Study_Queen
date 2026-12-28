@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "What is the main goal of unsupervised learning?",
+      "answer": "B",
+      "explanation": "Unsupervised learning receives data without target labels and seeks patterns or structure.",
+      "options": {
+        "A": "Learn from input-output label pairs",
+        "B": "Discover hidden structure in unlabeled data",
+        "C": "Predict a known target using labels",
+        "D": "Calculate only classification accuracy"
+      }
+    },
+    {
+      "number": 2,
+      "question": "Which statement describes supervised learning?",
+      "answer": "A",
+      "explanation": "Supervised learning uses labeled pairs (x_n,y_n) to learn a mapping.",
+      "options": {
+        "A": "Training examples include inputs and target outputs",
+        "B": "There are no labels",
+        "C": "The algorithm only groups similar objects",
+        "D": "The algorithm always uses Gaussian mixtures"
+      }
+    },
+    {
+      "number": 3,
+      "question": "What is clustering?",
+      "answer": "B",
+      "explanation": "Clustering separates data into coherent groups based on similarity.",
+      "options": {
+        "A": "Predicting a numerical target",
+        "B": "Grouping objects so members of a cluster are more similar to each other",
+        "C": "Reducing every feature to zero",
+        "D": "Sorting data alphabetically"
+      }
+    },
+    {
+      "number": 4,
+      "question": "In K-means, what must be selected manually before running the algorithm?",
+      "answer": "A",
+      "explanation": "K-means requires the user to choose K.",
+      "options": {
+        "A": "The number of clusters K",
+        "B": "The final cluster labels",
+        "C": "The exact mean of every cluster",
+        "D": "The number of outliers"
+      }
+    },
+    {
+      "number": 5,
+      "question": "What is the first step in the K-means procedure described in the tutorial?",
+      "answer": "B",
+      "explanation": "K-means starts by choosing K and initializing cluster assignments.",
+      "options": {
+        "A": "Compute the final error",
+        "B": "Choose K and randomly assign points to clusters",
+        "C": "Calculate the medoid",
+        "D": "Merge the two closest clusters"
+      }
+    },
+    {
+      "number": 6,
+      "question": "After computing the means in K-means, what happens next?",
+      "answer": "A",
+      "explanation": "The assignment step moves each point to the cluster with the closest current mean.",
+      "options": {
+        "A": "Every point is assigned to the nearest mean",
+        "B": "All points are deleted",
+        "C": "The clusters are merged into one",
+        "D": "The algorithm calculates Gaussian covariance"
+      }
+    },
+    {
+      "number": 7,
+      "question": "When does K-means stop?",
+      "answer": "B",
+      "explanation": "If assignments do not change, the means will also remain unchanged and the algorithm terminates.",
+      "options": {
+        "A": "After exactly one iteration",
+        "B": "When no point changes its cluster",
+        "C": "When every mean equals zero",
+        "D": "When K becomes one"
+      }
+    },
+    {
+      "number": 8,
+      "question": "How is the mean of a two-dimensional cluster calculated?",
+      "answer": "B",
+      "explanation": "The centroid is the coordinate-wise average of all points in the cluster.",
+      "options": {
+        "A": "Choose the point with the smallest distance sum",
+        "B": "Average x-coordinates and y-coordinates separately",
+        "C": "Choose the largest coordinate",
+        "D": "Average only the x-coordinates"
+      }
+    },
+    {
+      "number": 9,
+      "question": "What does the K-means error E measure in the lecture?",
+      "answer": "B",
+      "explanation": "E is the within-cluster sum of squared Euclidean distances to the assigned cluster means.",
+      "options": {
+        "A": "Sum of distances between different cluster means",
+        "B": "Sum of squared distances from each point to its own cluster mean",
+        "C": "Number of clusters multiplied by number of points",
+        "D": "Number of incorrect labels"
+      }
+    },
+    {
+      "number": 10,
+      "question": "Which K-means result is considered better, all else equal?",
+      "answer": "B",
+      "explanation": "A smaller within-cluster squared-error value indicates points are closer to their own means.",
+      "options": {
+        "A": "The one with larger E",
+        "B": "The one with smaller E",
+        "C": "The one with more iterations",
+        "D": "The one with more random initial assignments"
+      }
+    },
+    {
+      "number": 11,
+      "question": "Why can two K-means runs on the same data and same K produce different results?",
+      "answer": "A",
+      "explanation": "Different starting assignments can lead to different local optima.",
+      "options": {
+        "A": "K-means uses random initialization and may reach different local optima",
+        "B": "The data labels change automatically",
+        "C": "The Euclidean distance changes each run",
+        "D": "The number of dimensions is always random"
+      }
+    },
+    {
+      "number": 12,
+      "question": "What is the recommended way to reduce the risk of keeping a poor K-means initialization?",
+      "answer": "A",
+      "explanation": "Multiple random starts help find a lower-error clustering.",
+      "options": {
+        "A": "Run it multiple times and keep the run with the smallest E",
+        "B": "Always keep the first run",
+        "C": "Increase the number of labels",
+        "D": "Remove the means"
+      }
+    },
+    {
+      "number": 13,
+      "question": "What is a medoid?",
+      "answer": "B",
+      "explanation": "The medoid is a member of the set minimizing the sum of distances to all other members.",
+      "options": {
+        "A": "The arithmetic mean of all objects",
+        "B": "An actual object in the set with the smallest total distance to the other objects",
+        "C": "The farthest point from the cluster",
+        "D": "A random point outside the dataset"
+      }
+    },
+    {
+      "number": 14,
+      "question": "What is a key difference between K-means and K-medoid?",
+      "answer": "A",
+      "explanation": "K-medoid replaces the cluster mean with a medoid selected from the objects.",
+      "options": {
+        "A": "K-means uses a mean; K-medoid uses an actual object as center",
+        "B": "K-means uses labels; K-medoid does not",
+        "C": "K-medoid requires Gaussian distributions",
+        "D": "K-means cannot use numerical data"
+      }
+    },
+    {
+      "number": 15,
+      "question": "Why is K-medoid more robust to outliers than K-means?",
+      "answer": "B",
+      "explanation": "An extreme value can pull the arithmetic mean strongly, while the medoid often remains near the central observations.",
+      "options": {
+        "A": "The medoid is always the largest value",
+        "B": "The medoid must be one of the actual objects and is less shifted by an extreme value",
+        "C": "K-medoid ignores distances",
+        "D": "K-medoid removes outliers automatically"
+      }
+    },
+    {
+      "number": 16,
+      "question": "Which data type can K-medoid handle when a suitable distance is defined?",
+      "answer": "B",
+      "explanation": "K-medoid needs pairwise distances, so it can work with strings or time series.",
+      "options": {
+        "A": "Only two-dimensional numeric vectors",
+        "B": "Strings using edit distance",
+        "C": "Only normally distributed values",
+        "D": "Only data with class labels"
+      }
+    },
+    {
+      "number": 17,
+      "question": "What does EM use to model clusters in the lecture?",
+      "answer": "A",
+      "explanation": "Each Gaussian component represents a cluster.",
+      "options": {
+        "A": "A mixture of Gaussian distributions",
+        "B": "Only arithmetic means with hard assignments",
+        "C": "A decision tree",
+        "D": "A single linear boundary"
+      }
+    },
+    {
+      "number": 18,
+      "question": "Which parameters are estimated for each Gaussian component in EM?",
+      "answer": "A",
+      "explanation": "EM estimates each component's location, spread, and prior mixture weight.",
+      "options": {
+        "A": "Mean, covariance (or standard deviation), and mixture weight",
+        "B": "Only the number of features",
+        "C": "Only the class label",
+        "D": "Only the maximum distance"
+      }
+    },
+    {
+      "number": 19,
+      "question": "What happens in the E-step of EM?",
+      "answer": "B",
+      "explanation": "The E-step computes posterior membership responsibilities.",
+      "options": {
+        "A": "Update the means using hard assignments",
+        "B": "Compute membership probabilities for each point and Gaussian",
+        "C": "Merge the closest clusters",
+        "D": "Calculate only the global mean"
+      }
+    },
+    {
+      "number": 20,
+      "question": "What happens in the M-step of EM?",
+      "answer": "A",
+      "explanation": "The M-step updates means, variances/covariances, and mixture weights using soft memberships.",
+      "options": {
+        "A": "Update Gaussian parameters using the current membership probabilities",
+        "B": "Randomly reassign every point",
+        "C": "Choose a new number of classes",
+        "D": "Replace each Gaussian with a decision tree"
+      }
+    },
+    {
+      "number": 21,
+      "question": "How do memberships differ between K-means and EM?",
+      "answer": "B",
+      "explanation": "K-means assigns each point to exactly one cluster; EM gives membership weights across components.",
+      "options": {
+        "A": "Both always assign fractional membership",
+        "B": "K-means uses hard assignments; EM uses soft/partial assignments",
+        "C": "K-means uses soft assignments; EM uses hard assignments",
+        "D": "Neither assigns points to clusters"
+      }
+    },
+    {
+      "number": 22,
+      "question": "Can EM assign a point to a Gaussian whose mean is not the closest mean?",
+      "answer": "B",
+      "explanation": "EM considers the full Gaussian density and component weight, not just distance to the mean.",
+      "options": {
+        "A": "No, never",
+        "B": "Yes, because membership depends on weighted Gaussian likelihood, including spread and mixture weight",
+        "C": "Only when K=1",
+        "D": "Only if all means are equal"
+      }
+    },
+    {
+      "number": 23,
+      "question": "What quantity does the EM algorithm seek to increase during iterations?",
+      "answer": "A",
+      "explanation": "The EM updates do not decrease the data log likelihood, though they may reach a local solution.",
+      "options": {
+        "A": "Log likelihood",
+        "B": "Number of clusters",
+        "C": "Within-cluster distance only",
+        "D": "Number of outliers"
+      }
+    },
+    {
+      "number": 24,
+      "question": "What is agglomerative clustering?",
+      "answer": "B",
+      "explanation": "Agglomerative clustering begins with each object as its own cluster and merges clusters step by step.",
+      "options": {
+        "A": "A top-down method that repeatedly splits clusters",
+        "B": "A bottom-up method that repeatedly merges the closest clusters",
+        "C": "A method that requires labeled examples",
+        "D": "A method that always starts with one cluster"
+      }
+    },
+    {
+      "number": 25,
+      "question": "How many clusters are present at the top level of agglomerative clustering for N objects?",
+      "answer": "C",
+      "explanation": "Initially, every object is its own cluster.",
+      "options": {
+        "A": "1",
+        "B": "K",
+        "C": "N",
+        "D": "N−1"
+      }
+    },
+    {
+      "number": 26,
+      "question": "How many merges are required to combine N singleton clusters into one cluster?",
+      "answer": "B",
+      "explanation": "Each merge reduces the cluster count by exactly one.",
+      "options": {
+        "A": "N",
+        "B": "N−1",
+        "C": "N+1",
+        "D": "N²"
+      }
+    },
+    {
+      "number": 27,
+      "question": "What does d_min(X,Y) represent?",
+      "answer": "B",
+      "explanation": "Single linkage uses the minimum distance between any cross-cluster pair.",
+      "options": {
+        "A": "The largest pairwise distance between X and Y",
+        "B": "The smallest pairwise distance between an object in X and an object in Y",
+        "C": "The average distance within X",
+        "D": "The distance between the two means"
+      }
+    },
+    {
+      "number": 28,
+      "question": "What does d_max(X,Y) represent?",
+      "answer": "A",
+      "explanation": "Complete linkage uses the maximum cross-cluster pairwise distance.",
+      "options": {
+        "A": "The largest distance between any cross-cluster pair",
+        "B": "The smallest distance between any cross-cluster pair",
+        "C": "The average of the cluster means",
+        "D": "The distance from each point to its own centroid"
+      }
+    },
+    {
+      "number": 29,
+      "question": "What does d_mean(X,Y) represent?",
+      "answer": "C",
+      "explanation": "Average linkage computes the mean of all pairwise distances across the two clusters.",
+      "options": {
+        "A": "The minimum cross-cluster distance",
+        "B": "The maximum cross-cluster distance",
+        "C": "The average of all cross-cluster pairwise distances",
+        "D": "The distance between the first elements only"
+      }
+    },
+    {
+      "number": 30,
+      "question": "What is divisive clustering?",
+      "answer": "A",
+      "explanation": "Divisive clustering is the top-down counterpart to agglomerative clustering.",
+      "options": {
+        "A": "A hierarchical method that splits clusters into smaller clusters",
+        "B": "A method that always merges clusters",
+        "C": "A K-means initialization",
+        "D": "A Gaussian membership update"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "Unsupervised learning uses training examples that have no associated target values.",
+      "answer": true,
+      "explanation": "The examples are unlabeled; the algorithm searches for structure."
+    },
+    {
+      "number": 2,
+      "question": "The goal of unsupervised learning is usually regression or classification with known targets.",
+      "answer": false,
+      "explanation": "The lecture contrasts this with discovering hidden structure."
+    },
+    {
+      "number": 3,
+      "question": "Clustering aims to place similar objects in the same group.",
+      "answer": true,
+      "explanation": "Within-cluster similarity should be higher than similarity across clusters."
+    },
+    {
+      "number": 4,
+      "question": "K-means automatically discovers the best value of K.",
+      "answer": false,
+      "explanation": "The user chooses K before running standard K-means."
+    },
+    {
+      "number": 5,
+      "question": "K-means begins with an initial assignment of objects to clusters.",
+      "answer": true,
+      "explanation": "The lecture describes random initial assignments."
+    },
+    {
+      "number": 6,
+      "question": "K-means alternates between assigning points to means and recomputing means.",
+      "answer": true,
+      "explanation": "These are the two repeated steps."
+    },
+    {
+      "number": 7,
+      "question": "In K-means, a point is assigned to the farthest cluster mean.",
+      "answer": false,
+      "explanation": "It is assigned to the closest mean."
+    },
+    {
+      "number": 8,
+      "question": "K-means stops when no point changes its cluster assignment.",
+      "answer": true,
+      "explanation": "The assignments and resulting means are then stable."
+    },
+    {
+      "number": 9,
+      "question": "The K-means error E is the sum of squared distances to each point's own cluster mean.",
+      "answer": true,
+      "explanation": "This is the within-cluster sum of squares."
+    },
+    {
+      "number": 10,
+      "question": "A lower K-means error E is preferred when comparing runs with the same data and K.",
+      "answer": true,
+      "explanation": "Smaller E indicates tighter clusters under this criterion."
+    },
+    {
+      "number": 11,
+      "question": "K-means always finds the global optimum.",
+      "answer": false,
+      "explanation": "It converges to a local optimum and depends on initialization."
+    },
+    {
+      "number": 12,
+      "question": "Running K-means with different initial assignments can produce different results.",
+      "answer": true,
+      "explanation": "Different starts may lead to different local optima."
+    },
+    {
+      "number": 13,
+      "question": "A medoid must be an actual object from its cluster.",
+      "answer": true,
+      "explanation": "It is the member with the smallest total distance to the others."
+    },
+    {
+      "number": 14,
+      "question": "K-means is naturally suitable for clustering words using edit distance.",
+      "answer": false,
+      "explanation": "A mean of words is not meaningful; K-medoid can use edit distance."
+    },
+    {
+      "number": 15,
+      "question": "K-medoid is generally more robust to outliers than K-means.",
+      "answer": true,
+      "explanation": "An outlier can move a mean strongly but often has less influence on a medoid."
+    },
+    {
+      "number": 16,
+      "question": "EM assigns each object to exactly one Gaussian and gives no partial memberships.",
+      "answer": false,
+      "explanation": "EM uses soft membership probabilities across Gaussian components."
+    },
+    {
+      "number": 17,
+      "question": "In EM, the E-step computes membership probabilities.",
+      "answer": true,
+      "explanation": "The E-step calculates responsibilities for each point and component."
+    },
+    {
+      "number": 18,
+      "question": "In EM, the M-step updates the Gaussian parameters.",
+      "answer": true,
+      "explanation": "It updates means, covariance/spread, and mixture weights."
+    },
+    {
+      "number": 19,
+      "question": "EM's result can depend on initialization and may not be globally optimal.",
+      "answer": true,
+      "explanation": "It can converge to a local solution."
+    },
+    {
+      "number": 20,
+      "question": "Agglomerative clustering starts with one cluster containing all objects.",
+      "answer": false,
+      "explanation": "It starts with N singleton clusters and merges them."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Define unsupervised learning.",
+      "answer": "Unsupervised learning uses training data consisting of input values x_n without associated target outputs y_n. The goal is to discover hidden structure or patterns in the data."
+    },
+    {
+      "number": 2,
+      "question": "Compare supervised and unsupervised learning.",
+      "answer": "Supervised learning uses labeled pairs (x_n,y_n) and learns a mapping from inputs to targets, usually for classification or regression. Unsupervised learning uses unlabeled x_n values and discovers structure such as clusters or anomalies."
+    },
+    {
+      "number": 3,
+      "question": "Define clustering.",
+      "answer": "Clustering is the task of dividing data into coherent subgroups so that objects within the same cluster are more similar to each other than to objects in other clusters."
+    },
+    {
+      "number": 4,
+      "question": "Give four applications of clustering from the lecture.",
+      "answer": "Biology: discover relationships among organisms. Marketing: identify customer segments. Anomaly detection: identify objects that do not fit normal groups. Search engines and recommender systems: group similar items."
+    },
+    {
+      "number": 5,
+      "question": "Explain unsupervised anomaly detection.",
+      "answer": "An anomaly detector can learn patterns of normal data without labeled anomaly examples. An observation that does not fit the learned normal clusters or structure may be flagged as unusual. If labeled anomalies are available, the task can also be framed as supervised learning."
+    },
+    {
+      "number": 6,
+      "question": "Describe the K-means algorithm step by step.",
+      "answer": "1) Choose K. 2) Randomly assign each point to one of K clusters. 3) Compute each cluster mean. 4) Assign each point to the cluster with the closest mean. 5) Recompute means and repeat assignment until no point changes cluster."
+    },
+    {
+      "number": 7,
+      "question": "Why must K be chosen before standard K-means starts?",
+      "answer": "K-means is given the number of clusters as an input parameter. It does not automatically decide the best K in the version described in the lecture."
+    },
+    {
+      "number": 8,
+      "question": "How is a cluster mean calculated for two-dimensional points?",
+      "answer": "Average the x-coordinates separately and average the y-coordinates separately. For points (x1,y1),...,(xm,ym), the mean is (Σxi/m, Σyi/m)."
+    },
+    {
+      "number": 9,
+      "question": "Write the squared Euclidean distance formula between two 2D points.",
+      "answer": "For points (x,y) and (a,b), the squared Euclidean distance is (x−a)²+(y−b)². The ordinary Euclidean distance is the square root of this expression."
+    },
+    {
+      "number": 10,
+      "question": "Why can squared distances be used to assign a point to the closest mean without taking square roots?",
+      "answer": "The square-root function is increasing for nonnegative values. Therefore, the mean with the smallest squared distance is also the mean with the smallest Euclidean distance."
+    },
+    {
+      "number": 11,
+      "question": "A cluster contains (2,2), (4,6), and (6,4). Find its mean.",
+      "answer": "Mean x=(2+4+6)/3=4. Mean y=(2+6+4)/3=4. The cluster mean is (4,4)."
+    },
+    {
+      "number": 12,
+      "question": "A point P=(3,4) is compared with means μ1=(1,1) and μ2=(5,5). Assign P to the nearest mean.",
+      "answer": "Squared distance to μ1=(3−1)²+(4−1)²=4+9=13. To μ2=(3−5)²+(4−5)²=4+1=5. Assign P to cluster 2."
+    },
+    {
+      "number": 13,
+      "question": "Define the K-means error E.",
+      "answer": "E is the sum, over all clusters and all points in each cluster, of the squared Euclidean distance between each point and the mean of its own cluster: E=Σk Σx Sk ||x−μk||². ∈"
+    },
+    {
+      "number": 14,
+      "question": "Compute E for a one-dimensional cluster {1,3,5}.",
+      "answer": "The mean is (1+3+5)/3=3. E=(1−3)²+(3−3)²+(5−3)²=4+0+4=8."
+    },
+    {
+      "number": 15,
+      "question": "A cluster has points (1,1) and (3,1), with mean (2,1). Calculate its contribution to E.",
+      "answer": "For (1,1): squared distance=1. For (3,1): squared distance=1. Cluster contribution to E=1+1=2."
+    },
+    {
+      "number": 16,
+      "question": "Why does K-means error not increase during the standard iteration?",
+      "answer": "Assigning each point to its closest current mean cannot increase its distance. Recomputing a cluster mean minimizes the sum of squared distances for the points currently assigned to that cluster. Thus E decreases or stays the same."
+    },
+    {
+      "number": 17,
+      "question": "Why does K-means converge, and what is the limitation of that convergence?",
+      "answer": "There are finitely many possible cluster assignments, and E never increases. Eventually assignments stop changing. However, the algorithm may converge to a local optimum rather than the global best clustering."
+    },
+    {
+      "number": 18,
+      "question": "Explain why initialization matters in K-means.",
+      "answer": "Different random initial assignments produce different initial means and assignment paths. The algorithm may stop at different local optima with different E values. Running several starts and keeping the smallest E is a practical strategy."
+    },
+    {
+      "number": 19,
+      "question": "Two K-means runs give E=16 and E=36 on the same dataset and same K. Which result should be preferred and why?",
+      "answer": "Prefer the run with E=16 because it has the smaller within-cluster sum of squared distances. It is the better result according to the K-means objective."
+    },
+    {
+      "number": 20,
+      "question": "In K-means, if no point changes cluster after reassignment, what can be concluded?",
+      "answer": "The algorithm has converged under its assignment rule. The cluster memberships remain the same, so their means remain the same in the next iteration."
+    },
+    {
+      "number": 21,
+      "question": "Define a medoid.",
+      "answer": "The medoid of a set is an actual object s in that set whose sum of distances to all objects in the set is minimum: m=argmin over s in S of Σx in S F(s,x)."
+    },
+    {
+      "number": 22,
+      "question": "Explain the K-medoid algorithm.",
+      "answer": "Choose K and initialize clusters or medoids. Assign each object to the closest medoid. Recompute each medoid as the object in its cluster with the smallest total distance to all other cluster objects. Repeat until assignments stop changing."
+    },
+    {
+      "number": 23,
+      "question": "Compare K-means and K-medoid.",
+      "answer": "K-means uses the arithmetic mean as a cluster center; K-medoid uses an actual data object. K-means is suited to numeric vector data where means are meaningful. K-medoid only needs a distance function and can handle strings or time series. K-medoid is generally more robust to outliers."
+    },
+    {
+      "number": 24,
+      "question": "Find the mean and medoid of S={2,4,5,7,52} using absolute distance.",
+      "answer": "Mean=(2+4+5+7+52)/5=70/5=14. Total distances: for 2 is 60; for 4 is 54; for 5 is 53; for 7 is 55; for 52 is 190. The medoid is 5 because it has the smallest total distance, 53."
+    },
+    {
+      "number": 25,
+      "question": "Why is the medoid in the previous question more representative than the mean?",
+      "answer": "The outlier 52 pulls the mean to 14, which is not even an observed value. The medoid must be one of the actual data points and remains 5, close to most of the observations."
+    },
+    {
+      "number": 26,
+      "question": "Why can K-medoid cluster strings while K-means cannot?",
+      "answer": "K-means requires computing a mean, but there is no meaningful arithmetic mean of strings. K-medoid selects an actual string as its center and can use edit distance to compare strings."
+    },
+    {
+      "number": 27,
+      "question": "What is DTW and how can it be used with K-medoid?",
+      "answer": "Dynamic Time Warping (DTW) is a distance measure for comparing time series that may differ in timing or speed. K-medoid can cluster time series using DTW because it only needs pairwise distances."
+    },
+    {
+      "number": 28,
+      "question": "Define a Gaussian mixture model in the context of EM clustering.",
+      "answer": "A Gaussian mixture represents the data as being generated by multiple Gaussian components. Each component represents a cluster and has a mean, covariance or spread, and a mixture weight."
+    },
+    {
+      "number": 29,
+      "question": "What parameters are estimated by EM for each Gaussian component?",
+      "answer": "EM estimates the component mean μi, covariance matrix Σi (or standard deviation in one dimension), and mixture weight wi."
+    },
+    {
+      "number": 30,
+      "question": "What is the main difference between hard and soft clustering?",
+      "answer": "Hard clustering assigns each object to exactly one cluster. Soft clustering gives each object a membership weight for every cluster, often with weights summing to 1."
+    },
+    {
+      "number": 31,
+      "question": "Describe the E-step of EM.",
+      "answer": "For each data point and each Gaussian component, calculate the responsibility or membership probability: p(i| x)=wi Ni(x)/Σj wj Nj(x). This is the weighted Gaussian density for component i divided by the total weighted density."
+    },
+    {
+      "number": 32,
+      "question": "Describe the M-step of EM.",
+      "answer": "Use the responsibilities to update each component's effective membership count ni, mean μi, covariance or variance, and mixture weight wi. In one dimension, ni=Σj pij, μi=Σj pij xj/ni, σi=sqrt(Σj pij(xj−μi)²/ni), and wi=ni/N."
+    },
+    {
+      "number": 33,
+      "question": "What is the meaning of the mixture weight wi?",
+      "answer": "It represents the prior proportion or relative contribution of Gaussian component i in the mixture. The weights are nonnegative and sum to 1."
+    },
+    {
+      "number": 34,
+      "question": "Why do EM membership probabilities for a point sum to 1?",
+      "answer": "They represent the point's normalized membership across all Gaussian components. Each component's weighted density is divided by the sum across all components, so the normalized responsibilities sum to 1."
+    },
+    {
+      "number": 35,
+      "question": "Can EM assign a point to a Gaussian whose mean is not the closest? Explain.",
+      "answer": "Yes. EM uses the weighted Gaussian density, which depends on the mean, variance or covariance, and mixture weight. A wider component or one with a larger mixture weight may have a higher density at the point even if its mean is farther away."
+    },
+    {
+      "number": 36,
+      "question": "What does EM optimize, and what is its convergence limitation?",
+      "answer": "EM increases or maintains the data log likelihood at each iteration. It can converge to a local optimum and its result depends on initialization, so it does not guarantee the globally best mixture."
+    },
+    {
+      "number": 37,
+      "question": "Compare K-means and EM clustering.",
+      "answer": "K-means assigns each point to one nearest mean (hard assignment) and updates means. EM uses Gaussian components and soft membership probabilities, updating means, covariance/spread, and mixture weights. Their results can differ depending on data geometry and the chosen criterion."
+    },
+    {
+      "number": 38,
+      "question": "Define agglomerative clustering.",
+      "answer": "Agglomerative clustering is a bottom-up hierarchical method. It begins with every object as a separate cluster and repeatedly merges the two closest clusters until only one cluster remains."
+    },
+    {
+      "number": 39,
+      "question": "How many clusters and merges are there at the start and end of agglomerative clustering for N objects?",
+      "answer": "At the top level there are N singleton clusters. At the bottom level there is one cluster containing all objects. Since each merge reduces the count by one, N−1 merges are required."
+    },
+    {
+      "number": 40,
+      "question": "Define single-link (d_min) distance between clusters.",
+      "answer": "d_min(X,Y)=min over x X and y Y of d(x,y). It is the smallest pairwise distance between objects in the two ∈ ∈ clusters."
+    },
+    {
+      "number": 41,
+      "question": "Define complete-link (d_max) distance between clusters.",
+      "answer": "d_max(X,Y)=max over x X and y Y of d(x,y). It is the largest pairwise distance between objects in the two ∈ ∈ clusters."
+    },
+    {
+      "number": 42,
+      "question": "Define average-link (d_mean) distance between clusters.",
+      "answer": "d_mean(X,Y) is the average of all pairwise distances d(x,y) for x in X and y in Y."
+    },
+    {
+      "number": 43,
+      "question": "Given X={1,6}, Y={9}, Z={15} with distance |a−b|, calculate d_min, d_max and d_mean for X and Y.",
+      "answer": "Pairwise distances are |1−9|=8 and |6−9|=3. Therefore d_min=3, d_max=8, and d_mean=(8+3)/2=5.5."
+    },
+    {
+      "number": 44,
+      "question": "Using the previous distances, which pair merges next under each linkage rule if Y and Z have distance 6 and X and Z have distances 14 and 9?",
+      "answer": "For X–Y: d_min=3, d_max=8, d_mean=5.5. For Y–Z: all three are 6. For X–Z: d_min=9, d_max=14, d_mean=11.5. d_min merges X and Y; d_max merges Y and Z; d_mean merges X and Y."
+    },
+    {
+      "number": 45,
+      "question": "How many clusters remain after five agglomerative merges starting with eight objects?",
+      "answer": "Each merge reduces the cluster count by one. Remaining clusters=8−5=3."
+    },
+    {
+      "number": 46,
+      "question": "Compare agglomerative and divisive hierarchical clustering.",
+      "answer": "Agglomerative clustering is bottom-up: it starts with N singleton clusters and merges clusters. Divisive clustering is top-down: it starts with one cluster and splits it into smaller clusters."
+    },
+    {
+      "number": 47,
+      "question": "Do we need to choose K before starting agglomerative clustering?",
+      "answer": "No. Agglomerative clustering generates a hierarchy from N clusters down to one. We can choose a useful level after examining the hierarchy. Standard K-means, K-medoid, and EM require K in advance."
+    },
+    {
+      "number": 48,
+      "question": "Why can different linkage measures produce different agglomerative clustering results?",
+      "answer": "Each linkage defines the distance between two clusters differently: minimum, maximum, or average cross-cluster distance. Because the closest pair under each definition may differ, the merge sequence and hierarchy can change."
+    },
+    {
+      "number": 49,
+      "question": "Is there one universally correct clustering for every dataset? Explain.",
+      "answer": "No. The lecture emphasizes that there is no single absolute criterion for a good clustering. The appropriate result depends on the data, distance measure, application, and what kind of groups are useful."
+    },
+    {
+      "number": 50,
+      "question": "Summarize the four clustering approaches covered in Lecture 13.",
+      "answer": "K-means uses cluster means and hard assignments. K-medoid uses actual data objects as centers and only needs distances. EM models clusters as Gaussian components and uses soft memberships. Agglomerative clustering builds a hierarchy by repeatedly merging the closest clusters."
+    }
+  ]
+}

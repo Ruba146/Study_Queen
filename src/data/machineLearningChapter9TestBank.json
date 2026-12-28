@@ -1,0 +1,738 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "question": "What is the main idea of a decision tree?",
+      "answer": "B",
+      "explanation": "A tree repeatedly splits the data using questions and predicts at a leaf.",
+      "options": {
+        "A": "Combine all features into one weighted sum",
+        "B": "Ask a sequence of feature-based questions leading to a prediction",
+        "C": "Find the nearest training example only",
+        "D": "Estimate a probability density for every class"
+      }
+    },
+    {
+      "number": 2,
+      "question": "At a decision-tree node, what is selected during training?",
+      "answer": "A",
+      "explanation": "The tree chooses a useful attribute and threshold based on the data reaching that node.",
+      "options": {
+        "A": "The feature and split value that best separates the labels",
+        "B": "The largest class name alphabetically",
+        "C": "The test-set prediction",
+        "D": "The final model accuracy"
+      }
+    },
+    {
+      "number": 3,
+      "question": "What is the root of a decision tree?",
+      "answer": "B",
+      "explanation": "The root is the first decision node.",
+      "options": {
+        "A": "The final prediction",
+        "B": "The first question or split",
+        "C": "A node with no samples",
+        "D": "The deepest leaf"
+      }
+    },
+    {
+      "number": 4,
+      "question": "What is a leaf node?",
+      "answer": "B",
+      "explanation": "A path ends at a leaf, which stores the predicted class or value.",
+      "options": {
+        "A": "A node that always has two children",
+        "B": "A terminal node where the prediction is returned",
+        "C": "The first split",
+        "D": "The entire training set"
+      }
+    },
+    {
+      "number": 5,
+      "question": "A pure classification node contains:",
+      "answer": "B",
+      "explanation": "A pure node has zero class uncertainty.",
+      "options": {
+        "A": "Equal numbers of all classes",
+        "B": "Only one class label",
+        "C": "No training samples",
+        "D": "Only incorrect predictions"
+      }
+    },
+    {
+      "number": 6,
+      "question": "What does a mixed node contain?",
+      "answer": "B",
+      "explanation": "A mixed node may benefit from another split.",
+      "options": {
+        "A": "Only one class",
+        "B": "More than one class label",
+        "C": "No features",
+        "D": "Only continuous targets"
+      }
+    },
+    {
+      "number": 7,
+      "question": "What does a value list such as [0, 33, 3] mean in the Iris tree?",
+      "answer": "B",
+      "explanation": "The entries count training samples by class.",
+      "options": {
+        "A": "Three features",
+        "B": "Counts of training samples from each class reaching the leaf",
+        "C": "Three predicted probabilities",
+        "D": "The leaf depth"
+      }
+    },
+    {
+      "number": 8,
+      "question": "How is a classification tree's prediction at a leaf commonly chosen?",
+      "answer": "B",
+      "explanation": "The leaf predicts its majority class.",
+      "options": {
+        "A": "The least frequent class",
+        "B": "The majority class among training samples at the leaf",
+        "C": "The class from the root only",
+        "D": "The average class number"
+      }
+    },
+    {
+      "number": 9,
+      "question": "What is entropy used to measure?",
+      "answer": "B",
+      "explanation": "Entropy measures how mixed the class labels are.",
+      "options": {
+        "A": "Tree depth",
+        "B": "Uncertainty or class mixture in a node",
+        "C": "Number of features",
+        "D": "Prediction time"
+      }
+    },
+    {
+      "number": 10,
+      "question": "What is the entropy of a pure node?",
+      "answer": "A",
+      "explanation": "A pure node has no uncertainty.",
+      "options": {
+        "A": "0 bits",
+        "B": "0.5 bits",
+        "C": "1 bit",
+        "D": "Infinite"
+      }
+    },
+    {
+      "number": 11,
+      "question": "For a two-class node with a 50/50 split, entropy is:",
+      "answer": "C",
+      "explanation": "An even binary split has maximum entropy of 1 bit.",
+      "options": {
+        "A": "0",
+        "B": "0.25",
+        "C": "1 bit",
+        "D": "2 bits"
+      }
+    },
+    {
+      "number": 12,
+      "question": "What is information gain?",
+      "answer": "B",
+      "explanation": "IG compares the parent entropy with the weighted child entropy.",
+      "options": {
+        "A": "The number of leaves",
+        "B": "The reduction in entropy produced by a split",
+        "C": "The training accuracy",
+        "D": "The number of features removed"
+      }
+    },
+    {
+      "number": 13,
+      "question": "Which split does the tree prefer when using information gain?",
+      "answer": "B",
+      "explanation": "The best split removes the most uncertainty.",
+      "options": {
+        "A": "The lowest IG",
+        "B": "The highest IG",
+        "C": "The split with the most branches regardless of labels",
+        "D": "A random split"
+      }
+    },
+    {
+      "number": 14,
+      "question": "How is conditional entropy after a split calculated conceptually?",
+      "answer": "B",
+      "explanation": "Each child entropy is weighted by its share of the samples.",
+      "options": {
+        "A": "Unweighted sum of child entropies",
+        "B": "Weighted average of child entropies by the number of samples in each child",
+        "C": "Maximum child entropy only",
+        "D": "Parent entropy multiplied by depth"
+      }
+    },
+    {
+      "number": 15,
+      "question": "If parent entropy is 0.940 and conditional entropy is 0.694, what is IG?",
+      "answer": "B",
+      "explanation": "IG=0.940−0.694=0.246, approximately 0.247 due to rounding.",
+      "options": {
+        "A": "1.634",
+        "B": "0.246",
+        "C": "0.694",
+        "D": "0.940"
+      }
+    },
+    {
+      "number": 16,
+      "question": "In the tutorial root example, which feature has the highest information gain?",
+      "answer": "D",
+      "explanation": "Age has IG=0.247, the largest of the four.",
+      "options": {
+        "A": "Income",
+        "B": "Student",
+        "C": "Credit",
+        "D": "Age"
+      }
+    },
+    {
+      "number": 17,
+      "question": "Why does Age win at the root in the tutorial?",
+      "answer": "B",
+      "explanation": "All four customers aged 31–40 bought a computer, producing a pure child.",
+      "options": {
+        "A": "It has the most categories",
+        "B": "The 31–40 branch is pure and the weighted child entropy is lowest",
+        "C": "It is the first column",
+        "D": "It has no missing values"
+      }
+    },
+    {
+      "number": 18,
+      "question": "What is the entropy of the Age=31–40 branch in the tutorial?",
+      "answer": "A",
+      "explanation": "It contains 4 Yes and 0 No, so it is pure.",
+      "options": {
+        "A": "0",
+        "B": "0.5",
+        "C": "0.971",
+        "D": "1"
+      }
+    },
+    {
+      "number": 19,
+      "question": "When a node is mixed, what does the recursive tree algorithm do?",
+      "answer": "B",
+      "explanation": "Each node makes its next split using only its own arriving samples.",
+      "options": {
+        "A": "Stop immediately",
+        "B": "Choose a split using only the samples reaching that node, then create child nodes",
+        "C": "Use the full dataset again",
+        "D": "Return the global majority class"
+      }
+    },
+    {
+      "number": 20,
+      "question": "When does the basic recursive classification tree stop splitting a node?",
+      "answer": "A",
+      "explanation": "The lecture's recursive rule continues while labels at a node are mixed, subject to growth limits.",
+      "options": {
+        "A": "When its labels are pure",
+        "B": "Only after exactly five splits",
+        "C": "When training accuracy is 100% globally",
+        "D": "When all features are continuous"
+      }
+    },
+    {
+      "number": 21,
+      "question": "What happens during prediction with a decision tree?",
+      "answer": "B",
+      "explanation": "Prediction follows the branch indicated by each feature test.",
+      "options": {
+        "A": "Recalculate all training labels",
+        "B": "Check the split conditions from root to leaf and return the leaf prediction",
+        "C": "Choose a random leaf",
+        "D": "Average all internal-node labels"
+      }
+    },
+    {
+      "number": 22,
+      "question": "What does axis-aligned mean for standard decision trees?",
+      "answer": "A",
+      "explanation": "A split is perpendicular to one feature axis.",
+      "options": {
+        "A": "Each split uses one feature at a time",
+        "B": "Every split uses all features equally",
+        "C": "The tree has no thresholds",
+        "D": "The tree only works with images"
+      }
+    },
+    {
+      "number": 23,
+      "question": "Which parameter limits the maximum number of questions along a path?",
+      "answer": "B",
+      "explanation": "max_depth caps the depth of the tree.",
+      "options": {
+        "A": "min_samples_leaf",
+        "B": "max_depth",
+        "C": "max_leaf_nodes",
+        "D": "random_state"
+      }
+    },
+    {
+      "number": 24,
+      "question": "What does min_samples_leaf control?",
+      "answer": "A",
+      "explanation": "It prevents leaves from containing too few samples.",
+      "options": {
+        "A": "The minimum number of training samples that must remain in a leaf",
+        "B": "The maximum number of features",
+        "C": "The number of classes",
+        "D": "The entropy formula"
+      }
+    },
+    {
+      "number": 25,
+      "question": "What does max_leaf_nodes control?",
+      "answer": "A",
+      "explanation": "It caps the total number of leaves.",
+      "options": {
+        "A": "Maximum total number of leaf nodes",
+        "B": "Maximum depth only",
+        "C": "Minimum entropy",
+        "D": "Number of input features"
+      }
+    },
+    {
+      "number": 26,
+      "question": "Why should tree complexity be selected using validation data?",
+      "answer": "B",
+      "explanation": "A deep tree may memorize training data, so validation estimates generalization.",
+      "options": {
+        "A": "Training accuracy always falls as depth increases",
+        "B": "Training accuracy can rise while unseen-data performance eventually falls",
+        "C": "Validation data is used to fit every split",
+        "D": "Trees cannot overfit"
+      }
+    },
+    {
+      "number": 27,
+      "question": "What does a regression tree predict at a leaf?",
+      "answer": "B",
+      "explanation": "Regression leaves store a numeric prediction, usually the mean.",
+      "options": {
+        "A": "The majority class",
+        "B": "Typically the mean target value of training samples in that leaf",
+        "C": "The largest feature",
+        "D": "The median class label"
+      }
+    },
+    {
+      "number": 28,
+      "question": "What criterion is used to choose regression-tree splits in the lecture?",
+      "answer": "B",
+      "explanation": "Regression splits aim to reduce squared prediction error.",
+      "options": {
+        "A": "Maximize class entropy",
+        "B": "Minimize sum of squared error",
+        "C": "Maximize number of branches",
+        "D": "Minimize tree depth only"
+      }
+    },
+    {
+      "number": 29,
+      "question": "What is the RMSE if MSE is 250?",
+      "answer": "B",
+      "explanation": "RMSE is the square root of MSE: √250≈15.81.",
+      "options": {
+        "A": "12.5",
+        "B": "15.81 approximately",
+        "C": "250",
+        "D": "500"
+      }
+    },
+    {
+      "number": 30,
+      "question": "Which statement comparing a tree and 1-NN matches the lecture?",
+      "answer": "B",
+      "explanation": "The lecture contrasts axis-aligned tree boundaries with 1-NN boundaries that follow points.",
+      "options": {
+        "A": "Only 1-NN has piecewise-linear boundaries",
+        "B": "Both can have piecewise-linear decision boundaries; trees are typically axis-aligned",
+        "C": "Trees cannot stop early",
+        "D": "1-NN produces readable question rules"
+      }
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "question": "A decision tree combines feature selection/modeling with prediction.",
+      "answer": true,
+      "explanation": "The tree selects a feature split and uses the resulting structure to predict."
+    },
+    {
+      "number": 2,
+      "question": "The root is the last node visited during prediction.",
+      "answer": false,
+      "explanation": "The root is the first question."
+    },
+    {
+      "number": 3,
+      "question": "A leaf is a terminal node where a prediction is returned.",
+      "answer": true,
+      "explanation": "A path ends at a leaf."
+    },
+    {
+      "number": 4,
+      "question": "A pure node contains more than one class label.",
+      "answer": false,
+      "explanation": "A pure node contains only one class."
+    },
+    {
+      "number": 5,
+      "question": "A mixed node may need further splitting.",
+      "answer": true,
+      "explanation": "A split may reduce the remaining uncertainty."
+    },
+    {
+      "number": 6,
+      "question": "Entropy measures uncertainty in the class labels.",
+      "answer": true,
+      "explanation": "It quantifies how mixed a node is."
+    },
+    {
+      "number": 7,
+      "question": "The entropy of a pure node is zero.",
+      "answer": true,
+      "explanation": "There is no class uncertainty."
+    },
+    {
+      "number": 8,
+      "question": "An even 50/50 split of two classes has entropy of one bit.",
+      "answer": true,
+      "explanation": "This is the maximum entropy for two classes."
+    },
+    {
+      "number": 9,
+      "question": "Information gain is calculated as parent entropy minus conditional entropy after the split.",
+      "answer": true,
+      "explanation": "IG=H(y)−H(y|x)."
+    },
+    {
+      "number": 10,
+      "question": "The tree chooses the split with the smallest information gain.",
+      "answer": false,
+      "explanation": "It chooses the split with the highest information gain."
+    },
+    {
+      "number": 11,
+      "question": "Child entropies are weighted by the number of samples reaching each child.",
+      "answer": true,
+      "explanation": "This gives the conditional entropy of the split."
+    },
+    {
+      "number": 12,
+      "question": "At every recursive node, the algorithm should use all original rows rather than the rows that reached the node.",
+      "answer": false,
+      "explanation": "Each node uses only the subset of rows reaching it."
+    },
+    {
+      "number": 13,
+      "question": "A classification leaf commonly predicts the majority class.",
+      "answer": true,
+      "explanation": "The most common class among its training samples is returned."
+    },
+    {
+      "number": 14,
+      "question": "A value list at an Iris leaf counts samples from each class.",
+      "answer": true,
+      "explanation": "The counts show the class distribution in that leaf."
+    },
+    {
+      "number": 15,
+      "question": "A continuous feature can be split using a threshold.",
+      "answer": true,
+      "explanation": "The algorithm searches informative threshold values."
+    },
+    {
+      "number": 16,
+      "question": "A standard decision tree split typically tests one feature at a time.",
+      "answer": true,
+      "explanation": "This produces axis-aligned boundaries."
+    },
+    {
+      "number": 17,
+      "question": "max_depth limits the maximum depth of the tree.",
+      "answer": true,
+      "explanation": "It limits the number of decisions along a path."
+    },
+    {
+      "number": 18,
+      "question": "min_samples_leaf limits the total number of leaves in the tree.",
+      "answer": false,
+      "explanation": "That is max_leaf_nodes; min_samples_leaf sets a minimum sample count per leaf."
+    },
+    {
+      "number": 19,
+      "question": "A deeper tree can achieve higher training accuracy while generalization gets worse.",
+      "answer": true,
+      "explanation": "This is a form of overfitting."
+    },
+    {
+      "number": 20,
+      "question": "A regression tree leaf typically predicts the mean of target values reaching that leaf.",
+      "answer": true,
+      "explanation": "The lecture describes mean prediction at a regression leaf."
+    }
+  ],
+  "shortAnswer": [
+    {
+      "number": 1,
+      "question": "Define a decision tree.",
+      "answer": "A decision tree is a predictive model that repeatedly asks questions about features. Each internal node represents a test or split, each branch represents an outcome, and each leaf returns a prediction."
+    },
+    {
+      "number": 2,
+      "question": "Explain how a decision tree uses features differently from nearest neighbor and linear models.",
+      "answer": "Nearest neighbor uses features jointly to find similar examples. Linear models combine features into a weighted sum. A decision tree asks about one feature at a time and follows a sequence of rules."
+    },
+    {
+      "number": 3,
+      "question": "Define root, internal node, branch, and leaf.",
+      "answer": "Root: the first question. Internal node: a decision question that can split further. Branch: an outcome path from a question. Leaf: a terminal node that stores the prediction."
+    },
+    {
+      "number": 4,
+      "question": "What is a pure node? Give an example.",
+      "answer": "A pure node contains samples from only one class. For example, a node with 4 Yes and 0 No is pure and has entropy zero."
+    },
+    {
+      "number": 5,
+      "question": "What is a mixed node?",
+      "answer": "A mixed node contains samples from more than one class, such as 2 Yes and 3 No. The algorithm may split it further to reduce uncertainty."
+    },
+    {
+      "number": 6,
+      "question": "What does a leaf value list represent?",
+      "answer": "It gives the number of training samples from each class that reached that leaf. For example, [0,33,3] means zero samples of class one, 33 of class two, and 3 of class three."
+    },
+    {
+      "number": 7,
+      "question": "How does a classification tree make a prediction from a leaf?",
+      "answer": "It commonly returns the majority class among the training samples that reached the leaf."
+    },
+    {
+      "number": 8,
+      "question": "Define entropy in decision-tree classification.",
+      "answer": "Entropy measures uncertainty or class mixture in a node. It is zero for a pure node and is one bit for an even split of two classes."
+    },
+    {
+      "number": 9,
+      "question": "Write the binary entropy formula.",
+      "answer": "H(y)=−p log₂(p)−(1−p)log₂(1−p), where p is the proportion of one class. Terms with probability zero are treated as zero."
+    },
+    {
+      "number": 10,
+      "question": "Calculate entropy for a node with 4 Yes and 0 No.",
+      "answer": "p(Yes)=1 and p(No)=0, so H=−1log₂1−0log₂0=0 bits. The node is pure."
+    },
+    {
+      "number": 11,
+      "question": "Calculate entropy for 3 Yes and 3 No.",
+      "answer": "Both proportions are 0.5. H=−0.5log₂0.5−0.5log₂0.5=0.5+0.5=1 bit."
+    },
+    {
+      "number": 12,
+      "question": "Calculate entropy for 6 Yes and 2 No.",
+      "answer": "p(Yes)=0.75 and p(No)=0.25. H=−0.75log₂0.75−0.25log₂0.25≈0.811 bits."
+    },
+    {
+      "number": 13,
+      "question": "Define information gain.",
+      "answer": "Information gain measures how much a split reduces uncertainty. It equals the parent entropy minus the weighted average entropy of the child nodes."
+    },
+    {
+      "number": 14,
+      "question": "Write the information-gain formula.",
+      "answer": "IG(y|x)=H(y)−H(y|x), where H(y|x) is the weighted entropy remaining after splitting on feature x."
+    },
+    {
+      "number": 15,
+      "question": "Why are child entropies weighted?",
+      "answer": "Because children may contain different numbers of samples. The weighted average reflects the uncertainty across all samples after the split, rather than treating a tiny child as equally important as a large one."
+    },
+    {
+      "number": 16,
+      "question": "What split does a decision tree choose using information gain?",
+      "answer": "It evaluates candidate features and thresholds and selects the split with the largest information gain, because that split removes the most uncertainty."
+    },
+    {
+      "number": 17,
+      "question": "The parent entropy is 0.940 and the conditional entropy after splitting on Age is 0.694. Calculate IG.",
+      "answer": "IG=0.940−0.694=0.246, approximately 0.247 due to rounding."
+    },
+    {
+      "number": 18,
+      "question": "In the 14-customer tutorial, state the class counts and parent entropy.",
+      "answer": "There are 9 Yes and 5 No examples. The parent entropy is H(y)=−(9/14)log₂(9/14)−(5/14)log₂(5/14)≈0.940 bits."
+    },
+    {
+      "number": 19,
+      "question": "List the root information gains for Age, Income, Student, and Credit in the tutorial.",
+      "answer": "Age: 0.247; Income: 0.029; Student: 0.152; Credit: 0.048. Age has the largest information gain."
+    },
+    {
+      "number": 20,
+      "question": "Why is Age selected as the root split in the tutorial?",
+      "answer": "Age has the highest information gain, 0.247. In particular, the Age=31–40 child is pure: all four customers in that group are Yes."
+    },
+    {
+      "number": 21,
+      "question": "What are the class counts in the three Age groups?",
+      "answer": "Age ≤30: 2 Yes, 3 No. Age 31–40: 4 Yes, 0 No. Age >40: 3 Yes, 2 No."
+    },
+    {
+      "number": 22,
+      "question": "What is the entropy of the Age=31–40 child?",
+      "answer": "It has 4 Yes and 0 No, so it is pure and its entropy is 0."
+    },
+    {
+      "number": 23,
+      "question": "Explain the recursive training algorithm.",
+      "answer": "For each node, check whether its labels are mixed. If mixed, evaluate candidate features and split values using only the rows that reached the node. Choose the best split, create child nodes, and repeat. Pure nodes become leaves."
+    },
+    {
+      "number": 24,
+      "question": "Why must a node use only the rows that reach it?",
+      "answer": "The node represents a subset defined by earlier decisions. Its next split should be evaluated on that subset, because other rows do not follow that path."
+    },
+    {
+      "number": 25,
+      "question": "In the tutorial, the Age≤30 node contains 2 Yes and 3 No. Calculate its entropy.",
+      "answer": "H=−(2/5)log₂(2/5)−(3/5)log₂(3/5)≈0.971 bits."
+    },
+    {
+      "number": 26,
+      "question": "For the Age≤30 node, the Student split creates one child with 2 Yes,0 No and another with 0 Yes,3 No. Calculate conditional entropy and IG.",
+      "answer": "Both children are pure, so H(y|Student)=0. IG=0.971−0=0.971 bits."
+    },
+    {
+      "number": 27,
+      "question": "For the Age≤30 node, Income has child entropies 0 for High (0 Yes,2 No), 1 for Medium (1 Yes,1 No), and 0 for Low (1 Yes,0 No). Calculate conditional entropy and IG.",
+      "answer": "Weighted conditional entropy=(2/5)×0+(2/5)×1+(1/5)×0=0.4. IG=0.971−0.4=0.571 bits."
+    },
+    {
+      "number": 28,
+      "question": "For the Age≤30 node, Credit has Fair (1 Yes,2 No) with entropy 0.918 and Excellent (1 Yes,1 No) with entropy 1. Calculate conditional entropy and IG.",
+      "answer": "Each child has 3 and 2 samples respectively. H(y|Credit)=(3/5)×0.918+(2/5)×1≈0.951. IG=0.971−0.951=0.020 bits."
+    },
+    {
+      "number": 29,
+      "question": "Which feature wins at the Age≤30 node and why?",
+      "answer": "Student wins with IG=0.971. It separates the five rows perfectly: the two students are Yes and the three non- students are No."
+    },
+    {
+      "number": 30,
+      "question": "How deep is the completed path in the tutorial, counting the root as depth 0?",
+      "answer": "Depth 2: the root asks Age at depth 0, the next node asks Student at depth 1, and the resulting leaves are at depth 2."
+    },
+    {
+      "number": 31,
+      "question": "How does prediction work in a decision tree?",
+      "answer": "Start at the root, evaluate its condition using the new instance, follow the matching branch, and continue until reaching a leaf. Return the prediction stored at that leaf."
+    },
+    {
+      "number": 32,
+      "question": "Use the Iris tree to classify petal length 3.0 and petal width 2.0.",
+      "answer": "3.0 is not ≤2.35, so go right. Then 2.0 is not ≤1.2, so go right again. The leaf counts are [0,1,38], so predict virginica by majority vote."
+    },
+    {
+      "number": 33,
+      "question": "Why can a leaf be mixed and still make a prediction?",
+      "answer": "A leaf does not have to be perfectly pure. If splitting stops or no useful split is selected, the tree can still return the majority class among the samples in that leaf."
+    },
+    {
+      "number": 34,
+      "question": "What does axis-aligned mean?",
+      "answer": "Each split uses one feature at a time, so its boundary is perpendicular to that feature’s axis. With two features, the cuts are horizontal or vertical."
+    },
+    {
+      "number": 35,
+      "question": "Why can an angled decision boundary be difficult for a standard tree?",
+      "answer": "Axis-aligned splits must approximate a diagonal boundary using a staircase of multiple cuts, potentially requiring many splits."
+    },
+    {
+      "number": 36,
+      "question": "Name three ways to control tree complexity from the lecture/tutorial.",
+      "answer": "max_depth limits path depth; min_samples_leaf requires a minimum number of samples in a leaf; max_leaf_nodes caps the total number of leaves."
+    },
+    {
+      "number": 37,
+      "question": "Why is training accuracy not enough to choose tree depth?",
+      "answer": "Growing a tree can increase or maintain training accuracy by fitting more details, but performance on unseen data can eventually decrease. Validation data is needed to select complexity."
+    },
+    {
+      "number": 38,
+      "question": "What is overfitting in a decision tree?",
+      "answer": "Overfitting occurs when a tree grows too complex and captures details or noise specific to the training data, achieving very high training accuracy but poorer performance on unseen data."
+    },
+    {
+      "number": 39,
+      "question": "What is a regression tree?",
+      "answer": "A regression tree has the same question-and-branch structure as a classification tree, but its leaves predict numeric target values rather than class labels."
+    },
+    {
+      "number": 40,
+      "question": "How does a regression tree choose splits?",
+      "answer": "It chooses splits that reduce the sum of squared errors within the child nodes, making target values within each leaf as similar as possible."
+    },
+    {
+      "number": 41,
+      "question": "What value does a regression-tree leaf typically return?",
+      "answer": "The mean of the training target values that reached that leaf."
+    },
+    {
+      "number": 42,
+      "question": "Given target values [200,220,240] in one leaf, calculate the leaf prediction.",
+      "answer": "Mean=(200+220+240)/3=220."
+    },
+    {
+      "number": 43,
+      "question": "For actual values 230,330,400,600 and predictions 220,310,410,620, calculate the squared errors and MSE.",
+      "answer": "Errors are +10,+20,−10,−20. Squared errors are 100,400,100,400. MSE=(100+400+100+400)/4=250."
+    },
+    {
+      "number": 44,
+      "question": "Using MSE=250, calculate RMSE.",
+      "answer": "RMSE=√250≈15.81."
+    },
+    {
+      "number": 45,
+      "question": "Why can a regression tree not extrapolate beyond the training target range?",
+      "answer": "Each leaf predicts a mean of training values in that leaf. A mean cannot be outside the range of the values being averaged, so predictions stay within the training target range."
+    },
+    {
+      "number": 46,
+      "question": "What regression-tree example and results are shown in the lecture?",
+      "answer": "The lecture shows temperature prediction using a DecisionTreeRegressor with min_samples_leaf=200, reporting RMSE=3.42 and R²=0.88."
+    },
+    {
+      "number": 47,
+      "question": "What is the difference between classification and regression trees?",
+      "answer": "They share the tree structure. Classification leaves predict a class, commonly by majority vote, and splits can be chosen using information gain/entropy. Regression leaves predict a numeric mean, and splits are chosen to minimize squared error."
+    },
+    {
+      "number": 48,
+      "question": "Compare decision-tree boundaries with 1-NN boundaries.",
+      "answer": "Both can produce piecewise-linear decision boundaries. A tree is typically axis-aligned and can stop early to improve generalization. 1-NN boundaries follow the training points and do not use the same early-stopping control."
+    },
+    {
+      "number": 49,
+      "question": "When does the lecture recommend using decision trees?",
+      "answer": "When an explainable decision function is desired, such as medical diagnosis, and as a component of an ensemble."
+    },
+    {
+      "number": 50,
+      "question": "What limitation does the lecture emphasize about a single tree?",
+      "answer": "A single tree is not described as a great performer; the lecture notes that forests or ensembles of many small or randomized trees provide the stronger approach."
+    }
+  ]
+}

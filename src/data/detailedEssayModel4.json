@@ -1,0 +1,69 @@
+{
+  "id": "E4",
+  "questions": [
+    {
+      "number": 1,
+      "title": "Conditional Probability and Bayes’ Rule",
+      "chapter": 8,
+      "marks": 6,
+      "prompt": "A factory has two production lines. Line A makes 60% of items and has a defect rate of 2%. Line B makes 40% of items and has a defect rate of 5%. a. Calculate the probability that a randomly selected item is defective. (3 marks) b. If an item is defective, calculate the probability it came from Line B. (3 marks)",
+      "solution": "• P(D)=P(D|A)P(A)+P(D|B)P(B).\n• =(0.02)(0.60)+(0.05)(0.40)=0.012+0.020=0.032=3.2%.\n• P(B|D)=P(D|B)P(B)/P(D).\n• =(0.05 x 0.40)/0.032=0.020/0.032=0.625=62.5%."
+    },
+    {
+      "number": 2,
+      "title": "Decision Trees — Information Gain",
+      "chapter": 9,
+      "marks": 6,
+      "prompt": "A parent node contains 8 Yes and 8 No examples. A split creates Left (6 Yes, 2 No) and Right (2 Yes, 6 No). a. Calculate parent entropy. (2 marks) b. Calculate child entropy and weighted entropy. (2 marks) c. Calculate information gain. (2 marks)",
+      "solution": "• The parent has p(Yes)=p(No)=0.5.\n• H(parent)=-[0.5log2(0.5)+0.5log2(0.5)]=1 bit.\n• Each child has proportions 0.75 and 0.25.\n• H(child)=-[0.75log2(0.75)+0.25log2(0.25)] approximately 0.811.\n• Weighted entropy=(8/16)(0.811)+(8/16)(0.811)=0.811.\n• IG=1-0.811=0.189 bits."
+    },
+    {
+      "number": 3,
+      "title": "Ensembles — Weighted Voting",
+      "chapter": 10,
+      "marks": 5,
+      "prompt": "Two weak classifiers vote on a binary class. Classifier 1 predicts +1 with weight 0.8. Classifier 2 predicts -1 with weight 0.3. The ensemble uses sign(sum alpha_m h_m(x)). a. Calculate the weighted vote score. (2 marks) b. Determine the final class. (1 mark) c. Explain why the weights matter. (2 marks)",
+      "solution": "• Score=(0.8)(+1)+(0.3)(-1)=0.8-0.3=0.5.\n• The score is positive, so sign(0.5)=+1.\n• Each learner’s influence depends on its weight. A learner with a larger weight contributes more strongly to the final decision."
+    },
+    {
+      "number": 4,
+      "title": "Chapter 11 — Full Evaluation",
+      "chapter": 11,
+      "marks": 8,
+      "prompt": "A model is evaluated on 400 samples. The confusion matrix is shown below. Actual / Predicted Positive Negative Positive TP = 140 FN = 30 Negative FP = 20 TN = 210 a. Calculate accuracy and error. (2 marks) b. Calculate precision and recall. (2 marks) c. Calculate specificity. (1 mark) d. Calculate F1-score. (2 marks) e. Explain the meaning of false negatives in this application. (1 mark)",
+      "solution": "• Accuracy=(140+210)/400=350/400=0.875=87.5%.\n• Error=(20+30)/400=50/400=0.125=12.5%.\n• Precision=140/(140+20)=140/160=0.875=87.5%.\n• Recall=140/(140+30)=140/170=0.8235=82.35%.\n• Specificity=210/(210+20)=210/230=0.9130=91.3%.\n• F1=2(0.875)(0.8235)/(0.875+0.8235)=0.8485 approximately 84.9%.\n• They are actual positive cases that the model incorrectly predicts as negative."
+    },
+    {
+      "number": 5,
+      "title": "Chapter 11 — Cross-Validation and Error Types",
+      "chapter": 11,
+      "marks": 6,
+      "prompt": "A dataset contains 900 samples. A researcher chooses 10-fold cross-validation. In a separate medical test, false negatives are considered more harmful than false positives. a. How many samples are in each fold? (1 mark) b. How many samples are used for training and validation in each iteration? (2 marks) c. How many times is the model fitted? (1 mark) d. Which metric should receive particular attention in the medical example, and why? (2 marks)",
+      "solution": "• 900/10=90 samples per fold.\n• Training: 9 folds x 90=810 samples. Validation: 1 fold=90 samples.\n• 10 fits, one for each validation fold.\n• Recall should receive particular attention because false negatives reduce recall. High recall means a larger proportion of actual positive patients are detected."
+    },
+    {
+      "number": 6,
+      "title": "Neural Networks — One-Hot Encoding and Error",
+      "chapter": 12,
+      "marks": 6,
+      "prompt": "A classifier predicts one of four fruit classes in this order: Apple, Banana, Orange, Strawberry. Its output for one sample is [0.1, 0.2, 0.6, 0.1]. The true class is Orange. a. Write the target one-hot vector. (1 mark) b. Identify the predicted class. (1 mark) c. Calculate half squared error across the four outputs. (3 marks) d. Explain one purpose of one-hot encoding. (1 mark)",
+      "solution": "• Orange is the third class, so target=[0,0,1,0].\n• The largest output is 0.6 in the third position, so the predicted class is Orange.\n• E=1/2[(0-0.1)^2+(0-0.2)^2+(1-0.6)^2+(0-0.1)^2].\n• =1/2[0.01+0.04+0.16+0.01]=1/2(0.22)=0.11.\n• It represents a categorical class as a vector with one active position, allowing a multi-class target to be used by a model."
+    },
+    {
+      "number": 7,
+      "title": "K-Means Clustering — Distance and Objective",
+      "chapter": 13,
+      "marks": 6,
+      "prompt": "Two cluster centers are C1=(1,2) and C2=(5,5). A point is X=(4,3). Use squared Euclidean distance. a. Calculate squared distance from X to C1. (2 marks) b. Calculate squared distance from X to C2. (2 marks) c. Assign X to a cluster and explain. (2 marks)",
+      "solution": "• d^2(X,C1)=(4-1)^2+(3-2)^2=9+1=10.\n• d^2(X,C2)=(4-5)^2+(3-5)^2=1+4=5.\n• Assign X to C2 because 5 < 10. K-means assigns a point to the nearest centroid."
+    },
+    {
+      "number": 8,
+      "title": "Machine Learning Ethics",
+      "chapter": 14,
+      "marks": 5,
+      "prompt": "An AI system makes high-impact decisions, but the organization says that the algorithm alone is responsible for any mistakes. a. Identify the ethical issue. (1 mark) b. Explain why the organization remains responsible. (2 marks) c. Give two safeguards. (2 marks)",
+      "solution": "• Accountability and responsibility.\n• People and organizations choose, validate, deploy, and monitor the system. An algorithm cannot replace organizational responsibility for its use and consequences.\n• Maintain human oversight and an appeal process.\n• Document decisions, audit outcomes, monitor performance, and assign clear responsibility to the deploying organization."
+    }
+  ]
+}

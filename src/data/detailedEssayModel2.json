@@ -1,0 +1,69 @@
+{
+  "id": "E2",
+  "questions": [
+    {
+      "number": 1,
+      "title": "Bayes’ Rule and Naïve Bayes",
+      "chapter": 8,
+      "marks": 6,
+      "prompt": "A disease affects 5% of a population. A test is positive for 90% of people with the disease and 10% of people without it. a. Identify the prior, likelihood, and false-positive likelihood. (2 marks) b. Calculate P(+). (2 marks) c. Calculate P(D|+). (2 marks)",
+      "solution": "• Prior: P(D)=0.05.\n• Positive likelihood: P(+|D)=0.90.\n• False-positive likelihood: P(+|not D)=0.10.\n• P(+)=P(+|D)P(D)+P(+|not D)P(not D).\n• =(0.90)(0.05)+(0.10)(0.95)=0.045+0.095=0.14.\n• P(D|+)=P(+|D)P(D)/P(+)=0.045/0.14=0.3214 approximately 32.1%."
+    },
+    {
+      "number": 2,
+      "title": "Decision Tree — Classification Error",
+      "chapter": 9,
+      "marks": 5,
+      "prompt": "A leaf node contains 18 positive and 12 negative records. a. Calculate the class proportions. (1 mark) b. What is the majority class prediction? (1 mark) c. Calculate the node classification error. (2 marks) d. Explain what a pure leaf means. (1 mark)",
+      "solution": "• p(positive)=18/30=0.60; p(negative)=12/30=0.40.\n• Positive, because 18 is greater than 12.\n• Error=1-max(p_i)=1-0.60=0.40 (40%).\n• A pure leaf contains examples from only one class, so its classification error is zero."
+    },
+    {
+      "number": 3,
+      "title": "Ensembles — Bagging and Boosting",
+      "chapter": 10,
+      "marks": 5,
+      "prompt": "A team trains 50 trees. In one experiment, trees are trained independently on bootstrap samples. In another, each new tree focuses on errors made by earlier trees. a. Name the two ensemble approaches. (2 marks) b. Explain one difference in their training process. (2 marks) c. State one reason to combine many models. (1 mark)",
+      "solution": "• The first approach is bagging / random-forest-style training.\n• The second approach is boosting.\n• Bagging trains base models independently, often in parallel, on bootstrap samples.\n• Boosting trains models sequentially so later learners focus on earlier errors.\n• Combining diverse models can improve predictive stability and generalization; averaging often reduces variance."
+    },
+    {
+      "number": 4,
+      "title": "Chapter 11 — Confusion Matrix",
+      "chapter": 11,
+      "marks": 8,
+      "prompt": "A fraud detector is evaluated on 800 transactions. Actual / Predicted Fraud Not Fraud Fraud TP = 150 FN = 50 Not Fraud FP = 40 TN = 560 a. Calculate accuracy and error rate. (2 marks) b. Calculate precision. (1 mark) c. Calculate recall. (1 mark) d. Calculate specificity. (1 mark) e. Calculate F1-score. (2 marks) f. If missing fraud is costly, which metric matters especially? (1 mark)",
+      "solution": "• Accuracy=(150+560)/800=710/800=0.8875=88.75%.\n• Error=(40+50)/800=90/800=0.1125=11.25%.\n• Precision=150/(150+40)=150/190=0.7895=78.95%.\n• Recall=150/(150+50)=150/200=0.75=75%.\n• Specificity=TN/(TN+FP)=560/(560+40)=560/600=0.9333=93.33%.\n• F1=2(0.7895)(0.75)/(0.7895+0.75)=0.769 approximately 76.9%.\n• Recall, because it measures the proportion of actual fraud cases detected."
+    },
+    {
+      "number": 5,
+      "title": "Chapter 11 — Cross-Validation and Leakage",
+      "chapter": 11,
+      "marks": 6,
+      "prompt": "A dataset contains 1,200 records. A researcher uses 5-fold cross-validation to compare models. Before splitting, the researcher standardizes all features using the mean and standard deviation of the complete dataset. a. How many records are in each fold? (1 mark) b. In each iteration, how many records are used for training and validation? (2 marks) c. How many model fits are required in 5-fold CV? (1 mark) d. Identify the problem with standardizing before splitting and correct it. (2 marks)",
+      "solution": "• 1200/5=240 records per fold.\n• Training: 4 folds x 240=960 records.\n• Validation: 1 fold x 240=240 records.\n• Five fits, with each fold used as validation once.\n• This is data leakage because validation information contributes to the preprocessing statistics.\n• Fit the scaler on the training portion in each fold, then apply those training-derived parameters to that fold’s validation portion."
+    },
+    {
+      "number": 6,
+      "title": "Neural Networks — Weight Update",
+      "chapter": 12,
+      "marks": 6,
+      "prompt": "A neural-network connection has current weight w=0.50, learning rate eta=0.10, output-unit delta=0.20, and previous-layer activation z=0.40. a. Write the gradient-descent weight update formula. (1 mark) b. Substitute the given values. (2 marks) c. Explain the role of the learning rate. (1 mark) d. If target t=1 and output z=0.8, calculate half squared error. (2 marks)",
+      "solution": "• w_new = w - eta x delta x z.\n• w_new=0.50-(0.10 x 0.20 x 0.40).\n• w_new=0.50-0.008=0.492.\n• It controls the size of each parameter update. A very small value may make learning slow; a very large value may make training unstable.\n• E=1/2(t-z)^2=0.5(1-0.8)^2=0.5(0.04)=0.02."
+    },
+    {
+      "number": 7,
+      "title": "K-Means Clustering",
+      "chapter": 13,
+      "marks": 6,
+      "prompt": "Apply one iteration of K-Means to {2, 4, 6, 10, 12, 14}, with K=2 and initial centers C1=3 and C2=13. Use absolute distance. a. Show the assignments. (2 marks) b. Calculate updated centers. (2 marks) c. Calculate the squared-distance objective for these clusters. (2 marks)",
+      "solution": "• 2, 4, and 6 are closer to C1=3.\n• 10, 12, and 14 are closer to C2=13.\n• C1={2,4,6}; C2={10,12,14}.\n• C1=(2+4+6)/3=12/3=4.\n• C2=(10+12+14)/3=36/3=12.\n• For C1: (2-4)^2+(4-4)^2+(6-4)^2=4+0+4=8.\n• For C2: (10-12)^2+(12-12)^2+(14-12)^2=4+0+4=8. Total E=16."
+    },
+    {
+      "number": 8,
+      "title": "Machine Learning Ethics",
+      "chapter": 14,
+      "marks": 5,
+      "prompt": "An AI loan approval system uses personal data and gives applicants only a score without explaining the decision. a. Identify two ethical concerns. (2 marks) b. Explain why human oversight is important. (1 mark) c. Suggest two responsible deployment safeguards. (2 marks)",
+      "solution": "• Privacy, because sensitive personal data is used; transparency/explainability, because applicants cannot understand the score. Bias/fairness and accountability are also relevant.\n• A qualified person can review unusual cases, correct errors, and consider context that the model may miss.\n• Use data minimization, consent, and strong access controls.\n• Audit for group bias, provide understandable explanations and appeals, and assign clear organizational accountability."
+    }
+  ]
+}

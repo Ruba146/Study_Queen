@@ -1,0 +1,680 @@
+{
+  "mcq": [
+    {
+      "number": 1,
+      "q": "What is the main purpose of an intermediate representation in a compiler?",
+      "options": [
+        "It provides a machine-independent form between source-language analysis and target-code generation, supporting retargeting and optimization.",
+        "A type expression describing a function or array type.",
+        "A storage layout assigning offsets to declared fields.",
+        "A triple that refers to earlier results by instruction number."
+      ],
+      "answer": "A",
+      "explanation": "It provides a machine-independent form between source-language analysis and target-code generation, supporting retargeting and optimization."
+    },
+    {
+      "number": 2,
+      "q": "Which compiler component typically creates an intermediate representation?",
+      "options": [
+        "The front end analyzes the source program and creates the intermediate representation; the back end uses it to generate target code.",
+        "A shared node representing a repeated expression.",
+        "A back edge that returns to a loop condition.",
+        "A storage layout assigning offsets to declared fields."
+      ],
+      "answer": "A",
+      "explanation": "The front end analyzes the source program and creates the intermediate representation; the back end uses it to generate target code."
+    },
+    {
+      "number": 3,
+      "q": "What is a directed acyclic graph (DAG) used for in expression translation?",
+      "options": [
+        "It represents expressions while allowing common subexpressions to share a single node.",
+        "A quadruple whose result field names the destination.",
+        "A control-flow graph with labeled blocks and edges.",
+        "A shared node representing a repeated expression."
+      ],
+      "answer": "A",
+      "explanation": "It represents expressions while allowing common subexpressions to share a single node."
+    },
+    {
+      "number": 4,
+      "q": "What property distinguishes a DAG from a general directed graph?",
+      "options": [
+        "A quadruple with fields: operator, arg1, arg2, result.",
+        "A phi function used to merge SSA values at control-flow joins.",
+        "A DAG contains no directed cycles.",
+        "A triple that refers to earlier results by instruction number."
+      ],
+      "answer": "C",
+      "explanation": "A DAG contains no directed cycles."
+    },
+    {
+      "number": 5,
+      "q": "What is the value-number method used to construct DAGs for expressions?",
+      "options": [
+        "A triple operand written as a reference to another triple.",
+        "A temporary variable holding an intermediate result.",
+        "It assigns value numbers to leaves and operator nodes so identical computations can be recognized and shared.",
+        "A type expression describing a function or array type."
+      ],
+      "answer": "C",
+      "explanation": "It assigns value numbers to leaves and operator nodes so identical computations can be recognized and shared."
+    },
+    {
+      "number": 6,
+      "q": "What is three-address code (TAC)?",
+      "options": [
+        "A short-circuit evaluation that skips unnecessary operands.",
+        "A sequence of simple, assembly-like intermediate instructions in which each instruction uses at most three addresses/operands.",
+        "A triple operand written as a reference to another triple.",
+        "A control-flow graph with labeled blocks and edges."
+      ],
+      "answer": "B",
+      "explanation": "A sequence of simple, assembly-like intermediate instructions in which each instruction uses at most three addresses/operands."
+    },
+    {
+      "number": 7,
+      "q": "How many operators may appear on the right side of a TAC assignment instruction?",
+      "options": [
+        "A type expression describing a function or array type.",
+        "At most one operator.",
+        "A temporary variable holding an intermediate result.",
+        "A short-circuit evaluation that skips unnecessary operands."
+      ],
+      "answer": "B",
+      "explanation": "At most one operator."
+    },
+    {
+      "number": 8,
+      "q": "Why does TAC often introduce temporary names?",
+      "options": [
+        "A short-circuit evaluation that skips unnecessary operands.",
+        "A temporary holds the result of an individual operation so a complex expression can be broken into simple instructions.",
+        "An explicit conversion inserted between incompatible types.",
+        "A directed acyclic graph that shares common subexpressions."
+      ],
+      "answer": "B",
+      "explanation": "A temporary holds the result of an individual operation so a complex expression can be broken into simple instructions."
+    },
+    {
+      "number": 9,
+      "q": "Which quadruple field identifies the operation?",
+      "options": [
+        "The op field.",
+        "A shared node representing a repeated expression.",
+        "A temporary variable holding an intermediate result.",
+        "Three-address code, with at most one operator per instruction."
+      ],
+      "answer": "A",
+      "explanation": "The op field."
+    },
+    {
+      "number": 10,
+      "q": "What are the four fields of a quadruple?",
+      "options": [
+        "A shared node representing a repeated expression.",
+        "(op, arg1, arg2, result).",
+        "A type expression describing a function or array type.",
+        "A storage layout assigning offsets to declared fields."
+      ],
+      "answer": "B",
+      "explanation": "(op, arg1, arg2, result)."
+    },
+    {
+      "number": 11,
+      "q": "How is the result of a triple instruction identified?",
+      "options": [
+        "A triple that refers to earlier results by instruction number.",
+        "By the position or index of the triple rather than by an explicit result temporary name.",
+        "A storage layout assigning offsets to declared fields.",
+        "A triple operand written as a reference to another triple."
+      ],
+      "answer": "B",
+      "explanation": "By the position or index of the triple rather than by an explicit result temporary name."
+    },
+    {
+      "number": 12,
+      "q": "What is the main difference between quadruples and triples?",
+      "options": [
+        "A triple that refers to earlier results by instruction number.",
+        "A short-circuit evaluation that skips unnecessary operands.",
+        "Three-address code, with at most one operator per instruction.",
+        "Quadruples store an explicit result field; triples refer to results by instruction positions."
+      ],
+      "answer": "D",
+      "explanation": "Quadruples store an explicit result field; triples refer to results by instruction positions."
+    },
+    {
+      "number": 13,
+      "q": "What is an indirect triple representation?",
+      "options": [
+        "A temporary variable holding an intermediate result.",
+        "A Boolean expression translated into conditional jumps.",
+        "A type checker that verifies operand and operator compatibility.",
+        "A representation that uses a pointer list to refer to triples, allowing the execution order to be changed by rearranging pointers."
+      ],
+      "answer": "D",
+      "explanation": "A representation that uses a pointer list to refer to triples, allowing the execution order to be changed by rearranging pointers."
+    },
+    {
+      "number": 14,
+      "q": "What is the defining property of static single-assignment (SSA) form?",
+      "options": [
+        "A shared node representing a repeated expression.",
+        "Each variable is assigned exactly once; new versions are used for subsequent assignments.",
+        "A declaration sequence that determines storage offsets.",
+        "A type expression describing a function or array type."
+      ],
+      "answer": "B",
+      "explanation": "Each variable is assigned exactly once; new versions are used for subsequent assignments."
+    },
+    {
+      "number": 15,
+      "q": "What is the purpose of type checking?",
+      "options": [
+        "A Boolean expression translated into conditional jumps.",
+        "A quadruple with fields: operator, arg1, arg2, result.",
+        "To verify that operand and expression types conform to the language's type rules.",
+        "A short-circuit evaluation that skips unnecessary operands."
+      ],
+      "answer": "C",
+      "explanation": "To verify that operand and expression types conform to the language's type rules."
+    },
+    {
+      "number": 16,
+      "q": "What is a type expression?",
+      "options": [
+        "A basic type or a structured type formed by applying a type constructor to type expressions.",
+        "A declaration sequence that determines storage offsets.",
+        "A triple operand written as a reference to another triple.",
+        "A shared node representing a repeated expression."
+      ],
+      "answer": "A",
+      "explanation": "A basic type or a structured type formed by applying a type constructor to type expressions."
+    },
+    {
+      "number": 17,
+      "q": "Which type constructor represents a function from type s to type t?",
+      "options": [
+        "The arrow constructor s → t.",
+        "A temporary variable holding an intermediate result.",
+        "A control-flow graph with labeled blocks and edges.",
+        "Static single assignment, where each variable is assigned once."
+      ],
+      "answer": "A",
+      "explanation": "The arrow constructor s → t."
+    },
+    {
+      "number": 18,
+      "q": "What does the type void denote?",
+      "options": [
+        "A type expression describing a function or array type.",
+        "A Boolean expression translated into conditional jumps.",
+        "A back edge that returns to a loop condition.",
+        "The absence of a value."
+      ],
+      "answer": "D",
+      "explanation": "The absence of a value."
+    },
+    {
+      "number": 19,
+      "q": "What is structural type equivalence based on?",
+      "options": [
+        "The structure of type expressions and the equivalence of their component types.",
+        "A triple operand written as a reference to another triple.",
+        "An explicit conversion inserted between incompatible types.",
+        "A phi function used to merge SSA values at control-flow joins."
+      ],
+      "answer": "A",
+      "explanation": "The structure of type expressions and the equivalence of their component types."
+    },
+    {
+      "number": 20,
+      "q": "What is the purpose of a type environment?",
+      "options": [
+        "It records type information for names so the compiler can check expressions and declarations.",
+        "A storage layout assigning offsets to declared fields.",
+        "A control-flow graph with labeled blocks and edges.",
+        "A short-circuit evaluation that skips unnecessary operands."
+      ],
+      "answer": "A",
+      "explanation": "It records type information for names so the compiler can check expressions and declarations."
+    },
+    {
+      "number": 21,
+      "q": "What does storage layout determine for a declared name?",
+      "options": [
+        "A control-flow graph with labeled blocks and edges.",
+        "A phi function used to merge SSA values at control-flow joins.",
+        "The storage required and the location or offset assigned to the name.",
+        "A syntax tree with duplicated subexpressions."
+      ],
+      "answer": "C",
+      "explanation": "The storage required and the location or offset assigned to the name."
+    },
+    {
+      "number": 22,
+      "q": "Why does the compiler need type information when translating array references?",
+      "options": [
+        "A triple operand written as a reference to another triple.",
+        "A storage layout assigning offsets to declared fields.",
+        "An explicit conversion inserted between incompatible types.",
+        "It needs element-size and type information to calculate the address of an indexed element."
+      ],
+      "answer": "D",
+      "explanation": "It needs element-size and type information to calculate the address of an indexed element."
+    },
+    {
+      "number": 23,
+      "q": "What is type synthesis?",
+      "options": [
+        "Inferring the type of a whole construct from the types of its parts.",
+        "A quadruple whose result field names the destination.",
+        "Three-address code, with at most one operator per instruction.",
+        "A syntax tree with duplicated subexpressions."
+      ],
+      "answer": "A",
+      "explanation": "Inferring the type of a whole construct from the types of its parts."
+    },
+    {
+      "number": 24,
+      "q": "What is type inference?",
+      "options": [
+        "A triple that refers to earlier results by instruction number.",
+        "A Boolean expression translated into conditional jumps.",
+        "Determining a construct's type from how it is used, potentially without explicit declarations for names.",
+        "A directed acyclic graph that shares common subexpressions."
+      ],
+      "answer": "C",
+      "explanation": "Determining a construct's type from how it is used, potentially without explicit declarations for names."
+    },
+    {
+      "number": 25,
+      "q": "What is type coercion?",
+      "options": [
+        "Three-address code, with at most one operator per instruction.",
+        "A quadruple whose result field names the destination.",
+        "A directed acyclic graph that shares common subexpressions.",
+        "An implicit type conversion supplied by the compiler when the language permits it."
+      ],
+      "answer": "D",
+      "explanation": "An implicit type conversion supplied by the compiler when the language permits it."
+    },
+    {
+      "number": 26,
+      "q": "What is a cast?",
+      "options": [
+        "A back edge that returns to a loop condition.",
+        "An explicit type conversion requested by the programmer.",
+        "A triple that refers to earlier results by instruction number.",
+        "A directed acyclic graph that shares common subexpressions."
+      ],
+      "answer": "B",
+      "explanation": "An explicit type conversion requested by the programmer."
+    },
+    {
+      "number": 27,
+      "q": "Which conversion is intended to preserve information: widening or narrowing?",
+      "options": [
+        "A type checker that verifies operand and operator compatibility.",
+        "Widening conversion.",
+        "An explicit conversion inserted between incompatible types.",
+        "A declaration sequence that determines storage offsets."
+      ],
+      "answer": "B",
+      "explanation": "Widening conversion."
+    },
+    {
+      "number": 28,
+      "q": "What is function or operator overloading?",
+      "options": [
+        "A short-circuit evaluation that skips unnecessary operands.",
+        "Using the same function or operator symbol for different operations selected according to operand or argument types.",
+        "A quadruple whose result field names the destination.",
+        "A shared node representing a repeated expression."
+      ],
+      "answer": "B",
+      "explanation": "Using the same function or operator symbol for different operations selected according to operand or argument types."
+    },
+    {
+      "number": 29,
+      "q": "What is short-circuit evaluation of a Boolean expression?",
+      "options": [
+        "A control-flow graph with labeled blocks and edges.",
+        "A Boolean expression translated into conditional jumps.",
+        "A declaration sequence that determines storage offsets.",
+        "Evaluation that stops as soon as the final truth value is known, without evaluating an unnecessary remaining operand."
+      ],
+      "answer": "D",
+      "explanation": "Evaluation that stops as soon as the final truth value is known, without evaluating an unnecessary remaining operand."
+    },
+    {
+      "number": 30,
+      "q": "What is the purpose of control-flow translation?",
+      "options": [
+        "A quadruple whose result field names the destination.",
+        "A directed acyclic graph that shares common subexpressions.",
+        "A type expression describing a function or array type.",
+        "To represent the order of execution and branches of statements using labels and jump instructions."
+      ],
+      "answer": "D",
+      "explanation": "To represent the order of execution and branches of statements using labels and jump instructions."
+    }
+  ],
+  "trueFalse": [
+    {
+      "number": 1,
+      "q": "An intermediate representation can help retarget a compiler to a new machine.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 2,
+      "q": "The back end normally analyzes source-language grammar and creates the initial intermediate representation.",
+      "answer": "False",
+      "explanation": "— the front end performs source analysis and creates the intermediate representation."
+    },
+    {
+      "number": 3,
+      "q": "A DAG can share one node for identical common subexpressions.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 4,
+      "q": "A DAG may contain a directed cycle.",
+      "answer": "False",
+      "explanation": "— it is acyclic."
+    },
+    {
+      "number": 5,
+      "q": "A TAC assignment instruction may contain several operators on its right-hand side.",
+      "answer": "False",
+      "explanation": "— it has at most one operator on the right-hand side."
+    },
+    {
+      "number": 6,
+      "q": "A compiler may generate temporary names to hold intermediate results.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 7,
+      "q": "A quadruple contains op, arg1, arg2, and result fields.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 8,
+      "q": "A triple stores an explicit named result field in the same way as a quadruple.",
+      "answer": "False",
+      "explanation": "— a triple's result is identified by its position."
+    },
+    {
+      "number": 9,
+      "q": "Indirect triples use a pointer list to refer to triples.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 10,
+      "q": "In SSA, a variable may be assigned repeatedly using the same version name.",
+      "answer": "False",
+      "explanation": "— each assignment has a unique version."
+    },
+    {
+      "number": 11,
+      "q": "A type expression may be formed using a type constructor.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 12,
+      "q": "The type void denotes an integer value of zero.",
+      "answer": "False",
+      "explanation": "— it denotes the absence of a value."
+    },
+    {
+      "number": 13,
+      "q": "A function type can be written s → t.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 14,
+      "q": "Type checking verifies that type usage conforms to the language's type system.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 15,
+      "q": "Type synthesis infers the type of a whole construct from the types of its parts.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 16,
+      "q": "Type inference determines a type from usage.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 17,
+      "q": "A coercion is always an explicit conversion written by the programmer.",
+      "answer": "False",
+      "explanation": "— coercion is implicit; an explicit conversion is a cast."
+    },
+    {
+      "number": 18,
+      "q": "A cast is an explicit conversion supplied by the programmer.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 19,
+      "q": "Widening conversions are generally intended to preserve information.",
+      "answer": "True",
+      "explanation": ""
+    },
+    {
+      "number": 20,
+      "q": "Short-circuit evaluation always evaluates every operand of a Boolean expression.",
+      "answer": "False",
+      "explanation": "— it may stop when the result is already known."
+    }
+  ],
+  "written": [
+    {
+      "number": 21,
+      "q": "Define a type expression and give two examples of type constructors from the lecture.",
+      "guide": "A type expression is a basic type or a type formed by applying a type constructor. Examples include array constructors and the function arrow constructor; record and Cartesian-product constructors are also used.",
+      "chapter": 6
+    },
+    {
+      "number": 22,
+      "q": "Write a function type for a function that takes an integer and returns a Boolean.",
+      "guide": "integer → boolean.",
+      "chapter": 6
+    },
+    {
+      "number": 23,
+      "q": "What does a Cartesian product type s × t represent?",
+      "guide": "A product or tuple containing values of types s and t; it can represent a list of parameter types.",
+      "chapter": 6
+    },
+    {
+      "number": 24,
+      "q": "What is a record type?",
+      "guide": "A type expression formed from named fields and their types; a record is a data structure with named fields.",
+      "chapter": 6
+    },
+    {
+      "number": 25,
+      "q": "Explain the difference between type checking and type translation applications.",
+      "guide": "Type checking verifies that operands and constructs obey the language's type rules. Type information used in translation helps determine storage, array addresses, conversions, and the correct operator implementation.",
+      "chapter": 6
+    },
+    {
+      "number": 26,
+      "q": "Why does a compiler need the type of a name to determine storage layout?",
+      "guide": "The type tells the compiler how much storage the name requires and contributes to calculating its location or offset.",
+      "chapter": 6
+    },
+    {
+      "number": 27,
+      "q": "What is structural equivalence of type expressions?",
+      "guide": "Two type expressions are structurally equivalent when their structures match according to the type constructors and their corresponding component types, including matching basic types.",
+      "chapter": 6
+    },
+    {
+      "number": 28,
+      "q": "Explain the ambiguity that can arise when type names are used.",
+      "guide": "A type name may stand for itself as a distinct named type or may be treated as an abbreviation for another type expression; the language's equivalence rules determine which interpretation applies.",
+      "chapter": 6
+    },
+    {
+      "number": 29,
+      "q": "What is the role of declarations in intermediate-code generation?",
+      "guide": "Declarations provide type and name information needed for type checking, storage allocation, and later translation.",
+      "chapter": 6
+    },
+    {
+      "number": 30,
+      "q": "What information is needed to lay out local names in storage?",
+      "guide": "The type and width of each declared name, together with the current offset and the language's storage-layout rules.",
+      "chapter": 6
+    },
+    {
+      "number": 31,
+      "q": "If an integer occupies 4 bytes and a local integer variable starts at offset 0, what is the next offset after allocating it?",
+      "guide": "The next offset is 4, because offset advances by the variable's 4-byte width.",
+      "chapter": 6
+    },
+    {
+      "number": 32,
+      "q": "Three local objects have widths 4, 8, and 2 bytes and are placed consecutively starting at offset 0. Give their offsets and final size.",
+      "guide": "Offsets are 0, 4, and 12. The final size is 4+8+2=14 bytes, assuming no alignment padding.",
+      "chapter": 6
+    },
+    {
+      "number": 33,
+      "q": "Why may a record or class need field-offset information?",
+      "guide": "The compiler must locate each named field relative to the beginning of the record or object.",
+      "chapter": 6
+    },
+    {
+      "number": 34,
+      "q": "What is the purpose of a sequence-of-declarations calculation?",
+      "guide": "It computes the storage position of each declared name by advancing the current offset according to the width of each declaration.",
+      "chapter": 6
+    },
+    {
+      "number": 35,
+      "q": "What is type synthesis? Give the example from the lecture.",
+      "guide": "Type synthesis uses the types of parts to infer the type of the whole; for example, integer + real = real.",
+      "chapter": 6
+    },
+    {
+      "number": 36,
+      "q": "What is type inference, and how does it differ from type synthesis?",
+      "guide": "Type inference determines a construct's type from its usage. Type synthesis derives the whole construct's type from the types of its component parts.",
+      "chapter": 6
+    },
+    {
+      "number": 37,
+      "q": "Distinguish coercion from a cast.",
+      "guide": "Coercion is an implicit conversion inserted by the compiler when permitted by the language. A cast is an explicit conversion written by the programmer.",
+      "chapter": 6
+    },
+    {
+      "number": 38,
+      "q": "Compare widening and narrowing conversions.",
+      "guide": "Widening conversions are intended to preserve information; narrowing conversions may lose information.",
+      "chapter": 6
+    },
+    {
+      "number": 39,
+      "q": "Why do type-conversion rules depend on the programming language?",
+      "guide": "Each language defines which types are compatible and which implicit or explicit conversions are allowed, so a conversion accepted in one language may be rejected in another.",
+      "chapter": 6
+    },
+    {
+      "number": 40,
+      "q": "What is operator overloading?",
+      "guide": "It allows the same operator symbol to represent different operations for different operand types; type information is used to select the appropriate operation.",
+      "chapter": 6
+    }
+  ],
+  "diagram": [
+    {
+      "number": 41,
+      "q": "DIAGRAM 1 — Expression DAG. Draw a DAG for (a+b)*(a+b). Identify the shared node.",
+      "guide": "Create one + node with children a and b. Both input edges of the * node point to that same + node, showing the common subexpression is shared.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 42,
+      "q": "DIAGRAM 2 — Syntax tree versus DAG. The expression a*b + a*b is shown with two repeated a*b branches in a tree. Explain the DAG change.",
+      "guide": "The two identical multiplication subtrees are represented by one shared * node with operands a and b; the + node refers to that node twice.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 43,
+      "q": "DIAGRAM 3 — TAC flow. Convert the expression x = a + b*c into a sequence of three-address instructions.",
+      "guide": "t1 = b*c; t2 = a+t1; x=t2. Each instruction has at most one operator on the right.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 44,
+      "q": "DIAGRAM 4 — Quadruple table. Complete the quadruples for t1=a−b; t2=t1+c.",
+      "guide": "(−, a, b, t1); (+, t1, c, t2). The fields are op, arg1, arg2, result.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 45,
+      "q": "DIAGRAM 5 — Triple references. Triple 0 computes a+b; triple 1 multiplies the result of triple 0 by c. Write the triple diagram.",
+      "guide": "0: (+, a, b); 1: (*, (0), c). The reference (0) denotes the result of the first triple.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 46,
+      "q": "DIAGRAM 6 — SSA version diagram. A variable x is assigned first a+b and then x*2. Rewrite the two definitions with unique versions.",
+      "guide": "x₁ = a+b; x₂ = x₁*2. Each assignment defines a new version.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 47,
+      "q": "DIAGRAM 7 — Storage layout. A memory diagram has three consecutive fields with widths 4, 8, and 2 bytes, starting at offset 0. Label their offsets.",
+      "guide": "Field 1 starts at 0; field 2 starts at 4; field 3 starts at 12. Final size is 14 bytes, assuming no alignment padding.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 48,
+      "q": "DIAGRAM 8 — Type expression tree. Draw the type constructor tree for a function from integer to an array of 10 real values.",
+      "guide": "The root is →; its left child is integer; its right child is array(10, real).",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 49,
+      "q": "DIAGRAM 9 — Short-circuit AND flow. Draw the control-flow branches for A && B with true and false destinations.",
+      "guide": "Evaluate A first. If A is false, jump directly to the false destination. If A is true, evaluate B and branch to the destination matching B.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    },
+    {
+      "number": 50,
+      "q": "DIAGRAM 10 — While control-flow diagram. A loop has condition C and body S. Write the label/jump sequence represented by the flowchart.",
+      "guide": "Ltest: evaluate C; ifFalse C goto Lexit; execute S; goto Ltest; Lexit: continue. The back edge returns to the condition test.",
+      "chapter": 6,
+      "hint": "Attempt the drawing first, then reveal the colorful worked diagram."
+    }
+  ]
+}

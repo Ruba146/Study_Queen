@@ -1,0 +1,174 @@
+{
+  "title": "Compiler Construction · Mock Final Model B",
+  "totalMarks": 50,
+  "questions": [
+    {
+      "number": 1,
+      "marks": 1,
+      "type": "trueFalse",
+      "question": "True or False: A DAG can share a single node for a repeated common subexpression.",
+      "answer": "True",
+      "solution": "True — shared nodes avoid representing the same computation twice."
+    },
+    {
+      "number": 2,
+      "marks": 8,
+      "type": "written",
+      "question": "For the expression (a + b) * c, draw the syntax tree and write its postfix traversal.",
+      "diagram": true,
+      "solution": "The root is *. Its left child is + with leaves a and b; its right child is c. Postfix traversal: a b + c *."
+    },
+    {
+      "number": 3,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which attribute flow is characteristic of a synthesized attribute?",
+      "options": {
+        "A": "From parent to child",
+        "B": "From right sibling to left sibling",
+        "C": "From children to parent",
+        "D": "From lexer to parser only"
+      },
+      "answer": "C",
+      "solution": "Synthesized values are computed from descendants and flow upward."
+    },
+    {
+      "number": 4,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What does GOTO(I, X) do in an LR item automaton?",
+      "options": {
+        "A": "Deletes all items containing X",
+        "B": "Moves the dot past X and takes closure",
+        "C": "Reverses the production",
+        "D": "Finds FOLLOW(X)"
+      },
+      "answer": "B",
+      "solution": "GOTO advances the dot over X in matching items, then applies closure."
+    },
+    {
+      "number": 5,
+      "marks": 6,
+      "type": "written",
+      "question": "Remove immediate left recursion from E → E + T | T.",
+      "diagram": false,
+      "solution": "E → T E′; E′ → + T E′ | ε. The recursive suffix +T is moved into E′."
+    },
+    {
+      "number": 6,
+      "marks": 1,
+      "type": "mcq",
+      "question": "When is a production A → α placed in M[A,a] for an LL(1) table?",
+      "options": {
+        "A": "For every a in FOLLOW(A) only",
+        "B": "For every a in FIRST(α) − {ε}",
+        "C": "For every terminal in the grammar",
+        "D": "Only when α is empty"
+      },
+      "answer": "B",
+      "solution": "Place A → α in columns for terminals in FIRST(α) − {ε}."
+    },
+    {
+      "number": 7,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What does a completed LR item [A → α ·] indicate?",
+      "options": {
+        "A": "The parser has recognized the handle α",
+        "B": "The parser must always accept",
+        "C": "The dot returns to the start",
+        "D": "A new nonterminal must be scanned"
+      },
+      "answer": "A",
+      "solution": "The production is complete; the parser may reduce when the parsing table allows it."
+    },
+    {
+      "number": 8,
+      "marks": 6,
+      "type": "written",
+      "question": "Given S → A b and A → aA | ε, calculate FIRST(S) and FOLLOW(A).",
+      "diagram": false,
+      "solution": "FIRST(A) = {a, ε}; therefore FIRST(S) = {a, b}. Since b immediately follows A, FOLLOW(A) = {b}."
+    },
+    {
+      "number": 9,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which dependency is not permitted in an L-attributed definition for A → B C?",
+      "options": {
+        "A": "C.inh depends on A.env",
+        "B": "C.inh depends on B.type",
+        "C": "B.inh depends on C.type",
+        "D": "B.inh depends on A.env"
+      },
+      "answer": "C",
+      "solution": "B appears before C, so B.inh cannot depend on the later right sibling C."
+    },
+    {
+      "number": 10,
+      "marks": 8,
+      "type": "written",
+      "question": "A memory layout starts at offset 0 and contains fields of widths 4, 8, and 2 bytes, with no alignment padding. Find each field's offset and total size.",
+      "diagram": false,
+      "solution": "Field 1 offset = 0; Field 2 offset = 4; Field 3 offset = 12. Total size = 4 + 8 + 2 = 14 bytes."
+    },
+    {
+      "number": 11,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What does a φ (phi) function do in SSA?",
+      "options": {
+        "A": "Removes all temporary variables",
+        "B": "Merges values from different control-flow paths",
+        "C": "Computes FIRST sets",
+        "D": "Converts NFA to DFA"
+      },
+      "answer": "B",
+      "solution": "A φ function selects the appropriate incoming SSA value at a control-flow join."
+    },
+    {
+      "number": 12,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What is the main purpose of a quadruple's result field?",
+      "options": {
+        "A": "To store the destination of the operation",
+        "B": "To store the grammar start symbol",
+        "C": "To store the parser lookahead",
+        "D": "To store the source line only"
+      },
+      "answer": "A",
+      "solution": "The result field names the temporary or variable receiving the operation's value."
+    },
+    {
+      "number": 13,
+      "marks": 12,
+      "type": "written",
+      "question": "For the grammar S′ → S; S → B B; B → a B | c, describe the purpose of the augmented production and the accepting LR item.",
+      "diagram": false,
+      "solution": "The augmented production introduces a unique start production. The accepting item is [S′ → S ·], reached when the whole start symbol has been recognized."
+    },
+    {
+      "number": 14,
+      "marks": 1,
+      "type": "trueFalse",
+      "question": "True or False: FOLLOW sets may contain ε as an element.",
+      "answer": "False",
+      "solution": "False — FOLLOW contains terminals and possibly $, but not ε."
+    },
+    {
+      "number": 15,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which statement about triples is correct?",
+      "options": {
+        "A": "They always contain four fields",
+        "B": "They refer to prior results by instruction position",
+        "C": "They require a separate result name in every row",
+        "D": "They are used only for lexical analysis"
+      },
+      "answer": "B",
+      "solution": "A triple result is identified by its position; later triples can refer to it, e.g. (0)."
+    }
+  ]
+}

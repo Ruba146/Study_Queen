@@ -1,69 +1,315 @@
 {
   "id": "E4",
+  "title": "Advanced Mock Exam D",
+  "course": "Compiler Construction",
+  "chapters": "4–6",
   "questions": [
     {
       "number": 1,
-      "title": "Conditional Probability and Bayes’ Rule",
-      "chapter": 8,
-      "marks": 6,
-      "prompt": "A factory has two production lines. Line A makes 60% of items and has a defect rate of 2%. Line B makes 40% of items and has a defect rate of 5%. a. Calculate the probability that a randomly selected item is defective. (3 marks) b. If an item is defective, calculate the probability it came from Line B. (3 marks)",
-      "solution": "• P(D)=P(D|A)P(A)+P(D|B)P(B).\n• =(0.02)(0.60)+(0.05)(0.40)=0.012+0.020=0.032=3.2%.\n• P(B|D)=P(D|B)P(B)/P(D).\n• =(0.05 x 0.40)/0.032=0.020/0.032=0.625=62.5%."
+      "type": "trueFalse",
+      "question": "True or False: In a syntax-directed definition, semantic rules are associated with grammar productions.",
+      "prompt": "True or False: In a syntax-directed definition, semantic rules are associated with grammar productions.",
+      "answer": "True",
+      "solution": "rules define attribute computations for productions."
     },
     {
       "number": 2,
-      "title": "Decision Trees — Information Gain",
-      "chapter": 9,
-      "marks": 6,
-      "prompt": "A parent node contains 8 Yes and 8 No examples. A split creates Left (6 Yes, 2 No) and Right (2 Yes, 6 No). a. Calculate parent entropy. (2 marks) b. Calculate child entropy and weighted entropy. (2 marks) c. Calculate information gain. (2 marks)",
-      "solution": "• The parent has p(Yes)=p(No)=0.5.\n• H(parent)=-[0.5log2(0.5)+0.5log2(0.5)]=1 bit.\n• Each child has proportions 0.75 and 0.25.\n• H(child)=-[0.75log2(0.75)+0.25log2(0.25)] approximately 0.811.\n• Weighted entropy=(8/16)(0.811)+(8/16)(0.811)=0.811.\n• IG=1-0.811=0.189 bits."
+      "type": "trueFalse",
+      "question": "True or False: If a nonterminal derives ε, ε is included in its FIRST set.",
+      "prompt": "True or False: If a nonterminal derives ε, ε is included in its FIRST set.",
+      "answer": "True",
+      "solution": "FIRST records ε when the symbol can derive the empty string."
     },
     {
       "number": 3,
-      "title": "Ensembles — Weighted Voting",
-      "chapter": 10,
-      "marks": 5,
-      "prompt": "Two weak classifiers vote on a binary class. Classifier 1 predicts +1 with weight 0.8. Classifier 2 predicts -1 with weight 0.3. The ensemble uses sign(sum alpha_m h_m(x)). a. Calculate the weighted vote score. (2 marks) b. Determine the final class. (1 mark) c. Explain why the weights matter. (2 marks)",
-      "solution": "• Score=(0.8)(+1)+(0.3)(-1)=0.8-0.3=0.5.\n• The score is positive, so sign(0.5)=+1.\n• Each learner’s influence depends on its weight. A learner with a larger weight contributes more strongly to the final decision."
+      "type": "written",
+      "question": "Given a CFG expression tree for (p+q)/(r-s), draw its AST and write postfix notation.",
+      "prompt": "Given a CFG expression tree for (p+q)/(r-s), draw its AST and write postfix notation.",
+      "solution": "Root /; left child + with p,q; right child − with r,s. Postfix: p q + r s − /.",
+      "diagram": true
     },
     {
       "number": 4,
-      "title": "Chapter 11 — Full Evaluation",
-      "chapter": 11,
-      "marks": 8,
-      "prompt": "A model is evaluated on 400 samples. The confusion matrix is shown below. Actual / Predicted Positive Negative Positive TP = 140 FN = 30 Negative FP = 20 TN = 210 a. Calculate accuracy and error. (2 marks) b. Calculate precision and recall. (2 marks) c. Calculate specificity. (1 mark) d. Calculate F1-score. (2 marks) e. Explain the meaning of false negatives in this application. (1 mark)",
-      "solution": "• Accuracy=(140+210)/400=350/400=0.875=87.5%.\n• Error=(20+30)/400=50/400=0.125=12.5%.\n• Precision=140/(140+20)=140/160=0.875=87.5%.\n• Recall=140/(140+30)=140/170=0.8235=82.35%.\n• Specificity=210/(210+20)=210/230=0.9130=91.3%.\n• F1=2(0.875)(0.8235)/(0.875+0.8235)=0.8485 approximately 84.9%.\n• They are actual positive cases that the model incorrectly predicts as negative."
+      "type": "trueFalse",
+      "question": "True or False: A φ function is evaluated at a control-flow join based on the incoming predecessor.",
+      "prompt": "True or False: A φ function is evaluated at a control-flow join based on the incoming predecessor.",
+      "answer": "True",
+      "solution": "it selects the appropriate reaching definition."
     },
     {
       "number": 5,
-      "title": "Chapter 11 — Cross-Validation and Error Types",
-      "chapter": 11,
-      "marks": 6,
-      "prompt": "A dataset contains 900 samples. A researcher chooses 10-fold cross-validation. In a separate medical test, false negatives are considered more harmful than false positives. a. How many samples are in each fold? (1 mark) b. How many samples are used for training and validation in each iteration? (2 marks) c. How many times is the model fitted? (1 mark) d. Which metric should receive particular attention in the medical example, and why? (2 marks)",
-      "solution": "• 900/10=90 samples per fold.\n• Training: 9 folds x 90=810 samples. Validation: 1 fold=90 samples.\n• 10 fits, one for each validation fold.\n• Recall should receive particular attention because false negatives reduce recall. High recall means a larger proportion of actual positive patients are detected."
+      "type": "trueFalse",
+      "question": "True or False: A circular attribute dependency may make evaluation impossible.",
+      "prompt": "True or False: A circular attribute dependency may make evaluation impossible.",
+      "answer": "True",
+      "solution": "no topological order exists for a directed cycle."
     },
     {
       "number": 6,
-      "title": "Neural Networks — One-Hot Encoding and Error",
-      "chapter": 12,
-      "marks": 6,
-      "prompt": "A classifier predicts one of four fruit classes in this order: Apple, Banana, Orange, Strawberry. Its output for one sample is [0.1, 0.2, 0.6, 0.1]. The true class is Orange. a. Write the target one-hot vector. (1 mark) b. Identify the predicted class. (1 mark) c. Calculate half squared error across the four outputs. (3 marks) d. Explain one purpose of one-hot encoding. (1 mark)",
-      "solution": "• Orange is the third class, so target=[0,0,1,0].\n• The largest output is 0.6 in the third position, so the predicted class is Orange.\n• E=1/2[(0-0.1)^2+(0-0.2)^2+(1-0.6)^2+(0-0.1)^2].\n• =1/2[0.01+0.04+0.16+0.01]=1/2(0.22)=0.11.\n• It represents a categorical class as a vector with one active position, allowing a multi-class target to be used by a model."
+      "type": "written",
+      "question": "Draw a dependency graph for X.syn=f(Y.syn,Z.syn) and Z.inh=g(X.env). Identify the direction of information flow.",
+      "prompt": "Draw a dependency graph for X.syn=f(Y.syn,Z.syn) and Z.inh=g(X.env). Identify the direction of information flow.",
+      "solution": "Edges: Y.syn→X.syn, Z.syn→X.syn, and X.env→Z.inh. The inherited value flows from parent context to Z; synthesized child values flow upward.",
+      "diagram": true
     },
     {
       "number": 7,
-      "title": "K-Means Clustering — Distance and Objective",
-      "chapter": 13,
-      "marks": 6,
-      "prompt": "Two cluster centers are C1=(1,2) and C2=(5,5). A point is X=(4,3). Use squared Euclidean distance. a. Calculate squared distance from X to C1. (2 marks) b. Calculate squared distance from X to C2. (2 marks) c. Assign X to a cluster and explain. (2 marks)",
-      "solution": "• d^2(X,C1)=(4-1)^2+(3-2)^2=9+1=10.\n• d^2(X,C2)=(4-5)^2+(3-5)^2=1+4=5.\n• Assign X to C2 because 5 < 10. K-means assigns a point to the nearest centroid."
+      "type": "written",
+      "question": "For E→E+T|T, T→T*F|F, F→id|(E), explain why this grammar is suitable for expressing precedence and left associativity.",
+      "prompt": "For E→E+T|T, T→T*F|F, F→id|(E), explain why this grammar is suitable for expressing precedence and left associativity.",
+      "solution": "The hierarchy E/T/F places + below * and atoms at F. Left recursion in E and T makes + and * left associative, respectively."
     },
     {
       "number": 8,
-      "title": "Machine Learning Ethics",
-      "chapter": 14,
-      "marks": 5,
-      "prompt": "An AI system makes high-impact decisions, but the organization says that the algorithm alone is responsible for any mistakes. a. Identify the ethical issue. (1 mark) b. Explain why the organization remains responsible. (2 marks) c. Give two safeguards. (2 marks)",
-      "solution": "• Accountability and responsibility.\n• People and organizations choose, validate, deploy, and monitor the system. An algorithm cannot replace organizational responsibility for its use and consequences.\n• Maintain human oversight and an appeal process.\n• Document decisions, audit outcomes, monitor performance, and assign clear responsibility to the deploying organization."
+      "type": "mcq",
+      "question": "A reduce action in an SLR table for A→β is entered under:",
+      "prompt": "A reduce action in an SLR table for A→β is entered under:",
+      "options": {
+        "A": "FOLLOW(A)",
+        "B": "FIRST(β) only",
+        "C": "All terminals",
+        "D": "The set of nonterminals"
+      },
+      "answer": "A",
+      "solution": "SLR uses FOLLOW(A) to determine reduce lookaheads."
+    },
+    {
+      "number": 9,
+      "type": "written",
+      "question": "A variable has base address 400, lower array bound 1, element width 4 bytes. Find the address of A[6].",
+      "prompt": "A variable has base address 400, lower array bound 1, element width 4 bytes. Find the address of A[6].",
+      "solution": "Address = 400 + (6−1)×4 = 420."
+    },
+    {
+      "number": 10,
+      "type": "trueFalse",
+      "question": "True or False: An array's element offset is independent of the element width.",
+      "prompt": "True or False: An array's element offset is independent of the element width.",
+      "answer": "False",
+      "solution": "it is multiplied by the element width."
+    },
+    {
+      "number": 11,
+      "type": "mcq",
+      "question": "For a loop with a condition and body, which edge makes the control-flow graph cyclic?",
+      "prompt": "For a loop with a condition and body, which edge makes the control-flow graph cyclic?",
+      "options": {
+        "A": "The back edge from the body to the condition",
+        "B": "The exit edge to the next block",
+        "C": "The entry edge from the start",
+        "D": "A terminal transition"
+      },
+      "answer": "A",
+      "solution": "The body returns to the test, forming a cycle."
+    },
+    {
+      "number": 12,
+      "type": "trueFalse",
+      "question": "True or False: In TAC, a single instruction may contain several nested binary operators on the right-hand side.",
+      "prompt": "True or False: In TAC, a single instruction may contain several nested binary operators on the right-hand side.",
+      "answer": "False",
+      "solution": "complex expressions are decomposed into simple instructions."
+    },
+    {
+      "number": 13,
+      "type": "trueFalse",
+      "question": "True or False: In SSA, two assignments to the same source variable receive distinct versions.",
+      "prompt": "True or False: In SSA, two assignments to the same source variable receive distinct versions.",
+      "answer": "True",
+      "solution": "each definition has a unique version."
+    },
+    {
+      "number": 14,
+      "type": "trueFalse",
+      "question": "True or False: Left factoring and left-recursion elimination are the same grammar transformation.",
+      "prompt": "True or False: Left factoring and left-recursion elimination are the same grammar transformation.",
+      "answer": "False",
+      "solution": "they address different grammar issues."
+    },
+    {
+      "number": 15,
+      "type": "mcq",
+      "question": "Which grammar property is most directly addressed by left factoring?",
+      "prompt": "Which grammar property is most directly addressed by left factoring?",
+      "options": {
+        "A": "A common prefix among alternatives",
+        "B": "Immediate left recursion only",
+        "C": "Ambiguous operator precedence",
+        "D": "A cyclic dependency graph"
+      },
+      "answer": "A",
+      "solution": "Left factoring delays the choice when alternatives share a prefix."
+    },
+    {
+      "number": 16,
+      "type": "mcq",
+      "question": "Which rule is valid for synthesized attributes?",
+      "prompt": "Which rule is valid for synthesized attributes?",
+      "options": {
+        "A": "E.val = E1.val + T.val",
+        "B": "B.inh = C.syn where C is a right sibling",
+        "C": "Parent.env = child.env only",
+        "D": "A.inh = laterSibling.syn"
+      },
+      "answer": "A",
+      "solution": "The parent synthesized value is computed from child values."
+    },
+    {
+      "number": 17,
+      "type": "mcq",
+      "question": "Which operation is most likely to require an explicit type conversion?",
+      "prompt": "Which operation is most likely to require an explicit type conversion?",
+      "options": {
+        "A": "Adding an integer and a real under a language's coercion rules",
+        "B": "Adding two integers of the same type",
+        "C": "Comparing two booleans",
+        "D": "Reading a token"
+      },
+      "answer": "A",
+      "solution": "Mixed numeric types may require conversion to a common type."
+    },
+    {
+      "number": 18,
+      "type": "mcq",
+      "question": "Which representation uses a dot to indicate how much of a production has been recognized?",
+      "prompt": "Which representation uses a dot to indicate how much of a production has been recognized?",
+      "options": {
+        "A": "LR item",
+        "B": "Quadruple",
+        "C": "DAG node",
+        "D": "Type expression"
+      },
+      "answer": "A",
+      "solution": "The dot position divides recognized and expected symbols."
+    },
+    {
+      "number": 19,
+      "type": "mcq",
+      "question": "A shift/reduce conflict is commonly associated with:",
+      "prompt": "A shift/reduce conflict is commonly associated with:",
+      "options": {
+        "A": "A state allowing both a shift and a reduction for one lookahead",
+        "B": "Two completed items only",
+        "C": "An empty FOLLOW set",
+        "D": "A missing start symbol"
+      },
+      "answer": "A",
+      "solution": "The parser table has competing shift and reduce actions."
+    },
+    {
+      "number": 20,
+      "type": "written",
+      "question": "A parser state contains items A→α· and B→β·, with the same lookahead a in canonical LR(1). What conflict occurs, and how is it represented?",
+      "prompt": "A parser state contains items A→α· and B→β·, with the same lookahead a in canonical LR(1). What conflict occurs, and how is it represented?",
+      "solution": "A reduce/reduce conflict occurs: both A→α and B→β request reduction on lookahead a in the same ACTION table cell."
+    },
+    {
+      "number": 21,
+      "type": "mcq",
+      "question": "For A→BC, if ε∈FIRST(B), FIRST(A) includes:",
+      "prompt": "For A→BC, if ε∈FIRST(B), FIRST(A) includes:",
+      "options": {
+        "A": "FIRST(B)−{ε} and FIRST(C)",
+        "B": "Only FIRST(B)",
+        "C": "FOLLOW(A) only",
+        "D": "ε regardless of C"
+      },
+      "answer": "A",
+      "solution": "When B is nullable, C may contribute to FIRST(A)."
+    },
+    {
+      "number": 22,
+      "type": "mcq",
+      "question": "What is the key difference between a parse tree and an AST?",
+      "prompt": "What is the key difference between a parse tree and an AST?",
+      "options": {
+        "A": "An AST omits many grammar-only nodes and keeps essential structure",
+        "B": "An AST must contain every grammar nonterminal",
+        "C": "A parse tree has no terminals",
+        "D": "They are identical in all compilers"
+      },
+      "answer": "A",
+      "solution": "An AST is a simplified structural representation."
+    },
+    {
+      "number": 23,
+      "type": "written",
+      "question": "For S→A B; A→aA|ε; B→b|c, compute FIRST(S), FOLLOW(A), and FOLLOW(B).",
+      "prompt": "For S→A B; A→aA|ε; B→b|c, compute FIRST(S), FOLLOW(A), and FOLLOW(B).",
+      "solution": "FIRST(A)={a,ε}; FIRST(B)={b,c}; FIRST(S)={a,b,c}. FOLLOW(S)={$}; FOLLOW(A)={b,c}; FOLLOW(B)={$}."
+    },
+    {
+      "number": 24,
+      "type": "written",
+      "question": "Generate TAC and quadruples for total = base + rate * hours - discount.",
+      "prompt": "Generate TAC and quadruples for total = base + rate * hours - discount.",
+      "solution": "t1=rate*hours; t2=base+t1; t3=t2-discount; total=t3. Quadruples: (*,rate,hours,t1), (+,base,t1,t2), (-,t2,discount,t3), (assign,t3,—,total).",
+      "diagram": true
+    },
+    {
+      "number": 25,
+      "type": "mcq",
+      "question": "A topological ordering of an attribute dependency graph guarantees:",
+      "prompt": "A topological ordering of an attribute dependency graph guarantees:",
+      "options": {
+        "A": "Every dependency is evaluated before the attribute that uses it",
+        "B": "Every node is evaluated alphabetically",
+        "C": "All inherited attributes come last",
+        "D": "The root is always first"
+      },
+      "answer": "A",
+      "solution": "The order respects all directed dependency edges."
+    },
+    {
+      "number": 26,
+      "type": "written",
+      "question": "Write SSA form for: x=0; if flag then x=x+1 else x=x+2; y=x*3.",
+      "prompt": "Write SSA form for: x=0; if flag then x=x+1 else x=x+2; y=x*3.",
+      "solution": "x1=0; then: x2=x1+1; else: x3=x1+2; join: x4=φ(x2,x3); y1=x4*3."
+    },
+    {
+      "number": 27,
+      "type": "written",
+      "question": "Write short-circuit control flow for (A || B) && (C || D), branching to Ltrue and Lfalse.",
+      "prompt": "Write short-circuit control flow for (A || B) && (C || D), branching to Ltrue and Lfalse.",
+      "solution": "Evaluate A; ifTrue goto next-AND; otherwise evaluate B; ifFalse goto Lfalse. Then evaluate C; ifTrue goto Ltrue; otherwise evaluate D; ifTrue goto Ltrue; else goto Lfalse. More explicitly: A true skips B; A false evaluates B; if A||B is false, skip C,D and go Lfalse; otherwise evaluate C||D.",
+      "diagram": true
+    },
+    {
+      "number": 28,
+      "type": "written",
+      "question": "For A→B C, if C.inh=f(A.env,B.syn), write an SDT production showing correct action placement.",
+      "prompt": "For A→B C, if C.inh=f(A.env,B.syn), write an SDT production showing correct action placement.",
+      "solution": "A → B { C.inh = f(A.env, B.syn) } C. The action is placed after B and immediately before C.",
+      "diagram": true
+    },
+    {
+      "number": 29,
+      "type": "mcq",
+      "question": "In a dependency graph, an edge u→v indicates:",
+      "prompt": "In a dependency graph, an edge u→v indicates:",
+      "options": {
+        "A": "u must be evaluated before v",
+        "B": "v must be evaluated before u",
+        "C": "u and v are independent",
+        "D": "u is a parent parse node"
+      },
+      "answer": "A",
+      "solution": "The edge records a prerequisite dependency."
+    },
+    {
+      "number": 30,
+      "type": "mcq",
+      "question": "What does the address calculation B+(i−L)w represent?",
+      "prompt": "What does the address calculation B+(i−L)w represent?",
+      "options": {
+        "A": "An array element address with lower bound L",
+        "B": "A parse-table entry",
+        "C": "A DFA state transition",
+        "D": "A φ function"
+      },
+      "answer": "A",
+      "solution": "The index is adjusted by the lower bound, then scaled by element width."
     }
   ]
 }

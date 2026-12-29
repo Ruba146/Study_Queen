@@ -1,0 +1,174 @@
+{
+  "title": "Compiler Construction · Mock Final Model D",
+  "totalMarks": 50,
+  "questions": [
+    {
+      "number": 1,
+      "marks": 1,
+      "type": "trueFalse",
+      "question": "True or False: A reduce action in SLR parsing is restricted using FOLLOW of the production's left-hand side.",
+      "answer": "True",
+      "solution": "True — SLR places reductions in columns belonging to FOLLOW(A)."
+    },
+    {
+      "number": 2,
+      "marks": 6,
+      "type": "written",
+      "question": "Given the NFA-to-DFA subset construction, explain why a DFA subset containing NFA accepting state 3 is accepting.",
+      "diagram": true,
+      "solution": "A DFA state represents a set of NFA states. If that set contains state 3, which is accepting in the NFA, the corresponding DFA state is accepting."
+    },
+    {
+      "number": 3,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What does a type expression array(10, real) describe?",
+      "options": {
+        "A": "A function returning integer",
+        "B": "An array of 10 real values",
+        "C": "A real number with 10 digits",
+        "D": "A ten-byte string"
+      },
+      "answer": "B",
+      "solution": "It denotes an array containing 10 elements of type real."
+    },
+    {
+      "number": 4,
+      "marks": 8,
+      "type": "written",
+      "question": "Construct quadruples for t1 = a − b; t2 = t1 + c.",
+      "diagram": true,
+      "solution": "1. (−, a, b, t1) 2. (+, t1, c, t2). The fields are operator, arg1, arg2, and result."
+    },
+    {
+      "number": 5,
+      "marks": 8,
+      "type": "written",
+      "question": "For the grammar A → aB | c and B → d | ε, construct the non-empty LL(1) table entries.",
+      "diagram": false,
+      "solution": "M[A,a] = A → aB; M[A,c] = A → c. For B, M[B,d] = B → d and, for terminals in FOLLOW(B), use B → ε. The exact ε entries depend on FOLLOW(B)."
+    },
+    {
+      "number": 6,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What does a shift/reduce conflict mean?",
+      "options": {
+        "A": "Two reductions are possible",
+        "B": "The parser can either shift or reduce",
+        "C": "The input has no tokens",
+        "D": "The grammar has no terminals"
+      },
+      "answer": "B",
+      "solution": "The parser table requests both a shift and a reduce action in the same situation."
+    },
+    {
+      "number": 7,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What is the purpose of a triple reference such as (0)?",
+      "options": {
+        "A": "It refers to the result of triple number 0",
+        "B": "It marks the start state",
+        "C": "It indicates a FOLLOW set",
+        "D": "It names a type constructor"
+      },
+      "answer": "A",
+      "solution": "A later triple can use (0) to refer to the result computed by triple 0."
+    },
+    {
+      "number": 8,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which node is evaluated first in a synthesized-attribute tree?",
+      "options": {
+        "A": "The root",
+        "B": "A parent before its children",
+        "C": "The leaves or child values",
+        "D": "The final output node only"
+      },
+      "answer": "C",
+      "solution": "Synthesized attributes are evaluated bottom-up, beginning with available leaf values."
+    },
+    {
+      "number": 9,
+      "marks": 1,
+      "type": "trueFalse",
+      "question": "True or False: Short-circuit AND evaluates its second operand even when the first operand is false.",
+      "answer": "False",
+      "solution": "False — a false first operand determines the result, so the second operand is skipped."
+    },
+    {
+      "number": 10,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which field in a storage layout indicates where a declared field begins?",
+      "options": {
+        "A": "FIRST",
+        "B": "Offset",
+        "C": "Lookahead",
+        "D": "Kernel"
+      },
+      "answer": "B",
+      "solution": "An offset gives the starting position of a field in the storage area."
+    },
+    {
+      "number": 11,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What is the main difference between an LR(0) item and an LR(1) item?",
+      "options": {
+        "A": "LR(1) includes a lookahead terminal",
+        "B": "LR(0) includes two lookaheads",
+        "C": "LR(1) has no dot",
+        "D": "LR(0) is always top-down"
+      },
+      "answer": "A",
+      "solution": "An LR(1) item carries one lookahead terminal in addition to the production and dot position."
+    },
+    {
+      "number": 12,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which rule describes the parent synthesized value for E → E1 + T?",
+      "options": {
+        "A": "E.val = E1.val + T.val",
+        "B": "E1.val = E.val + T.val",
+        "C": "T.val = E.val",
+        "D": "E.val = FOLLOW(E)"
+      },
+      "answer": "A",
+      "solution": "The parent value is computed from the two child values."
+    },
+    {
+      "number": 13,
+      "marks": 8,
+      "type": "written",
+      "question": "For A → B C, explain why the rule B.inh = C.type violates the L-attributed condition.",
+      "diagram": false,
+      "solution": "B appears before C in the production. An inherited attribute of B cannot depend on a right sibling C, so the proposed dependency violates left-to-right L-attributed evaluation."
+    },
+    {
+      "number": 14,
+      "marks": 1,
+      "type": "mcq",
+      "question": "When does a parser accept the input?",
+      "options": {
+        "A": "Whenever it shifts a terminal",
+        "B": "When the accepting condition/table action is reached",
+        "C": "After every reduction",
+        "D": "When the stack is empty before reading input"
+      },
+      "answer": "B",
+      "solution": "The parser accepts when it reaches the designated accept action, typically with the end marker."
+    },
+    {
+      "number": 15,
+      "marks": 10,
+      "type": "written",
+      "question": "For the expression a + b * c, draw the syntax tree assuming * has higher precedence than + and explain the evaluation order.",
+      "diagram": true,
+      "solution": "The root is +; its left child is a and its right child is * with children b and c. Evaluate b*c first, then add a."
+    }
+  ]
+}

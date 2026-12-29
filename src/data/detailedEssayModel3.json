@@ -1,69 +1,315 @@
 {
   "id": "E3",
+  "title": "Advanced Mock Exam C",
+  "course": "Compiler Construction",
+  "chapters": "4–6",
   "questions": [
     {
       "number": 1,
-      "title": "Naïve Bayes Classification",
-      "chapter": 8,
-      "marks": 6,
-      "prompt": "A training set contains 70 positive and 30 negative samples. A new sample has two features with likelihoods P(x1|Positive)=0.8, P(x2|Positive)=0.5, P(x1|Negative)=0.3, and P(x2|Negative)=0.4. a. Calculate the class priors. (1 mark) b. Calculate each class score using the Naïve Bayes independence assumption. (3 marks) c. Predict the class and explain. (2 marks)",
-      "solution": "• P(Positive)=70/100=0.70; P(Negative)=30/100=0.30.\n• Positive score=0.70 x 0.80 x 0.50=0.28.\n• Negative score=0.30 x 0.30 x 0.40=0.036.\n• Predict Positive because 0.28 > 0.036. The Naïve Bayes model multiplies the prior by the conditional likelihoods of the observed features."
+      "type": "trueFalse",
+      "question": "True or False: A shared DAG node can have more than one parent/use.",
+      "prompt": "True or False: A shared DAG node can have more than one parent/use.",
+      "answer": "True",
+      "solution": "sharing is the purpose of DAG representation."
     },
     {
       "number": 2,
-      "title": "Decision Trees — Regression",
-      "chapter": 9,
-      "marks": 5,
-      "prompt": "A regression-tree leaf contains target values 4, 6, 8, and 10. a. Calculate the prediction made by the leaf using the mean. (2 marks) b. Calculate the mean squared error for this leaf. (2 marks) c. Explain why squared error penalizes large mistakes more strongly. (1 mark)",
-      "solution": "• Prediction=(4+6+8+10)/4=28/4=7.\n• MSE=[(4-7)^2+(6-7)^2+(8-7)^2+(10-7)^2]/4.\n• =(9+1+1+9)/4=20/4=5.\n• The difference is squared, so doubling the error makes its squared contribution four times larger."
+      "type": "written",
+      "question": "Given a predictive parsing table cell M[A,a] containing A→aB and A→aC, what does this indicate? Give a remedy.",
+      "prompt": "Given a predictive parsing table cell M[A,a] containing A→aB and A→aC, what does this indicate? Give a remedy.",
+      "solution": "It is a table conflict, so the grammar is not LL(1) as written. Apply grammar transformations such as left factoring, then recompute FIRST/FOLLOW and the table."
     },
     {
       "number": 3,
-      "title": "Random Forests and Boosting",
-      "chapter": 10,
-      "marks": 5,
-      "prompt": "A random forest contains 100 trees. A boosting model contains a sequence of weak learners, each added to improve the current ensemble. a. Explain how random forests combine tree predictions for classification and regression. (2 marks) b. Explain how boosting differs from random forests. (2 marks) c. State one possible risk of using too many boosting rounds. (1 mark)",
-      "solution": "• Classification: use majority voting across trees.\n• Regression: average the numeric predictions from the trees.\n• Boosting builds learners sequentially, with later learners focusing on the errors of the current ensemble. Random forests build diverse trees using bootstrap samples and feature randomness, then aggregate them.\n• The model may overfit the training data if training continues beyond the point that generalization improves."
+      "type": "mcq",
+      "question": "In SSA, after x1 is defined in one branch and x2 in another, the merge block may define:",
+      "prompt": "In SSA, after x1 is defined in one branch and x2 in another, the merge block may define:",
+      "options": {
+        "A": "x3=φ(x1,x2)",
+        "B": "x3=x1*x2",
+        "C": "x3=FOLLOW(x)",
+        "D": "x3=GOTO(x1,x2)"
+      },
+      "answer": "A",
+      "solution": "The φ function merges control-flow-specific definitions."
     },
     {
       "number": 4,
-      "title": "Chapter 11 — Confusion Matrix and Metrics",
-      "chapter": 11,
-      "marks": 8,
-      "prompt": "A classifier predicts whether a customer will cancel a subscription. It is tested on 1,000 customers. Actual / Predicted Cancel Not Cancel Cancel TP = 180 FN = 20 Not Cancel FP = 80 TN = 720 a. Calculate accuracy. (1 mark) b. Calculate error rate. (1 mark) c. Calculate precision. (1 mark) d. Calculate recall. (1 mark) e. Calculate F1-score. (2 marks) f. Explain why accuracy alone may hide a problem. (2 marks)",
-      "solution": "• Accuracy=(180+720)/1000=900/1000=0.90=90%.\n• Error=(80+20)/1000=100/1000=0.10=10%.\n• Precision=180/(180+80)=180/260=0.6923=69.2%.\n• Recall=180/(180+20)=180/200=0.90=90%.\n• F1=2(0.6923)(0.90)/(0.6923+0.90)=0.7826 approximately 78.3%.\n• Accuracy combines all correct predictions and may hide poor detection of a particular class, especially when classes are imbalanced. Precision and recall reveal different types of classification errors."
+      "type": "written",
+      "question": "For S→A B c; A→a|ε; B→b|ε, calculate FIRST(S) and state whether ε belongs to it.",
+      "prompt": "For S→A B c; A→a|ε; B→b|ε, calculate FIRST(S) and state whether ε belongs to it.",
+      "solution": "FIRST(S)={a,b,c}; ε does not belong because terminal c is mandatory and cannot vanish."
     },
     {
       "number": 5,
-      "title": "Chapter 11 — Learning Curves and Thresholds",
-      "chapter": 11,
-      "marks": 6,
-      "prompt": "A binary classifier gives a probability score for the positive class. At threshold 0.4 it predicts 120 positives; at threshold 0.8 it predicts 45 positives. Its learning curve shows low training error and much higher validation error. a. What happens to the number of predicted positives when the threshold increases? (1 mark) b. Explain the precision-recall trade-off that may occur. (2 marks) c. Diagnose the learning-curve pattern. (2 marks) d. Suggest one way to improve generalization. (1 mark)",
-      "solution": "• It decreases from 120 to 45 because fewer samples exceed the higher threshold.\n• A higher threshold often reduces false positives and may increase precision, but it can also miss more actual positives and reduce recall. The exact values depend on the data.\n• Low training error with much higher validation error indicates overfitting/high variance.\n• Reduce model complexity, regularize, add representative training data, or tune with cross-validation."
+      "type": "mcq",
+      "question": "Which attribute definition is guaranteed to be evaluable in a single bottom-up traversal?",
+      "prompt": "Which attribute definition is guaranteed to be evaluable in a single bottom-up traversal?",
+      "options": {
+        "A": "S-attributed",
+        "B": "L-attributed only",
+        "C": "Circular",
+        "D": "Right-sibling attributed"
+      },
+      "answer": "A",
+      "solution": "S-attributed definitions use synthesized attributes only."
     },
     {
       "number": 6,
-      "title": "Neural Networks — Perceptron",
-      "chapter": 12,
-      "marks": 6,
-      "prompt": "A perceptron has b=-2, w1=3, and w2=1. The activation returns 1 if n>=0 and 0 otherwise. Pattern x1 x2 A 1 0 B 0 1 C 1 1 D 0 0 a. Write the pre-activation equation. (1 mark) b. Calculate n and output for all four patterns. (4 marks) c. What does the bias do? (1 mark)",
-      "solution": "• n=b+w1x1+w2x2=-2+3x1+x2.\n• A: n=-2+3(1)+0=1 to output 1.\n• B: n=-2+0+1=-1 to output 0.\n• C: n=-2+3+1=2 to output 1.\n• D: n=-2 to output 0.\n• The bias shifts the activation threshold/decision boundary and is learned with the weights."
+      "type": "trueFalse",
+      "question": "True or False: The body of a while loop is executed before its condition is tested for the first time.",
+      "prompt": "True or False: The body of a while loop is executed before its condition is tested for the first time.",
+      "answer": "False",
+      "solution": "a while loop tests its condition before entering the body."
     },
     {
       "number": 7,
-      "title": "K-Means Clustering — Two Iterations",
-      "chapter": 13,
-      "marks": 7,
-      "prompt": "Perform K-Means on {1, 3, 5, 7, 9, 12, 15}, K=2, initial centers C1=2 and C2=13. Use absolute distance. Iteration 1 — a. Assign points to the nearest center. (2 marks) b. Calculate new centers. (1 mark) c. Recalculate assignments using centers 4 and 12. (2 marks) d. State the convergence result. (2 marks)",
-      "solution": "• C1 receives 1, 3, 5, 7; C2 receives 9, 12, 15.\n• C1={1,3,5,7}; C2={9,12,15}.\n• C1=(1+3+5+7)/4=4.0; C2=(9+12+15)/3=12.0. Iteration 2 —\n• 1, 3, 5, 7 remain in C1; 9, 12, 15 remain in C2. No point changes cluster.\n• Because assignments did not change, K-Means converges. Final centers are C1=4.0 and C2=12.0."
+      "type": "trueFalse",
+      "question": "True or False: A true first operand in A || B makes B unnecessary.",
+      "prompt": "True or False: A true first operand in A || B makes B unnecessary.",
+      "answer": "True",
+      "solution": "short-circuit OR skips B."
     },
     {
       "number": 8,
-      "title": "Machine Learning Ethics",
-      "chapter": 14,
-      "marks": 5,
-      "prompt": "A company collects more personal information than necessary to train a recommendation model. a. Name the ethical concern. (1 mark) b. Explain why it is a concern. (2 marks) c. Give two safeguards. (2 marks)",
-      "solution": "• Privacy / excessive data collection (data hunger).\n• Collecting unnecessary sensitive data increases the risk of unauthorized access, misuse, exposure, and processing without meaningful consent.\n• Apply data minimization and collect only information needed for the stated purpose.\n• Use informed consent, encryption, access controls, retention limits, and anonymization where appropriate."
+      "type": "written",
+      "question": "Draw the parse tree for (a+b)*(c-d) and give its postfix form.",
+      "prompt": "Draw the parse tree for (a+b)*(c-d) and give its postfix form.",
+      "solution": "Root *; left subtree + with leaves a,b; right subtree − with leaves c,d. Postfix: a b + c d − *.",
+      "diagram": true
+    },
+    {
+      "number": 9,
+      "type": "mcq",
+      "question": "A triple ( *, (2), c ) means:",
+      "prompt": "A triple ( *, (2), c ) means:",
+      "options": {
+        "A": "Multiply the result of triple 2 by c",
+        "B": "Multiply 2 by c",
+        "C": "Assign * to c",
+        "D": "Use state 2 as a terminal"
+      },
+      "answer": "A",
+      "solution": "(2) references the result of instruction 2."
+    },
+    {
+      "number": 10,
+      "type": "mcq",
+      "question": "For a production A→XYZ, if FIRST(X) contains ε and FIRST(Y) does not, FIRST(A) includes:",
+      "prompt": "For a production A→XYZ, if FIRST(X) contains ε and FIRST(Y) does not, FIRST(A) includes:",
+      "options": {
+        "A": "FIRST(X)−{ε} and FIRST(Y)",
+        "B": "Only FIRST(X)",
+        "C": "FOLLOW(A) only",
+        "D": "ε automatically"
+      },
+      "answer": "A",
+      "solution": "When X is nullable, terminals from FIRST(Y) can begin the string."
+    },
+    {
+      "number": 11,
+      "type": "mcq",
+      "question": "A reduce/reduce conflict occurs when:",
+      "prompt": "A reduce/reduce conflict occurs when:",
+      "options": {
+        "A": "Two completed productions compete for reduction in the same table cell",
+        "B": "A shift and a reduce compete",
+        "C": "A state has no outgoing edges",
+        "D": "A nonterminal derives ε"
+      },
+      "answer": "A",
+      "solution": "Two different reductions are possible for the same state and lookahead."
+    },
+    {
+      "number": 12,
+      "type": "mcq",
+      "question": "What is the role of a symbol table during semantic analysis?",
+      "prompt": "What is the role of a symbol table during semantic analysis?",
+      "options": {
+        "A": "Store identifier attributes such as type, scope, and location",
+        "B": "Store only input characters",
+        "C": "Replace the parse stack",
+        "D": "Compute GOTO states"
+      },
+      "answer": "A",
+      "solution": "The symbol table records declarations and semantic properties."
+    },
+    {
+      "number": 13,
+      "type": "mcq",
+      "question": "In an if-then-else control-flow graph, the two branches typically join at:",
+      "prompt": "In an if-then-else control-flow graph, the two branches typically join at:",
+      "options": {
+        "A": "A common successor block",
+        "B": "The lexer state",
+        "C": "The FIRST set",
+        "D": "A new grammar terminal"
+      },
+      "answer": "A",
+      "solution": "Both branch paths converge at a join block."
+    },
+    {
+      "number": 14,
+      "type": "written",
+      "question": "Translate while (i<n) { i=i+1; sum=sum+i; } into labeled TAC.",
+      "prompt": "Translate while (i<n) { i=i+1; sum=sum+i; } into labeled TAC.",
+      "solution": "Ltest: ifFalse i<n goto Lexit; t1=i+1; i=t1; t2=sum+i; sum=t2; goto Ltest; Lexit: continue.",
+      "diagram": true
+    },
+    {
+      "number": 15,
+      "type": "written",
+      "question": "For the LR(1) item [A→α·Bβ, a], describe exactly how lookaheads are computed for closure items of B.",
+      "prompt": "For the LR(1) item [A→α·Bβ, a], describe exactly how lookaheads are computed for closure items of B.",
+      "solution": "For each production B→γ, add [B→·γ, b] for every b in FIRST(βa). If β derives ε, the original lookahead a is included."
+    },
+    {
+      "number": 16,
+      "type": "mcq",
+      "question": "Which structure is used to represent operator precedence in a parsed expression?",
+      "prompt": "Which structure is used to represent operator precedence in a parsed expression?",
+      "options": {
+        "A": "Parse tree or abstract syntax tree",
+        "B": "FOLLOW table only",
+        "C": "Symbol table only",
+        "D": "DFA transition table"
+      },
+      "answer": "A",
+      "solution": "Tree structure records operator grouping and precedence."
+    },
+    {
+      "number": 17,
+      "type": "written",
+      "question": "For A→B C D, evaluate inherited attributes when C.inh=f(A.env,B.syn) and D.inh=g(A.env,C.syn). Explain the legal order.",
+      "prompt": "For A→B C D, evaluate inherited attributes when C.inh=f(A.env,B.syn) and D.inh=g(A.env,C.syn). Explain the legal order.",
+      "solution": "Evaluate A.env and B.syn first; compute C.inh; evaluate C.syn; then compute D.inh. D.inh depends on the parent and left sibling C, which is legal.",
+      "diagram": true
+    },
+    {
+      "number": 18,
+      "type": "trueFalse",
+      "question": "True or False: The result of a triple is named explicitly in a fourth field.",
+      "prompt": "True or False: The result of a triple is named explicitly in a fourth field.",
+      "answer": "False",
+      "solution": "triples identify results by instruction position."
+    },
+    {
+      "number": 19,
+      "type": "mcq",
+      "question": "Which is the correct order for the TAC of x = (a+b) * (c+d)?",
+      "prompt": "Which is the correct order for the TAC of x = (a+b) * (c+d)?",
+      "options": {
+        "A": "Compute a+b; compute c+d; multiply the two temporaries; assign x",
+        "B": "Multiply a and c first; then add b and d",
+        "C": "Assign x=a+b before computing c+d",
+        "D": "Compute a+b+c+d in one instruction"
+      },
+      "answer": "A",
+      "solution": "Both sums must be computed before the multiplication."
+    },
+    {
+      "number": 20,
+      "type": "trueFalse",
+      "question": "True or False: A canonical LR(1) state includes lookahead information in its items.",
+      "prompt": "True or False: A canonical LR(1) state includes lookahead information in its items.",
+      "answer": "True",
+      "solution": "each LR(1) item has a lookahead terminal."
+    },
+    {
+      "number": 21,
+      "type": "mcq",
+      "question": "Which statement about canonical LR(1) items is correct?",
+      "prompt": "Which statement about canonical LR(1) items is correct?",
+      "options": {
+        "A": "Lookahead terminals guide reductions and are propagated through closure",
+        "B": "Lookaheads are ignored during parsing",
+        "C": "Each item has two dots",
+        "D": "The lookahead is always $"
+      },
+      "answer": "A",
+      "solution": "LR(1) items carry lookahead context."
+    },
+    {
+      "number": 22,
+      "type": "written",
+      "question": "A record contains char(1), short(2), int(4), and double(8), with natural alignment equal to each field's size. Determine offsets and total size.",
+      "prompt": "A record contains char(1), short(2), int(4), and double(8), with natural alignment equal to each field's size. Determine offsets and total size.",
+      "solution": "char offset 0; short offset 2 (one padding byte); int offset 4; double offset 8. Total size = 16 bytes.",
+      "diagram": true
+    },
+    {
+      "number": 23,
+      "type": "mcq",
+      "question": "For a field with alignment 8, the next available offset 13 is padded to:",
+      "prompt": "For a field with alignment 8, the next available offset 13 is padded to:",
+      "options": {
+        "A": "16",
+        "B": "13",
+        "C": "14",
+        "D": "21"
+      },
+      "answer": "A",
+      "solution": "The smallest multiple of 8 not less than 13 is 16."
+    },
+    {
+      "number": 24,
+      "type": "trueFalse",
+      "question": "True or False: A grammar can be ambiguous even if its FIRST and FOLLOW sets are computable.",
+      "prompt": "True or False: A grammar can be ambiguous even if its FIRST and FOLLOW sets are computable.",
+      "answer": "True",
+      "solution": "ambiguity concerns multiple parse structures or derivations."
+    },
+    {
+      "number": 25,
+      "type": "trueFalse",
+      "question": "True or False: An inherited attribute may depend on a symbol to its right in an L-attributed definition.",
+      "prompt": "True or False: An inherited attribute may depend on a symbol to its right in an L-attributed definition.",
+      "answer": "False",
+      "solution": "it may depend only on the parent and left siblings."
+    },
+    {
+      "number": 26,
+      "type": "trueFalse",
+      "question": "True or False: Natural alignment may introduce padding between record fields.",
+      "prompt": "True or False: Natural alignment may introduce padding between record fields.",
+      "answer": "True",
+      "solution": "offsets are adjusted to satisfy alignment requirements."
+    },
+    {
+      "number": 27,
+      "type": "written",
+      "question": "Convert x=1; if C then x=x+2 else x=x+3; print(x) into SSA-style definitions at the join.",
+      "prompt": "Convert x=1; if C then x=x+2 else x=x+3; print(x) into SSA-style definitions at the join.",
+      "solution": "x1=1; then branch defines x2=x1+2; else branch defines x3=x1+3; join defines x4=φ(x2,x3); print(x4)."
+    },
+    {
+      "number": 28,
+      "type": "mcq",
+      "question": "Which SDT placement is typical for computing an inherited attribute of C in A→B C?",
+      "prompt": "Which SDT placement is typical for computing an inherited attribute of C in A→B C?",
+      "options": {
+        "A": "Immediately before C, after B has been processed",
+        "B": "At the very start before A",
+        "C": "After the entire production",
+        "D": "Inside the lexer"
+      },
+      "answer": "A",
+      "solution": "The action is placed after B and before C so B's values are available."
+    },
+    {
+      "number": 29,
+      "type": "written",
+      "question": "A dependency graph has edges a→b, a→c, b→d, c→d, d→e. List two valid evaluation orders.",
+      "prompt": "A dependency graph has edges a→b, a→c, b→d, c→d, d→e. List two valid evaluation orders.",
+      "solution": "a,b,c,d,e and a,c,b,d,e are valid. Both b and c must follow a and precede d; d must precede e."
+    },
+    {
+      "number": 30,
+      "type": "written",
+      "question": "Produce TAC, quadruples, and triples for r = (x*y) - (m/n).",
+      "prompt": "Produce TAC, quadruples, and triples for r = (x*y) - (m/n).",
+      "solution": "TAC: t1=x*y; t2=m/n; t3=t1-t2; r=t3. Quadruples: (*,x,y,t1), (/,m,n,t2), (-,t1,t2,t3), (assign,t3,—,r). Triples: 0:(*,x,y); 1:(/,m,n); 2:(-,(0),(1)); 3:(assign,(2),—).",
+      "diagram": true
     }
   ]
 }

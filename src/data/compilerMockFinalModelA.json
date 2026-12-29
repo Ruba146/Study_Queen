@@ -1,0 +1,174 @@
+{
+  "title": "Compiler Construction · Mock Final Model A",
+  "totalMarks": 50,
+  "questions": [
+    {
+      "number": 1,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which set contains terminals that can begin strings derived from A?",
+      "options": {
+        "A": "FIRST(A)",
+        "B": "FOLLOW(A)",
+        "C": "GOTO(A, a)",
+        "D": "CLOSURE(A)"
+      },
+      "answer": "A",
+      "solution": "FIRST(A) contains terminals that can begin strings derived from A."
+    },
+    {
+      "number": 2,
+      "marks": 6,
+      "type": "written",
+      "question": "For the grammar E → E + T | T and T → T * F | F, explain which operator has higher precedence and show the grouping of a + b * c.",
+      "diagram": false,
+      "solution": "Multiplication has higher precedence because T derives T * F while addition is introduced at the E level. The grouping is a + (b * c)."
+    },
+    {
+      "number": 3,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which statement describes an L-attributed definition?",
+      "options": {
+        "A": "Every attribute must be synthesized",
+        "B": "Inherited attributes may depend on the parent and left siblings",
+        "C": "Inherited attributes may depend on any right sibling",
+        "D": "It cannot use semantic rules"
+      },
+      "answer": "B",
+      "solution": "An inherited attribute may depend on the parent and attributes of symbols to its left."
+    },
+    {
+      "number": 4,
+      "marks": 8,
+      "type": "written",
+      "question": "For A → B C, C.inh depends on A.env and B.type. Draw the dependency arrows and state why the order is valid for an L-attributed definition.",
+      "diagram": true,
+      "solution": "Draw A.env → C.inh and B.type → C.inh. The dependency uses the parent and a left sibling; B occurs before C, so it respects left-to-right evaluation."
+    },
+    {
+      "number": 5,
+      "marks": 8,
+      "type": "written",
+      "question": "Convert x = a + b * c into three-address code and show the instruction sequence.",
+      "diagram": false,
+      "solution": "t1 = b * c; t2 = a + t1; x = t2. Multiplication is evaluated first, then addition, then assignment."
+    },
+    {
+      "number": 6,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which attribute type is normally computed from the attributes of a node's children?",
+      "options": {
+        "A": "Inherited",
+        "B": "Global",
+        "C": "Synthesized",
+        "D": "Lexical"
+      },
+      "answer": "C",
+      "solution": "A synthesized attribute is computed from child attributes and flows upward."
+    },
+    {
+      "number": 7,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which parser action is used when the current input symbol is consumed and pushed onto the parse stack?",
+      "options": {
+        "A": "Reduce",
+        "B": "Accept",
+        "C": "Shift",
+        "D": "Goto"
+      },
+      "answer": "C",
+      "solution": "Shift consumes the next input symbol and moves the parser to a new state."
+    },
+    {
+      "number": 8,
+      "marks": 12,
+      "type": "written",
+      "question": "An NFA has start state 1, accepting state 3, and transitions 1 --a--> 1, 1 --b--> 2, 1 --b--> 3, 2 --a--> 3, 2 --b--> 2, 3 --a,b--> 3. Explain the subset-construction start state and one transition.",
+      "diagram": false,
+      "solution": "The initial DFA state is {1} because state 1 is the NFA start state. On input a, move({1},a) = {1}, so the DFA remains at {1}. On input b, move({1},b) = {2,3}, producing a DFA state that is accepting because it contains NFA accepting state 3."
+    },
+    {
+      "number": 9,
+      "marks": 6,
+      "type": "written",
+      "question": "Given A → aB | c and B → d | ε, calculate FIRST(A) and FIRST(B).",
+      "diagram": false,
+      "solution": "FIRST(B) = {d, ε}. FIRST(A) = {a, c}; ε is not in FIRST(A) because both alternatives for A begin with a terminal."
+    },
+    {
+      "number": 10,
+      "marks": 1,
+      "type": "mcq",
+      "question": "For a short-circuit AND expression A && B, when is B evaluated?",
+      "options": {
+        "A": "Always before A",
+        "B": "Only when A is true",
+        "C": "Only when A is false",
+        "D": "Never"
+      },
+      "answer": "B",
+      "solution": "If A is false, the whole AND is false, so B is skipped."
+    },
+    {
+      "number": 11,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What is the main benefit of representing a common subexpression with a DAG?",
+      "options": {
+        "A": "It duplicates all operators",
+        "B": "It removes the need for types",
+        "C": "It shares the common computation",
+        "D": "It converts code into machine language"
+      },
+      "answer": "C",
+      "solution": "A DAG can represent one common subexpression once and share its result."
+    },
+    {
+      "number": 12,
+      "marks": 1,
+      "type": "trueFalse",
+      "question": "True or False: In SSA form, a variable may be assigned repeatedly using the same version name.",
+      "answer": "False",
+      "solution": "False — each assignment receives a unique version."
+    },
+    {
+      "number": 13,
+      "marks": 1,
+      "type": "mcq",
+      "question": "In quadruple representation, the four fields are:",
+      "options": {
+        "A": "label, state, input, output",
+        "B": "operator, arg1, arg2, result",
+        "C": "left, right, parent, root",
+        "D": "type, size, scope, offset"
+      },
+      "answer": "B",
+      "solution": "A quadruple stores (operator, arg1, arg2, result)."
+    },
+    {
+      "number": 14,
+      "marks": 1,
+      "type": "trueFalse",
+      "question": "True or False: A dependency graph with a directed cycle has no topological evaluation order.",
+      "answer": "True",
+      "solution": "True — the cycle prevents a valid topological ordering."
+    },
+    {
+      "number": 15,
+      "marks": 1,
+      "type": "mcq",
+      "question": "In an LR(1) item [A → α ·, a], what does a represent?",
+      "options": {
+        "A": "The first symbol of α",
+        "B": "The lookahead terminal for the reduction",
+        "C": "The state number",
+        "D": "The start symbol"
+      },
+      "answer": "B",
+      "solution": "The item reduces by A → α only when the lookahead is a."
+    }
+  ]
+}

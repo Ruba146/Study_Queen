@@ -1,0 +1,174 @@
+{
+  "title": "Compiler Construction · Mock Final Model C",
+  "totalMarks": 50,
+  "questions": [
+    {
+      "number": 1,
+      "marks": 12,
+      "type": "written",
+      "question": "Translate a while loop with condition C and body S into labeled control-flow instructions.",
+      "diagram": true,
+      "solution": "Ltest: evaluate C; ifFalse C goto Lexit; execute S; goto Ltest; Lexit: continue. The back edge returns to the condition test."
+    },
+    {
+      "number": 2,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What is the usual resolution convention for the dangling-else ambiguity?",
+      "options": {
+        "A": "Attach else to the nearest unmatched if",
+        "B": "Attach else to the first if in the file",
+        "C": "Discard every else",
+        "D": "Treat else as an identifier"
+      },
+      "answer": "A",
+      "solution": "The else is conventionally associated with the nearest unmatched if."
+    },
+    {
+      "number": 3,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which condition makes a DFA state accepting during NFA-to-DFA conversion?",
+      "options": {
+        "A": "It contains the NFA start state",
+        "B": "It contains at least one NFA accepting state",
+        "C": "It has no outgoing transitions",
+        "D": "It contains only ε transitions"
+      },
+      "answer": "B",
+      "solution": "A subset state is accepting if it contains an accepting NFA state."
+    },
+    {
+      "number": 4,
+      "marks": 6,
+      "type": "written",
+      "question": "For E → T E′ and E′ → + T E′ | ε, show the first two predictive-parser actions for input id + id.",
+      "diagram": false,
+      "solution": "Start with E on the stack. Apply E → T E′. Then expand T using its applicable production before matching the first id; the parser proceeds left-to-right."
+    },
+    {
+      "number": 5,
+      "marks": 1,
+      "type": "trueFalse",
+      "question": "True or False: A synthesized attribute is normally passed from a parent to its child.",
+      "answer": "False",
+      "solution": "False — synthesized attributes flow from children toward the parent."
+    },
+    {
+      "number": 6,
+      "marks": 8,
+      "type": "written",
+      "question": "Draw the DAG for (a + b) * (a + b) and identify the shared subexpression.",
+      "diagram": true,
+      "solution": "Create one + node with children a and b. Both input edges of the * node refer to that same + node. The shared subexpression is a + b."
+    },
+    {
+      "number": 7,
+      "marks": 1,
+      "type": "mcq",
+      "question": "Which attribute category is used when a node receives context from its parent?",
+      "options": {
+        "A": "Synthesized",
+        "B": "Inherited",
+        "C": "Lexical only",
+        "D": "Temporary"
+      },
+      "answer": "B",
+      "solution": "Inherited attributes carry contextual information from a parent or permitted sibling."
+    },
+    {
+      "number": 8,
+      "marks": 1,
+      "type": "trueFalse",
+      "question": "True or False: LALR parsing merges canonical LR(1) states that have the same LR(0) core.",
+      "answer": "True",
+      "solution": "True — states with identical LR(0) cores are merged."
+    },
+    {
+      "number": 9,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What is the purpose of SSA versioning?",
+      "options": {
+        "A": "To give each assignment a unique variable version",
+        "B": "To remove all control-flow branches",
+        "C": "To compute nullable sets",
+        "D": "To generate a parse table"
+      },
+      "answer": "A",
+      "solution": "Each assignment creates a new version, such as x1 and x2."
+    },
+    {
+      "number": 10,
+      "marks": 1,
+      "type": "mcq",
+      "question": "In short-circuit OR, when can evaluation stop after the first operand?",
+      "options": {
+        "A": "When the first operand is true",
+        "B": "When the first operand is false",
+        "C": "Never",
+        "D": "Only after evaluating both operands"
+      },
+      "answer": "A",
+      "solution": "For A || B, if A is true, the whole expression is true and B is skipped."
+    },
+    {
+      "number": 11,
+      "marks": 1,
+      "type": "mcq",
+      "question": "What is a viable prefix in LR parsing?",
+      "options": {
+        "A": "A prefix that does not extend beyond the right end of a handle",
+        "B": "Any suffix of the input",
+        "C": "A string containing only nonterminals",
+        "D": "The complete input after acceptance"
+      },
+      "answer": "A",
+      "solution": "A viable prefix is a prefix of a right-sentential form that does not extend beyond the right end of its handle."
+    },
+    {
+      "number": 12,
+      "marks": 1,
+      "type": "mcq",
+      "question": "A dependency graph is evaluated using which ordering?",
+      "options": {
+        "A": "Alphabetical order",
+        "B": "Topological order",
+        "C": "Reverse lexical order",
+        "D": "Random order"
+      },
+      "answer": "B",
+      "solution": "A topological order respects every dependency edge."
+    },
+    {
+      "number": 13,
+      "marks": 6,
+      "type": "written",
+      "question": "For an LR(1) completed item [A → α ·, ;], state when the parser may reduce.",
+      "diagram": false,
+      "solution": "The parser reduces by A → α when the lookahead is the semicolon terminal ;. The lookahead is part of the LR(1) item."
+    },
+    {
+      "number": 14,
+      "marks": 1,
+      "type": "mcq",
+      "question": "In a three-address instruction, how many operators may appear on the right-hand side in the usual form?",
+      "options": {
+        "A": "At most one",
+        "B": "Exactly three",
+        "C": "Unlimited",
+        "D": "None"
+      },
+      "answer": "A",
+      "solution": "Three-address code uses simple operations with at most one operator on the right-hand side."
+    },
+    {
+      "number": 15,
+      "marks": 8,
+      "type": "written",
+      "question": "Given a dependency chain A.val → B.inh → B.syn → C.inh → C.syn, write a valid evaluation order.",
+      "diagram": false,
+      "solution": "A.val, B.inh, B.syn, C.inh, C.syn. Each attribute is evaluated only after its dependencies are available."
+    }
+  ]
+}

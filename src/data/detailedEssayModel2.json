@@ -1,69 +1,316 @@
 {
   "id": "E2",
+  "title": "Advanced Mock Exam B",
+  "course": "Compiler Construction",
+  "chapters": "4–6",
   "questions": [
     {
       "number": 1,
-      "title": "Bayes’ Rule and Naïve Bayes",
-      "chapter": 8,
-      "marks": 6,
-      "prompt": "A disease affects 5% of a population. A test is positive for 90% of people with the disease and 10% of people without it. a. Identify the prior, likelihood, and false-positive likelihood. (2 marks) b. Calculate P(+). (2 marks) c. Calculate P(D|+). (2 marks)",
-      "solution": "• Prior: P(D)=0.05.\n• Positive likelihood: P(+|D)=0.90.\n• False-positive likelihood: P(+|not D)=0.10.\n• P(+)=P(+|D)P(D)+P(+|not D)P(not D).\n• =(0.90)(0.05)+(0.10)(0.95)=0.045+0.095=0.14.\n• P(D|+)=P(+|D)P(D)/P(+)=0.045/0.14=0.3214 approximately 32.1%."
+      "type": "trueFalse",
+      "question": "True or False: A loop's back edge returns control to the loop condition.",
+      "prompt": "True or False: A loop's back edge returns control to the loop condition.",
+      "answer": "True",
+      "solution": "this is the defining loop-control pattern."
     },
     {
       "number": 2,
-      "title": "Decision Tree — Classification Error",
-      "chapter": 9,
-      "marks": 5,
-      "prompt": "A leaf node contains 18 positive and 12 negative records. a. Calculate the class proportions. (1 mark) b. What is the majority class prediction? (1 mark) c. Calculate the node classification error. (2 marks) d. Explain what a pure leaf means. (1 mark)",
-      "solution": "• p(positive)=18/30=0.60; p(negative)=12/30=0.40.\n• Positive, because 18 is greater than 12.\n• Error=1-max(p_i)=1-0.60=0.40 (40%).\n• A pure leaf contains examples from only one class, so its classification error is zero."
+      "type": "written",
+      "question": "Generate TAC and quadruples for p = (m+n)/(r-s).",
+      "prompt": "Generate TAC and quadruples for p = (m+n)/(r-s).",
+      "solution": "TAC: t1=m+n; t2=r-s; t3=t1/t2; p=t3. Quadruples: (+,m,n,t1), (-,r,s,t2), (/,t1,t2,t3), (assign,t3,—,p).",
+      "diagram": true
     },
     {
       "number": 3,
-      "title": "Ensembles — Bagging and Boosting",
-      "chapter": 10,
-      "marks": 5,
-      "prompt": "A team trains 50 trees. In one experiment, trees are trained independently on bootstrap samples. In another, each new tree focuses on errors made by earlier trees. a. Name the two ensemble approaches. (2 marks) b. Explain one difference in their training process. (2 marks) c. State one reason to combine many models. (1 mark)",
-      "solution": "• The first approach is bagging / random-forest-style training.\n• The second approach is boosting.\n• Bagging trains base models independently, often in parallel, on bootstrap samples.\n• Boosting trains models sequentially so later learners focus on earlier errors.\n• Combining diverse models can improve predictive stability and generalization; averaging often reduces variance."
+      "type": "mcq",
+      "question": "Which is the correct TAC for z = a / (b-c) + d?",
+      "prompt": "Which is the correct TAC for z = a / (b-c) + d?",
+      "options": {
+        "A": "t1=b-c; t2=a/t1; t3=t2+d; z=t3",
+        "B": "t1=a/b; t2=t1-c+d; z=t2",
+        "C": "t1=b-c; z=a/t1+d only",
+        "D": "t1=a+d; t2=b-c; z=t1/t2"
+      },
+      "answer": "A",
+      "solution": "Evaluate the parenthesized subtraction, then division, then addition."
     },
     {
       "number": 4,
-      "title": "Chapter 11 — Confusion Matrix",
-      "chapter": 11,
-      "marks": 8,
-      "prompt": "A fraud detector is evaluated on 800 transactions. Actual / Predicted Fraud Not Fraud Fraud TP = 150 FN = 50 Not Fraud FP = 40 TN = 560 a. Calculate accuracy and error rate. (2 marks) b. Calculate precision. (1 mark) c. Calculate recall. (1 mark) d. Calculate specificity. (1 mark) e. Calculate F1-score. (2 marks) f. If missing fraud is costly, which metric matters especially? (1 mark)",
-      "solution": "• Accuracy=(150+560)/800=710/800=0.8875=88.75%.\n• Error=(40+50)/800=90/800=0.1125=11.25%.\n• Precision=150/(150+40)=150/190=0.7895=78.95%.\n• Recall=150/(150+50)=150/200=0.75=75%.\n• Specificity=TN/(TN+FP)=560/(560+40)=560/600=0.9333=93.33%.\n• F1=2(0.7895)(0.75)/(0.7895+0.75)=0.769 approximately 76.9%.\n• Recall, because it measures the proportion of actual fraud cases detected."
+      "type": "trueFalse",
+      "question": "True or False: If ε is in FIRST(β), FOLLOW(A) is added when computing FIRST(β) for a production A→β.",
+      "prompt": "True or False: If ε is in FIRST(β), FOLLOW(A) is added when computing FIRST(β) for a production A→β.",
+      "answer": "False",
+      "solution": "FOLLOW(A) is used to place nullable productions in the predictive table, not added to FIRST(β)."
     },
     {
       "number": 5,
-      "title": "Chapter 11 — Cross-Validation and Leakage",
-      "chapter": 11,
-      "marks": 6,
-      "prompt": "A dataset contains 1,200 records. A researcher uses 5-fold cross-validation to compare models. Before splitting, the researcher standardizes all features using the mean and standard deviation of the complete dataset. a. How many records are in each fold? (1 mark) b. In each iteration, how many records are used for training and validation? (2 marks) c. How many model fits are required in 5-fold CV? (1 mark) d. Identify the problem with standardizing before splitting and correct it. (2 marks)",
-      "solution": "• 1200/5=240 records per fold.\n• Training: 4 folds x 240=960 records.\n• Validation: 1 fold x 240=240 records.\n• Five fits, with each fold used as validation once.\n• This is data leakage because validation information contributes to the preprocessing statistics.\n• Fit the scaler on the training portion in each fold, then apply those training-derived parameters to that fold’s validation portion."
+      "type": "mcq",
+      "question": "For an array with lower bound 0, element width w, and base address B, address(A[i]) is:",
+      "prompt": "For an array with lower bound 0, element width w, and base address B, address(A[i]) is:",
+      "options": {
+        "A": "B + i×w",
+        "B": "B + w/i",
+        "C": "B − i×w",
+        "D": "B + i + w"
+      },
+      "answer": "A",
+      "solution": "The offset is index times element width."
     },
     {
       "number": 6,
-      "title": "Neural Networks — Weight Update",
-      "chapter": 12,
-      "marks": 6,
-      "prompt": "A neural-network connection has current weight w=0.50, learning rate eta=0.10, output-unit delta=0.20, and previous-layer activation z=0.40. a. Write the gradient-descent weight update formula. (1 mark) b. Substitute the given values. (2 marks) c. Explain the role of the learning rate. (1 mark) d. If target t=1 and output z=0.8, calculate half squared error. (2 marks)",
-      "solution": "• w_new = w - eta x delta x z.\n• w_new=0.50-(0.10 x 0.20 x 0.40).\n• w_new=0.50-0.008=0.492.\n• It controls the size of each parameter update. A very small value may make learning slow; a very large value may make training unstable.\n• E=1/2(t-z)^2=0.5(1-0.8)^2=0.5(0.04)=0.02."
+      "type": "mcq",
+      "question": "Which condition makes a φ function necessary?",
+      "prompt": "Which condition makes a φ function necessary?",
+      "options": {
+        "A": "A control-flow join merges different definitions of a variable",
+        "B": "A token is recognized",
+        "C": "A grammar is left recursive",
+        "D": "A variable is declared once"
+      },
+      "answer": "A",
+      "solution": "At a join, φ selects among definitions from predecessor paths."
     },
     {
       "number": 7,
-      "title": "K-Means Clustering",
-      "chapter": 13,
-      "marks": 6,
-      "prompt": "Apply one iteration of K-Means to {2, 4, 6, 10, 12, 14}, with K=2 and initial centers C1=3 and C2=13. Use absolute distance. a. Show the assignments. (2 marks) b. Calculate updated centers. (2 marks) c. Calculate the squared-distance objective for these clusters. (2 marks)",
-      "solution": "• 2, 4, and 6 are closer to C1=3.\n• 10, 12, and 14 are closer to C2=13.\n• C1={2,4,6}; C2={10,12,14}.\n• C1=(2+4+6)/3=12/3=4.\n• C2=(10+12+14)/3=36/3=12.\n• For C1: (2-4)^2+(4-4)^2+(6-4)^2=4+0+4=8.\n• For C2: (10-12)^2+(12-12)^2+(14-12)^2=4+0+4=8. Total E=16."
+      "type": "written",
+      "question": "Construct the DAG for (u*v)+(u*v)+w and identify the number of multiplication nodes.",
+      "prompt": "Construct the DAG for (u*v)+(u*v)+w and identify the number of multiplication nodes.",
+      "solution": "Create one shared multiplication node M=(u*v). The addition structure uses M twice, then adds w. There is one multiplication node in the DAG.",
+      "diagram": true
     },
     {
       "number": 8,
-      "title": "Machine Learning Ethics",
-      "chapter": 14,
-      "marks": 5,
-      "prompt": "An AI loan approval system uses personal data and gives applicants only a score without explaining the decision. a. Identify two ethical concerns. (2 marks) b. Explain why human oversight is important. (1 mark) c. Suggest two responsible deployment safeguards. (2 marks)",
-      "solution": "• Privacy, because sensitive personal data is used; transparency/explainability, because applicants cannot understand the score. Bias/fairness and accountability are also relevant.\n• A qualified person can review unusual cases, correct errors, and consider context that the model may miss.\n• Use data minimization, consent, and strong access controls.\n• Audit for group bias, provide understandable explanations and appeals, and assign clear organizational accountability."
+      "type": "written",
+      "question": "For an expression E→E+T | T, T→T*F | F, F→(E)|id, explain how the grammar encodes precedence and associativity.",
+      "prompt": "For an expression E→E+T | T, T→T*F | F, F→(E)|id, explain how the grammar encodes precedence and associativity.",
+      "solution": "The separate nonterminals E, T, and F enforce lower-to-higher precedence: + at E, * at T, and atoms at F. Left recursion at E and T gives left associativity."
+    },
+    {
+      "number": 9,
+      "type": "written",
+      "question": "For S → A B; A → aA | ε; B → bB | ε, compute FIRST(S) and FOLLOW sets assuming S is the start symbol.",
+      "prompt": "For S → A B; A → aA | ε; B → bB | ε, compute FIRST(S) and FOLLOW sets assuming S is the start symbol.",
+      "solution": "FIRST(A)={a,ε}; FIRST(B)={b,ε}; FIRST(S)={a,b,ε}. FOLLOW(S)={$}; FOLLOW(A)={b,$} because B can begin with b and can vanish; FOLLOW(B)={$}."
+    },
+    {
+      "number": 10,
+      "type": "trueFalse",
+      "question": "True or False: A semantic dependency graph edge u→v means v must be evaluated before u.",
+      "prompt": "True or False: A semantic dependency graph edge u→v means v must be evaluated before u.",
+      "answer": "False",
+      "solution": "u must be evaluated before v."
+    },
+    {
+      "number": 11,
+      "type": "mcq",
+      "question": "For A → B C, B.syn is used to compute C.inh. This is:",
+      "prompt": "For A → B C, B.syn is used to compute C.inh. This is:",
+      "options": {
+        "A": "Allowed in L-attributed definitions",
+        "B": "Always circular",
+        "C": "A right-sibling dependency",
+        "D": "A synthesized attribute of A"
+      },
+      "answer": "A",
+      "solution": "B is a left sibling of C, so its synthesized attribute may be used."
+    },
+    {
+      "number": 12,
+      "type": "mcq",
+      "question": "A grammar is not LL(1) if:",
+      "prompt": "A grammar is not LL(1) if:",
+      "options": {
+        "A": "A table cell contains more than one production",
+        "B": "Every nonterminal has one production",
+        "C": "FOLLOW sets are nonempty",
+        "D": "The grammar has terminals"
+      },
+      "answer": "A",
+      "solution": "Multiple productions in one predictive table cell indicate a conflict."
+    },
+    {
+      "number": 13,
+      "type": "written",
+      "question": "An attribute dependency graph contains x→y, y→z, z→x. Can the attributes be evaluated? Justify.",
+      "prompt": "An attribute dependency graph contains x→y, y→z, z→x. Can the attributes be evaluated? Justify.",
+      "solution": "No. The directed cycle has no topological ordering, so no attribute can be evaluated first without depending on a later value."
+    },
+    {
+      "number": 14,
+      "type": "written",
+      "question": "Write short-circuit jump code for !(A || B) && C, using true and false labels.",
+      "prompt": "Write short-circuit jump code for !(A || B) && C, using true and false labels.",
+      "solution": "Evaluate A; ifTrue A goto Lfalse. Evaluate B; ifTrue B goto Lfalse. Then evaluate C; ifTrue C goto Ltrue; otherwise goto Lfalse. This implements the negated OR followed by AND with C.",
+      "diagram": true
+    },
+    {
+      "number": 15,
+      "type": "mcq",
+      "question": "In an LR automaton, GOTO(I,X) is formed by:",
+      "prompt": "In an LR automaton, GOTO(I,X) is formed by:",
+      "options": {
+        "A": "Advancing the dot over X in items of I, then taking closure",
+        "B": "Replacing X with ε",
+        "C": "Taking FOLLOW(X) only",
+        "D": "Removing completed items"
+      },
+      "answer": "A",
+      "solution": "GOTO advances the dot over the grammar symbol X and computes closure."
+    },
+    {
+      "number": 16,
+      "type": "trueFalse",
+      "question": "True or False: Inherited attributes may carry symbol-table or environment information downward.",
+      "prompt": "True or False: Inherited attributes may carry symbol-table or environment information downward.",
+      "answer": "True",
+      "solution": "they commonly transmit context."
+    },
+    {
+      "number": 17,
+      "type": "mcq",
+      "question": "For S → A B, A → a | ε, B → b | ε, which terminal belongs to FIRST(S)?",
+      "prompt": "For S → A B, A → a | ε, B → b | ε, which terminal belongs to FIRST(S)?",
+      "options": {
+        "A": "a and b",
+        "B": "Only a",
+        "C": "Only b",
+        "D": "ε only"
+      },
+      "answer": "A",
+      "solution": "Both A and B may contribute; FIRST(S)={a,b,ε}."
+    },
+    {
+      "number": 18,
+      "type": "mcq",
+      "question": "Which item is a completed item?",
+      "prompt": "Which item is a completed item?",
+      "options": {
+        "A": "[A→α·]",
+        "B": "[A→·α]",
+        "C": "[A→β·γ]",
+        "D": "[A→·] only"
+      },
+      "answer": "A",
+      "solution": "The dot at the far right indicates the production is complete."
+    },
+    {
+      "number": 19,
+      "type": "written",
+      "question": "Given LR items I={S′→·S, S→·aA, S→·b, A→·c}, compute GOTO(I,a) and explain closure.",
+      "prompt": "Given LR items I={S′→·S, S→·aA, S→·b, A→·c}, compute GOTO(I,a) and explain closure.",
+      "solution": "The kernel after moving the dot is [S→a·A]. Closure adds productions of A with the dot at the beginning; if A→c, add [A→·c].",
+      "diagram": true
+    },
+    {
+      "number": 20,
+      "type": "mcq",
+      "question": "A syntax-directed definition consists of:",
+      "prompt": "A syntax-directed definition consists of:",
+      "options": {
+        "A": "A CFG, attributes, and semantic rules",
+        "B": "Only a parse table",
+        "C": "Only machine instructions",
+        "D": "A DFA and a symbol table"
+      },
+      "answer": "A",
+      "solution": "An SDD augments a CFG with attributes and semantic rules."
+    },
+    {
+      "number": 21,
+      "type": "mcq",
+      "question": "A while-loop control-flow graph normally contains:",
+      "prompt": "A while-loop control-flow graph normally contains:",
+      "options": {
+        "A": "A back edge from the body to the condition",
+        "B": "No cycle",
+        "C": "Only one basic block",
+        "D": "A φ function for every token"
+      },
+      "answer": "A",
+      "solution": "The loop body returns to the condition test."
+    },
+    {
+      "number": 22,
+      "type": "mcq",
+      "question": "Which representation explicitly names the result of each operation?",
+      "prompt": "Which representation explicitly names the result of each operation?",
+      "options": {
+        "A": "Quadruples",
+        "B": "Triples",
+        "C": "Parse trees",
+        "D": "LR items"
+      },
+      "answer": "A",
+      "solution": "Quadruples contain a result field."
+    },
+    {
+      "number": 23,
+      "type": "trueFalse",
+      "question": "True or False: A triple needs a separate symbolic result name for every instruction.",
+      "prompt": "True or False: A triple needs a separate symbolic result name for every instruction.",
+      "answer": "False",
+      "solution": "results are identified by instruction positions."
+    },
+    {
+      "number": 24,
+      "type": "trueFalse",
+      "question": "True or False: DAGs are cyclic by definition.",
+      "prompt": "True or False: DAGs are cyclic by definition.",
+      "answer": "False",
+      "solution": "a DAG is directed and acyclic."
+    },
+    {
+      "number": 25,
+      "type": "written",
+      "question": "Identify all LL(1) table entries for A → aA | ε when FOLLOW(A)={b,$}.",
+      "prompt": "Identify all LL(1) table entries for A → aA | ε when FOLLOW(A)={b,$}.",
+      "solution": "M[A,a]=A→aA; M[A,b]=A→ε; M[A,$]=A→ε."
+    },
+    {
+      "number": 26,
+      "type": "trueFalse",
+      "question": "True or False: A completed LR(0) item may cause a reduce action in an SLR table on terminals in FOLLOW(A).",
+      "prompt": "True or False: A completed LR(0) item may cause a reduce action in an SLR table on terminals in FOLLOW(A).",
+      "answer": "True",
+      "solution": "SLR reductions are entered on FOLLOW(A)."
+    },
+    {
+      "number": 27,
+      "type": "trueFalse",
+      "question": "True or False: A type checker can insert conversions to reconcile operand types.",
+      "prompt": "True or False: A type checker can insert conversions to reconcile operand types.",
+      "answer": "True",
+      "solution": "explicit coercions may be generated."
+    },
+    {
+      "number": 28,
+      "type": "mcq",
+      "question": "In short-circuit OR, the false branch of A leads to:",
+      "prompt": "In short-circuit OR, the false branch of A leads to:",
+      "options": {
+        "A": "Evaluation of B",
+        "B": "Immediate true result",
+        "C": "Skipping B",
+        "D": "A syntax error"
+      },
+      "answer": "A",
+      "solution": "If A is false, B must be evaluated to determine the OR result."
+    },
+    {
+      "number": 29,
+      "type": "written",
+      "question": "Draw a dependency graph for P.syn=f(Q.syn,R.syn) and Q.inh=g(P.env). Explain which attributes are inherited and synthesized.",
+      "prompt": "Draw a dependency graph for P.syn=f(Q.syn,R.syn) and Q.inh=g(P.env). Explain which attributes are inherited and synthesized.",
+      "solution": "Edges: P.env→Q.inh; Q.syn→P.syn; R.syn→P.syn. Q.inh is inherited; P.syn is synthesized.",
+      "diagram": true
+    },
+    {
+      "number": 30,
+      "type": "written",
+      "question": "For an array of 20 elements, each 8 bytes, with base offset 100 and zero-based indexing, calculate the offset of A[7] and the total array size.",
+      "prompt": "For an array of 20 elements, each 8 bytes, with base offset 100 and zero-based indexing, calculate the offset of A[7] and the total array size.",
+      "solution": "Offset of A[7] = 100 + 7×8 = 156. Total array size = 20×8 = 160 bytes.",
+      "diagram": true
     }
   ]
 }
